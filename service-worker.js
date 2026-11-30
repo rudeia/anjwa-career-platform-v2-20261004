@@ -71,6 +71,7 @@ const APP_SHELL = [
   "./learning-data/local-history-source-template.csv",
 
   "./site-meta.js",
+  "./assets/share/anjwa-career-qr.png",
   "./pwa-install.css",
   "./pwa-install.js",
   "./manifest.webmanifest",
