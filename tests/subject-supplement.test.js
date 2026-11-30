@@ -16,7 +16,7 @@ test('curriculum popups and the subject library resolve identical profiles inclu
 });
 test('military variants keep regional names and disclose the exploratory scope without asserting eligibility',()=>{
  const specific=Object.entries(guide.additionalProfiles).filter(([,p])=>p.militaryConnections?.length);assert.ok(specific.length>=30);
- for(const [id,p] of specific){assert.match(p.sourceNote,/성취기준.*확인한 설명은 아닙니다/);assert.ok(p.majorConnections.length);assert.ok(p.militaryConnections[0].reason);if(/\((광주|경기도|인천|서울)\)/.test(id))assert.match(p.scopeNote,/지역명|원본/);}
+ for(const [id,p] of specific){assert.match(p.sourceNote,/성취기준과 실제 실습 내용은 별도 확인이 필요/);assert.ok(p.majorConnections.length);assert.ok(p.militaryConnections[0].reason);if(/\((광주|경기도|인천|서울)\)/.test(id))assert.match(p.scopeNote,/지역명|원본/);}
  assert.match(guide.additionalProfiles['2022:총기장비'].learning,/실제 취급·조작/);
 });
 

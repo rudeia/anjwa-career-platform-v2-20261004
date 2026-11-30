@@ -225,7 +225,7 @@ const competencies = [
   {
     label: "과목 선택",
     title: "진로와 학업 흐름의 증거",
-    body: "과목을 선택한 이유와 실제로 배운 내용을 설명합니다. 대학마다 평가 기준이 다르므로 전공과 연결된 활동만이 유리하다고 단정하지 않습니다."
+    body: "과목을 고른 이유와 실제로 배운 내용을 설명하세요. 전공과 연결된 활동을 보는 기준은 대학마다 다릅니다."
   },
   {
     label: "면접 대비",
@@ -4717,7 +4717,7 @@ function buildCourseDesignerPrintDocument(studentNumber, exportTime, fileTitle) 
   </div>
   ${sections}
   <footer>
-    <p>관심 분야와 과목의 학습 내용을 연결한 추천입니다. 대학의 필수·권장과목을 뜻하지 않습니다. 대학의 공식 조건은 원문과 적용 학년도가 확인된 안내에서 별도로 확인하세요. 최종 선택 전 학교 교육과정과 지원 학년도의 대학 안내를 확인하세요.</p>
+    <p>관심 분야와 수업 내용을 연결한 진로 탐색용 추천입니다. 과목을 고르기 전 학교 편성표를 살펴보고, 대학별 필수·권장 과목은 지원 학년도의 공식 안내 원문에서 확인하세요.</p>
     <p class="export-time">저장 시각: ${escapeHtml(exportTime.display)}</p>
   </footer>
 </body>
@@ -4761,7 +4761,7 @@ function renderCourseDesignerOptionTabs(context) {
         <small>${selectedCourses.length ? `살펴볼 과목 ${selectedCourses.length}개 · ${escapeHtml(preview)}` : "학교 선택과목 찾아보기"}</small>
       </button>
     `;
-  }).join("") + `<p class="student-option-difference">${escapeHtml(explanations)} 추천안은 입시 유불리 순위가 아닙니다.</p>`;
+  }).join("") + `<p class="student-option-difference">${escapeHtml(explanations)} 추천안은 관심 분야별 과목 선택 예시입니다. 지원 조건과 평가 기준은 대학·전형별로 확인하세요.</p>`;
 }
 
 function renderCourseDesignerOptionIntro(profile, context, selections, interests) {
@@ -5262,15 +5262,15 @@ function getCourseDesignerCourseReason(candidate) {
 function getCourseDesignerCourseSourceNote(candidate) {
   const primarySource = getCourseDesignerPrimarySource(candidate);
   if (primarySource === "official-core") {
-    return "2028학년도 공식 대학 자료에서 일부 모집단위가 핵심과목으로 제시한 사례가 있습니다. 모든 대학의 공통 필수과목은 아닙니다.";
+    return "2028학년도 공식 자료에서 일부 모집단위가 제시한 핵심과목 사례입니다. 지원할 대학과 모집단위의 과목 기준을 따로 확인하세요.";
   }
   if (primarySource === "official-recommended") {
     return "2028학년도 공식 대학 자료에서 일부 모집단위가 권장과목으로 제시한 사례가 있습니다. 희망 대학의 최신 안내를 다시 확인하세요.";
   }
   if (primarySource === "field-guide") {
-    return "관심 분야와 과목의 학습 내용을 연결한 추천입니다. 대학의 필수·권장과목을 뜻하지 않습니다.";
+    return "관심 분야와 수업 내용을 연결한 진로 탐색용 추천입니다. 대학별 필수·권장 과목은 공식 안내에서 확인하세요.";
   }
-  return "관심 분야를 넓혀 살펴볼 때 참고할 과목입니다. 대학의 필수·권장과목을 뜻하지 않습니다.";
+  return "관심 분야를 넓혀 볼 때 참고할 과목입니다. 대학별 필수·권장 과목은 공식 안내에서 확인하세요.";
 }
 
 function isCourseDesignerLinkedSubject(candidate) {
@@ -5404,12 +5404,12 @@ function renderCurriculum() {
   renderCurriculumSummary(plan, semesterKeys, semesterCourses);
   const unconfirmed = allScopeCourses.some(course => course.semesters.some(key => semesterKeys.includes(key) && getCourseOpeningStatus(course, [key]) === 'unconfirmed'));
   $('#curriculumAvailabilityNote').textContent = '학교지정 과목은 개설 확정입니다. 온라인 수업 여부와 선택 묶음의 택N 조건은 별도로 확인하세요.'
-    + (state.curriculumOffering === 'open' ? ' 지금은 개설 확정 과목만 표시합니다. 편성 학점은 목록을 좁혀도 바뀌지 않습니다.' : unconfirmed ? ' 학생선택 과목 중 개설 확인이 필요한 과목은 수요 조사와 학교 안내를 확인하세요.' : ' 학생선택 과목은 개설 표시와 선택 묶음을 함께 확인하세요.')
+    + (state.curriculumOffering === 'open' ? ' 개설이 확정된 과목만 보는 중입니다. 편성 학점은 전체 편성표 기준입니다.' : unconfirmed ? ' 학생선택 과목 중 개설 확인이 필요한 과목은 수요 조사와 학교 안내를 확인하세요.' : ' 학생선택 과목은 개설 표시와 선택 묶음을 함께 확인하세요.')
     + (plan.approvedSummary ? ` 확정 합계: 교과 ${plan.approvedSummary.courseCredits} + 창체 ${plan.approvedSummary.creativeCredits} = 총 ${plan.approvedSummary.totalCredits}학점.` : '')
     + ((plan.dataQualityNotes || []).length ? ' 원본 확인 필요: ' + plan.dataQualityNotes.join(' ') : '')
     + (state.curriculumDepartment === 'military' ? ' 부사관과 진로·임용 정보는 부사관과 홈에서 확인하세요.' : '');
   const unresolved = getCurriculumSummaryForScope(plan, semesterKeys).unresolvedTerms || [];
-  if (unresolved.length) $('#curriculumPlanDescription').textContent += ' · 이 편성의 일부 과목 행과 선택 묶음은 원본 학기 합계와 일치하지 않아 추가 확인이 필요합니다. 합계는 원본 편성표의 학기 합계를 표시하며, 후보 과목 학점을 모두 더한 값이 아닙니다.';
+  if (unresolved.length) $('#curriculumPlanDescription').textContent += ' · 표시한 합계는 원본 편성표의 학기 합계입니다. 일부 과목과 선택 묶음은 원본 합계와 차이가 있어 학교 편성표를 다시 확인해야 합니다.';
   updateCurriculumSortHeaders();
   $("#curriculumTableBody").innerHTML = semesterCourses.length
     ? visibleCourses.map((course) => renderCurriculumRow(course, semesterKeys, courseGroupMap.get(course.id) || [])).join("")
@@ -6334,11 +6334,11 @@ function renderUniversityRecommendationCard(record) {
       </div>
       <div class="subject-badge-section">
         <b>${record.verificationStatus === "verified" ? "대학 자료의 핵심과목" : "참고 자료의 핵심과목"}</b>
-        ${renderSubjectBadgeRow(coreSubjects, "core", "현재 자료에서는 핵심과목을 확인할 수 없습니다. 대학이 핵심과목을 지정하지 않았다는 뜻은 아닙니다. 해당 학년도 대학 안내를 확인하세요.")}
+        ${renderSubjectBadgeRow(coreSubjects, "core", "현재 자료에서 핵심과목 미확인. 지정 여부는 지원 학년도의 대학 공식 안내에서 확인하세요.")}
       </div>
       <div class="subject-badge-section">
         <b>${record.verificationStatus === "verified" ? "대학 자료의 권장과목" : "참고 자료의 권장과목"}</b>
-        ${renderSubjectBadgeRow(recommendedSubjects, "recommended", "현재 자료에서는 권장과목을 확인할 수 없습니다. 대학이 권장과목을 지정하지 않았다는 뜻은 아닙니다. 해당 학년도 대학 안내를 확인하세요.")}
+        ${renderSubjectBadgeRow(recommendedSubjects, "recommended", "현재 자료에서 권장과목 미확인. 지정 여부는 지원 학년도의 대학 공식 안내에서 확인하세요.")}
       </div>
       <p class="content-status-note">${record.verificationStatus === "incomplete-note" ? "조건 확인 필요: 이 자료는 적용 대상이나 학점·단위를 확인해야 합니다. 아래 내용을 확정된 지원 조건으로 사용하지 마세요." : record.verificationStatus === "verified" ? "공식 원문의 적용 학년도와 조건을 함께 확인하세요." : "적용 학년도와 공식 원문 조건을 확인한 뒤 과목 선택에 참고하세요."}</p>
       <small>적용 대입학년도: ${record.admissionYear ? escapeHtml(record.admissionYear) : "확인 필요"}</small>
@@ -6807,7 +6807,7 @@ function getSubjectRelationCompareNames(subject) {
 
 function getSubjectConnectionPoint(course) {
   const name = course.name || "이 과목";
-  return `${name}에서 배우는 개념과 탐구 방법을 아래 학과의 공부와 비교해 보세요. 학과 예시는 대학의 필수 이수 과목을 뜻하지 않습니다.`;
+  return `${name}에서 배우는 개념과 탐구 방법을 아래 학과의 공부와 비교해 보세요. 학과별 공부를 알아보는 예시입니다. 대학별 필수 이수 과목은 공식 안내에서 확인하세요.`;
 }
 
 function renderRecommendationCard(record) {
@@ -6832,7 +6832,7 @@ function renderRecommendationCard(record) {
         ${renderSubjectBadgeRow(getRecordSuggestedSubjects(record), "suggested", "추가 추천과목은 상담 과정에서 보완합니다.")}
       </div>
       ${renderRecommendationDepartmentExamples(record)}
-      <p>${escapeHtml(record.note)}</p><small>관심 분야와 과목의 학습 내용을 연결한 추천입니다. 대학의 필수·권장과목을 뜻하지 않습니다.</small>
+      <p>${escapeHtml(record.note)}</p><small>관심 분야와 수업 내용을 연결한 진로 탐색용 추천입니다. 대학별 필수·권장 과목은 공식 안내에서 확인하세요.</small>
     </article>
   `;
 }
@@ -7670,7 +7670,7 @@ function renderSelfEvaluationIdentity() {
   const note = $('#selfEvalSessionNote');
   if (note) note.textContent = state.selfEvalOwnerConfirmed
     ? `${state.selfEvalStudentNumber} 작성 중 · ${state.selfEvalDeviceMode === 'personal' ? '이 브라우저' : '이 탭'}에만 저장합니다. 다른 학생이면 작성 마치기를 누르세요.`
-    : '학번과 저장할 곳을 확인하고 작성 시작을 누르세요. 이전 학생의 내용은 자동으로 불러오지 않습니다.';
+    : '학번과 저장할 곳을 확인한 뒤 작성 시작을 누르세요. 입력한 학번으로 저장된 내용만 자동으로 열립니다.';
   $all('#selfEvalForm textarea, #creativeEvalForm textarea, [data-self-eval-competency], [data-creative-eval-competency]').forEach(input => input.disabled = !state.selfEvalOwnerConfirmed);
 }
 
@@ -7951,7 +7951,7 @@ function openCreativeEvalFlowPopup() {
   title.textContent = series?.label || "3개년 성장 흐름";
   content.innerHTML = `
     <p class="subject-info-copy">
-      같은 활동을 반복하는 흐름이 아닙니다. 1학년의 관찰과 질문을 2학년의 비교·분석으로 발전시키고,
+      1학년의 관찰과 질문을 2학년의 비교·분석으로 발전시키고,
       3학년에는 검증·한계·대안까지 다루는 방식으로 심화합니다.
     </p>
     <div class="creative-flow-summary">
@@ -7981,7 +7981,7 @@ function openCreativeEvalFlowPopup() {
       <p>사례의 주제를 가져오는 것이 아니라 내가 실제로 발견한 문제, 사용한 자료, 맡은 역할, 확인한 변화와 한계를 같은 구조로 정리합니다.</p>
     </div>
     <p class="subject-info-caution">
-      아래 흐름은 공식 평가 관점과 학교 교육활동의 기록 원칙을 참고해 만든 가상 사례입니다. 실제 학생의 기록을 복제한 자료가 아닙니다.
+      공식 평가 관점과 학교 교육활동 기록 원칙을 참고해 새로 만든 가상 사례입니다.
     </p>
   `;
   modal.hidden = false;
@@ -9066,7 +9066,7 @@ function addCourseToPlan(courseId, grade, semester, zone) {
   const semesterKey = `${grade}-${semester}`;
 
   if (course.semesters?.length && !course.semesters.includes(semesterKey)) {
-    showToast("이 과목은 해당 학기에 편성된 과목이 아닙니다.");
+    showToast("선택한 학기의 편성표에 없는 과목입니다. 편성 학기를 확인하세요.");
     return false;
   }
 
@@ -9237,7 +9237,7 @@ function renderPlannerReview() {
   const entries = getPlannerReviewEntries();
   target.hidden = !entries.length;
   target.innerHTML = entries.length ? `<h3>교육과정 변경 확인 · ${entries.length}건</h3>
-    <p>이전 선택은 아래에 보관했습니다. 확인 전에는 선택 과목 수와 학점에 포함하지 않습니다. 학기가 바뀐 과목은 해당 학기에서 다시 골라 주세요.</p>
+    <p>이전 선택은 아래에 보관했습니다. 현재 편성에 맞게 다시 담은 과목부터 선택 과목 수와 학점에 반영합니다. 편성 학기가 바뀌었다면 해당 학기에서 다시 골라 주세요.</p>
     ${entries.map(entry => {
       const course = getPlannerCurriculumPlan().courses.find(c => c.id === entry.item?.id);
       const name = entry.item?.snapshot?.name || entry.item?.name || course?.name || entry.item?.id || "과목 정보 확인 필요";
@@ -9557,7 +9557,7 @@ function beginStudentDraftSession() {
 }
 function importLegacyStudentDrafts() {
   if (!requireSelfEvaluationStudentNumber()) return;
-  if (!window.confirm('이전 버전의 공용 저장 내용은 작성자를 구분할 수 없습니다. 본인이 작성한 자료임을 확인했나요? 가져오기는 현재 빈 항목에만 적용되며 기존 원본과 현재 작성 내용을 덮어쓰지 않습니다.')) return;
+  if (!window.confirm('이전 버전의 공용 저장 자료에는 작성자 구분이 없습니다. 본인이 작성한 자료인지 확인했나요? 현재 빈 항목만 채우고, 원본과 이미 작성한 내용은 그대로 둡니다.')) return;
   try {
     const previousSubject = JSON.parse(localStorage.getItem(SELF_EVAL_STORAGE_KEY));
     const previousCreative = JSON.parse(localStorage.getItem(CREATIVE_EVAL_STORAGE_KEY));
@@ -9600,7 +9600,7 @@ function getCurriculumDataWarning(planKey) {
   const plan=curriculumData.plans[planKey];
   if (!plan) return '';
   const summary=getCurriculumSummaryForScope(plan,Object.keys(plan.summary || {}));
-  return summary.unresolvedTerms?.length ? ' · 원본 자료 확인 필요: 일부 과목 행·선택 묶음이 학기 합계와 일치하지 않습니다. 편성 합계는 원본 기준으로 유지했으며, 선택 확정 전 학교 원자료를 확인하세요.' : '';
+  return summary.unresolvedTerms?.length ? ' · 일부 과목과 선택 묶음의 학점 합계에 차이가 있습니다. 표시 학점은 원본 편성표 기준입니다. 확정 전에 학교 편성표를 확인하세요.' : '';
 }
 
 // History restoration can fill a search input after initial rendering.

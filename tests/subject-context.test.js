@@ -51,5 +51,5 @@ test('new classroom plans attach only to the same curriculum subject and show co
  const {w}=fixture(),api=w.AnjwaSubjectProfile,plan={learningBridge:'벡터의 방향과 크기를 경로에 연결합니다.',careerConnections:[{major:'수학과',reason:'벡터의 합으로 이동을 설명합니다.'}],activityPlans:[{title:'두 경로 비교',question:'경로의 합은 같은가요?',materials:'좌표가 있는 모눈종이',steps:['경로를 표시합니다.','벡터의 합을 계산합니다.'],output:'벡터 비교표',reflection:'어떤 조건이 달랐나요?',limits:'가상 좌표의 비교입니다.'}],basis:'과목 학습 내용을 바탕으로 작성한 앱의 수업용 제안입니다.'},context={classroom:{'2022:기하':plan}};
  const current=api.enrich({curriculum:'2022 개정'},{name:'(온) 기하',subjectId:'2022:기하'},context);
  assert.equal(current.classroomPlan,plan);assert.equal(api.enrich({curriculum:'2015 개정'},{name:'기하',subjectId:'2015:기하'},context).classroomPlan,null);
- const html=api.renderContext(current);assert.match(html,/수업 개념으로 해볼 활동/);assert.match(html,/벡터의 합을 계산합니다/);assert.match(html,/실제 수행평가 계획을 뜻하지 않습니다/);
+ const html=api.renderContext(current);assert.match(html,/수업 개념으로 해볼 활동/);assert.match(html,/벡터의 합을 계산합니다/);assert.match(html,/대학의 이수 조건과 학교의 실제 수행평가 계획은 각각 공식 안내에서 확인/);
 });

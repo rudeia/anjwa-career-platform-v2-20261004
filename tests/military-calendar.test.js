@@ -29,7 +29,7 @@ test('course, branch, stage and annual/individual filters compose without crossi
 test('restored filter values cannot bypass service/date validation and empty state is explicit',()=>{
  const p=state({course:'sw268',month:'2030-01',day:'2026-11-31',kind:'constructor',level:'verified'},'navy');
  assert.equal(p.course,'all');assert.equal(p.month,'2026-11');assert.equal(p.day,fixed);assert.equal(p.kind,'all');assert.equal(p.level,'all');
- const html=C.renderContent(D,state({course:'navy-general'}),'navy',fixed);assert.match(html,/날짜 미확인/);assert.match(html,/모집이 없다는 뜻은 아닙니다/);assert.doesNotMatch(html,/undefined|NaN/);
+ const html=C.renderContent(D,state({course:'navy-general'}),'navy',fixed);assert.match(html,/날짜 미확인/);assert.match(html,/등록된 일정 0건.*모집 여부와 실제 일정은 .*공식 공고에서 확인하세요/);assert.doesNotMatch(html,/undefined|NaN/);
 });
 test('calendar renders every day, accessible selected/today states, escaped text and safe source links',()=>{
  const p=state();const html=C.renderContent(D,p,'all',fixed);assert.equal((html.match(/data-calendar-day=/g)||[]).length,30);assert.match(html,/aria-current="date"/);assert.match(html,/2026-11-11[^>]*aria-pressed="true"/);

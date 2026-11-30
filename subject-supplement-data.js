@@ -31,7 +31,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
     "scopeNote": "학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "exploratory": true
@@ -67,7 +67,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
     "scopeNote": "학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "exploratory": true
@@ -104,7 +104,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -140,7 +140,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -177,7 +177,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -214,7 +214,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
     "scopeNote": "학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
@@ -257,7 +257,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
     "scopeNote": "학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
@@ -300,7 +300,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -337,7 +337,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
     "scopeNote": "학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
@@ -380,7 +380,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
     "scopeNote": "학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
@@ -423,7 +423,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
     "scopeNote": "학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
@@ -466,7 +466,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
     "scopeNote": "학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
@@ -509,7 +509,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -546,7 +546,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
     "scopeNote": "학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
@@ -588,7 +588,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -625,7 +625,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -662,7 +662,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -699,7 +699,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -736,7 +736,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
     "scopeNote": "학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
@@ -779,7 +779,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -816,7 +816,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -853,7 +853,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -890,7 +890,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -927,7 +927,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -964,7 +964,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
     "scopeNote": "학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
@@ -1007,7 +1007,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
     "scopeNote": "학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
@@ -1050,7 +1050,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
     "scopeNote": "학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
@@ -1093,7 +1093,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -1130,7 +1130,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -1167,7 +1167,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
     "scopeNote": "학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
@@ -1210,7 +1210,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -1247,7 +1247,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -1284,7 +1284,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -1321,7 +1321,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -1358,7 +1358,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
     "scopeNote": "학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
@@ -1401,7 +1401,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -1438,7 +1438,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -1475,7 +1475,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -1512,7 +1512,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -1548,7 +1548,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -1585,7 +1585,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -1622,7 +1622,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -1659,7 +1659,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -1696,7 +1696,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -1733,7 +1733,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -1770,7 +1770,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -1807,7 +1807,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -1844,7 +1844,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -1881,7 +1881,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -1918,7 +1918,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -1955,7 +1955,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -1992,7 +1992,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -2029,7 +2029,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -2066,7 +2066,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -2103,7 +2103,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -2140,7 +2140,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -2177,7 +2177,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
     "scopeNote": "학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
@@ -2220,7 +2220,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
     "scopeNote": "학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
@@ -2263,7 +2263,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -2300,7 +2300,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
     "scopeNote": "학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
@@ -2343,7 +2343,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -2380,7 +2380,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -2417,7 +2417,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -2454,7 +2454,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
     "scopeNote": "학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
@@ -2497,7 +2497,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -2534,7 +2534,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
     "scopeNote": "학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
@@ -2577,7 +2577,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -2614,7 +2614,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -2651,7 +2651,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -2687,7 +2687,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
     "scopeNote": "학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
@@ -2730,7 +2730,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
     "scopeNote": "학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
@@ -2773,7 +2773,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
     "scopeNote": "학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
@@ -2816,7 +2816,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -2853,7 +2853,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -2890,7 +2890,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -2927,7 +2927,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -2964,8 +2964,8 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
-    "scopeNote": "지역명이 붙은 원본 과목명을 유지했습니다. 같은 이름의 과목과 성취기준이 같다고 확정한 것은 아닙니다. 학습 주제와 활동은 탐색 예시입니다.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "scopeNote": "지역명이 붙은 원본 과목명을 유지했습니다. 이름이 같아도 성취기준은 과목별로 확인하세요. 학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
       {
@@ -3007,7 +3007,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -3043,7 +3043,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
     "scopeNote": "학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
@@ -3086,7 +3086,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -3123,7 +3123,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -3160,7 +3160,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -3197,7 +3197,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "교육부 2015 개정 교육과정 · 학교 편성표 참고",
     "sourceUrl": "https://www.moe.go.kr/boardCnts/view.do?boardID=141&boardSeq=60747&lev=0&m=040401&opType=N&page=22&s=moe&searchType=null&statusYN=W",
-    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 작성했습니다. 학과 연결 이유와 활동은 앱의 해석·제안이며 대학의 공식 지정 과목이 아닙니다.",
+    "sourceNote": "기존 과목 안내와 교육과정 구분을 검토해 학생용으로 정리했습니다. 학과와의 연결 이유와 활동은 앱이 제안한 예시입니다. 대학의 공식 지정 과목은 지원할 대학의 안내에서 확인하세요.",
     "scopeNote": "",
     "relatedMajors": [],
     "applicableCohort": "2024"
@@ -3234,7 +3234,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
     "scopeNote": "학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
@@ -3277,7 +3277,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
     "scopeNote": "학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
@@ -3320,7 +3320,7 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
     "scopeNote": "학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
@@ -3363,8 +3363,8 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
-    "scopeNote": "지역명이 붙은 원본 과목명을 유지했습니다. 비슷한 이름의 과목과 성취기준이 같다고 확정한 것은 아닙니다. 학습 주제와 활동은 탐색 예시입니다.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "scopeNote": "지역명이 붙은 원본 과목명을 유지했습니다. 이름이 비슷해도 성취기준은 과목별로 확인하세요. 학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
       {
@@ -3406,8 +3406,8 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
-    "scopeNote": "지역명이 붙은 원본 과목명을 유지했습니다. 비슷한 이름의 과목과 성취기준이 같다고 확정한 것은 아닙니다. 학습 주제와 활동은 탐색 예시입니다.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "scopeNote": "지역명이 붙은 원본 과목명을 유지했습니다. 이름이 비슷해도 성취기준은 과목별로 확인하세요. 학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
       {
@@ -3449,8 +3449,8 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
-    "scopeNote": "지역명이 붙은 원본 과목명을 유지했습니다. 비슷한 이름의 과목과 성취기준이 같다고 확정한 것은 아닙니다. 학습 주제와 활동은 탐색 예시입니다.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "scopeNote": "지역명이 붙은 원본 과목명을 유지했습니다. 이름이 비슷해도 성취기준은 과목별로 확인하세요. 학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
       {
@@ -3492,8 +3492,8 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
-    "scopeNote": "지역명이 붙은 원본 과목명을 유지했습니다. 비슷한 이름의 과목과 성취기준이 같다고 확정한 것은 아닙니다. 학습 주제와 활동은 탐색 예시입니다.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "scopeNote": "지역명이 붙은 원본 과목명을 유지했습니다. 이름이 비슷해도 성취기준은 과목별로 확인하세요. 학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
       {
@@ -3535,8 +3535,8 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
-    "scopeNote": "지역명이 붙은 원본 과목명을 유지했습니다. 비슷한 이름의 과목과 성취기준이 같다고 확정한 것은 아닙니다. 학습 주제와 활동은 탐색 예시입니다.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "scopeNote": "지역명이 붙은 원본 과목명을 유지했습니다. 이름이 비슷해도 성취기준은 과목별로 확인하세요. 학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
       {
@@ -3578,8 +3578,8 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
-    "scopeNote": "지역명이 붙은 원본 과목명을 유지했습니다. 비슷한 이름의 과목과 성취기준이 같다고 확정한 것은 아닙니다. 학습 주제와 활동은 탐색 예시입니다.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "scopeNote": "지역명이 붙은 원본 과목명을 유지했습니다. 이름이 비슷해도 성취기준은 과목별로 확인하세요. 학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
       {
@@ -3620,8 +3620,8 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
-    "scopeNote": "지역명이 붙은 원본 과목명을 유지했습니다. 비슷한 이름의 과목과 성취기준이 같다고 확정한 것은 아닙니다. 학습 주제와 활동은 탐색 예시입니다.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "scopeNote": "지역명이 붙은 원본 과목명을 유지했습니다. 이름이 비슷해도 성취기준은 과목별로 확인하세요. 학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
       {
@@ -3663,8 +3663,8 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
-    "scopeNote": "지역명이 붙은 원본 과목명을 유지했습니다. 비슷한 이름의 과목과 성취기준이 같다고 확정한 것은 아닙니다. 학습 주제와 활동은 탐색 예시입니다.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "scopeNote": "지역명이 붙은 원본 과목명을 유지했습니다. 이름이 비슷해도 성취기준은 과목별로 확인하세요. 학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
       {
@@ -3705,8 +3705,8 @@
     "sourceCheckedAt": "2026-11-11",
     "sourceLabel": "학교 제공 편성표 · 과목명에 따른 탐색 안내",
     "sourceUrl": "",
-    "sourceNote": "학교 편성표의 과목명을 바탕으로 작성한 탐색 설명입니다. 해당 지역 승인 과목의 세부 성취기준이나 실제 실습 내용을 확인한 설명은 아닙니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
-    "scopeNote": "지역명이 붙은 원본 과목명을 유지했습니다. 비슷한 이름의 과목과 성취기준이 같다고 확정한 것은 아닙니다. 학습 주제와 활동은 탐색 예시입니다.",
+    "sourceNote": "학교 편성표의 과목명을 바탕으로 만든 탐색 안내입니다. 지역 승인 과목의 세부 성취기준과 실제 실습 내용은 별도 확인이 필요합니다. 수업 내용은 학교의 과목별 계획을 확인하세요.",
+    "scopeNote": "지역명이 붙은 원본 과목명을 유지했습니다. 이름이 비슷해도 성취기준은 과목별로 확인하세요. 학습 주제와 활동은 탐색 예시입니다.",
     "relatedMajors": [],
     "militaryConnections": [
       {

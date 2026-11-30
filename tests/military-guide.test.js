@@ -50,7 +50,7 @@ test('special forces routes follow the chosen service and preserve the grade-3 e
  assert.equal((render('all').match(/data-special-route=/g)||[]).length,6);
  assert.match(render('navy'),/data-special-route="udt"/);assert.match(render('navy'),/data-special-route="ssu"/);assert.doesNotMatch(render('navy'),/data-special-route="swc"/);
  assert.match(render('army'),/data-special-route="swc"/);assert.doesNotMatch(render('army'),/data-special-route="udt"/);
- assert.match(render('airforce'),/data-special-route="sart"/);assert.match(render('airforce'),/data-special-route="cct"/);assert.doesNotMatch(render('airforce'),/data-special-route="udt"/);assert.match(render('marines'),/data-special-route="recon"/);assert.match(render('all'),/모든 특수부대 모집 과정에 일괄 적용하지 않습니다/);assert.match(render('navy'),/병 모집과 부사관 모집/);
+ assert.match(render('airforce'),/data-special-route="sart"/);assert.match(render('airforce'),/data-special-route="cct"/);assert.doesNotMatch(render('airforce'),/data-special-route="udt"/);assert.match(render('marines'),/data-special-route="recon"/);assert.match(render('all'),/고3 응시와 그해 훈련 입소가 가능한지는 과정별 모집 공고에서 확인하세요/);assert.match(render('navy'),/병 모집과 부사관 모집/);
 });
 test('entry shortcut opens the work tab even when the rank tab was saved',()=>{
  const s=setup({seed:{branch:'navy',cohort:'incoming2027',tab:'ranks'}});

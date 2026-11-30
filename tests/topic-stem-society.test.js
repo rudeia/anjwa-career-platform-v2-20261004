@@ -18,7 +18,7 @@ test('STEM and society activities have distinct processes and complete source-aw
    assert.doesNotMatch(connection.reason,/바탕|도움|출발점/);
    assert.ok(connection.reason.split(/[.!?]/).filter(s=>s.trim()).length<=2,t.id+':sentence count');
   }
-  assert.match(t.careerBasis,/앱의 예시/);assert.match(t.careerBasis,/필수·권장 과목을 뜻하지 않습니다/);
+  assert.match(t.careerBasis,/앱의 예시/);assert.match(t.careerBasis,/대학별 필수·권장 과목은 각 대학의 공식 안내에서 확인/);
   assert.match(t.reference.note,/아이디어/);
   assert.doesNotMatch(JSON.stringify(t.reference),/\/Users\/|OCR_TEXT|page_\d+|\.txt/);
  }

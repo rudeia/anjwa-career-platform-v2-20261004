@@ -49,7 +49,7 @@
       if(!Array.isArray(a.primary)||!Array.isArray(a.alternative)){errors.push(`${g.id}: 과목 목록 오류`);continue;}
       const ids=new Set(g.courses.map(c=>c.id));
       if(new Set(a.primary).size!==a.primary.length||new Set(a.alternative).size!==a.alternative.length||a.primary.some(id=>!ids.has(id))||a.alternative.some(id=>!ids.has(id)||a.primary.includes(id)))errors.push(`${g.id}: 중복 또는 다른 학기 과목`);
-      if(a.decision==='unknown'&&a.primary.length)errors.push(`${g.id}: 미정 응답에는 우선 희망을 넣지 않습니다.`);
+      if(a.decision==='unknown'&&a.primary.length)errors.push(`${g.id}: 미정으로 응답하려면 우선 희망 과목을 비워 두세요.`);
       if(a.decision!=='unknown'&&a.primary.length!==g.count)errors.push(`${g.id}: ${g.count}개를 고르거나 미정으로 응답하세요.`);
       if(a.alternative.length>2)errors.push(`${g.id}: 대체 희망은 2개까지입니다.`);
       if(!a.conditions||typeof a.conditions!=='object'||Array.isArray(a.conditions)){errors.push(`${g.id}: 참여 조건 형식 오류`);continue;}

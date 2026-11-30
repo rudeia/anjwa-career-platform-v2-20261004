@@ -147,7 +147,7 @@ function renderClassroom(plan,{classroomIntro=true}={}){
  if(!plan)return '';
  const careers=(plan.careerConnections||[]).map(item=>`<article class="subject-context-career"><h4>${esc(item.major)}</h4><p>${esc(item.reason)}</p></article>`).join('');
  const activities=(plan.activityPlans||[]).map(activity=>`<article class="subject-context-activity"><h4>${esc(activity.title)}</h4><dl><div><dt>탐구 질문</dt><dd>${esc(activity.question)}</dd></div><div><dt>준비 자료</dt><dd>${esc(activity.materials)}</dd></div><div><dt>결과물</dt><dd>${esc(activity.output)}</dd></div></dl>${activity.steps?.length?`<ol>${activity.steps.map(step=>`<li>${esc(step)}</li>`).join('')}</ol>`:''}${activity.reflection?`<p><b>돌아볼 질문</b> ${esc(activity.reflection)}</p>`:''}<p><b>해석할 때 주의할 점</b> ${esc(activity.limits)}</p></article>`).join('');
- return `<section class="subject-context-classroom"><h3>수업 개념으로 해볼 활동</h3>${classroomIntro?`<p>${esc(plan.learningBridge)}</p>${careers}`:''}${activities}<p class="subject-context-note">${esc(plan.basis)}${/이수 조건/.test(plan.basis||"") ? "" : " 대학의 이수 조건이나 학교의 실제 수행평가 계획을 뜻하지 않습니다."}</p></section>`;
+ return `<section class="subject-context-classroom"><h3>수업 개념으로 해볼 활동</h3>${classroomIntro?`<p>${esc(plan.learningBridge)}</p>${careers}`:''}${activities}<p class="subject-context-note">${esc(plan.basis)}${/이수 조건/.test(plan.basis||"") ? "" : " 대학의 이수 조건과 학교의 실제 수행평가 계획은 각각 공식 안내에서 확인하세요."}</p></section>`;
 }
 function renderContext(profile,options={}){
  const career=profile.careerPaths||[],activities=profile.activityGuides||[],evidence=profile.universityEvidence||[],evidenceKey=evidence.length?norm(evidence[0].matchedSubject):'';

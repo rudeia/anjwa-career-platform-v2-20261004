@@ -163,7 +163,7 @@ function syncReferenceGradeControl(error = false) {
   } else if (validReferenceGrade(state.referenceGrade)) {
     status.textContent = `${state.referenceGrade.toFixed(2)}등급을 50%·70% CUT과 단순 비교합니다. 입력값은 이 기기에만 저장됩니다.`;
   } else {
-    status.textContent = "선택 입력 · 기기에만 저장되며 합격 가능성을 판정하지 않습니다.";
+    status.textContent = "선택 입력 · 이 기기에만 저장 · 50%·70% CUT 비교용";
   }
 }
 
@@ -321,7 +321,7 @@ function syncRegionExplorer() {
       <button type="button" data-map-university="${escapeHtml(university)}" class="${university === selectedUniversity ? "is-selected" : ""}">
         ${escapeHtml(university)}
       </button>
-    `).join("") || '<p class="region-university-empty">선택한 지역에서 조회할 수 있는 대학이 없습니다.</p>'
+    `).join("") || '<p class="region-university-empty">선택한 지역의 조회 가능 대학 없음</p>'
     : '<p class="region-university-empty">지도에서 지역을 먼저 선택해주세요.</p>';
 }
 
@@ -1011,7 +1011,7 @@ function renderTrendReferenceGroup(entries, type) {
   const otherAdmission = type === "other-admission";
   return `<details class="trend-reference-group${otherAdmission ? " is-other-admission" : ""}">
     <summary>${otherAdmission ? "같은 모집단위의 다른 전형 참고" : "유사 모집단위 참고"} ${entries.length}건</summary>
-    <p>${otherAdmission ? "같은 학과라도 전형별 평가방법과 지원자 집단이 달라 확정 추이에 합치지 않습니다." : "명칭 변경·통합·분리 가능성 또는 학문 분야가 비슷한 자료이며, 공식 계보가 확인되기 전에는 확정 추이에 합치지 않습니다."}</p>
+    <p>${otherAdmission ? "같은 학과의 다른 전형입니다. 평가 방법과 지원자 집단이 달라 참고 자료로 따로 표시합니다." : "명칭 변경·통합·분리 가능성이 있거나 학문 분야가 비슷한 자료입니다. 공식 계보가 확인되기 전까지 참고 자료로만 표시합니다."}</p>
     <div>${entries.map((entry) => {
       const evidenceUrl = entry._lineageEvidence?.sourceUrl || entry.officeSourceUrl || entry.sourceUrl;
       return `<span><b>${escapeHtml(trendReferenceLabel(entry))}</b><strong>${escapeHtml(entry.year)}학년도 ${escapeHtml(entry.department)}</strong><em>${escapeHtml(entry.admission || "전형명 확인 필요")}</em><i>경쟁률 ${escapeHtml(competitionSummary(entry))} · ${escapeHtml(gradeSummary(entry))}</i>${evidenceUrl ? `<a href="${escapeHtml(evidenceUrl)}" target="_blank" rel="noopener noreferrer">근거 보기</a>` : ""}</span>`;
@@ -1034,7 +1034,7 @@ function trendChart(row) {
         <div><strong>확정 3개년 입결 추이</strong><span>동일 명칭 또는 대학 공식 근거로 계보가 확인된 자료만 연결합니다.</span></div>
         <em>${visibleCount}/3개년 확인</em>
       </div>
-      <p class="trend-identity-note">수능최저·모집인원·전형방법·반영비율이 달라졌다는 이유만으로 다른 모집단위로 분리하지 않습니다. 다만 전형명이 달라진 경우에는 대학 공식 근거를 확인한 뒤 연결하며, 바뀐 조건은 학년도별로 따로 보여줍니다.</p>
+      <p class="trend-identity-note">같은 모집단위는 수능최저·모집인원·전형방법·반영비율이 바뀌어도 추이를 이어 봅니다. 전형명이 바뀐 경우에는 대학 공식 근거를 확인한 뒤 연결합니다. 바뀐 조건은 학년도별로 표시합니다.</p>
       <div class="trend-grid">
         ${rows.map((item) => {
           if (!item.id) return `<article class="trend-year is-empty">
@@ -1130,7 +1130,7 @@ function render(resetLimit = false) {
   byId("emptyState").hidden = state.filtered.length !== 0;
   byId("emptyState").innerHTML = special
     ? `<strong>${escapeHtml(special.name)}</strong><span>표준화된 3개년 입결 자료가 없어 임의의 등급 행을 만들지 않았습니다. 2027학년도 공식 모집요강을 확인해 상담카드에 직접 작성하세요.</span><a href="./grade3-consultation-card.html?bucket=exempt">상담카드 별도 지원란에서 작성</a>`
-    : "조건에 맞는 결과가 없습니다.";
+    : "조건에 맞는 검색 결과 없음";
   const cardIds = savedIds();
   const comparisonIds = new Set(AdmissionComparisonStore.read().map((item) => item.id));
   const visibleRows = state.filtered.slice(0, state.visibleCount);
@@ -1173,7 +1173,7 @@ function render(resetLimit = false) {
           </div>
           <section class="target-2027">
             <strong>2027학년도 지원 전형</strong>
-            <p>상담카드에서 2027 공식 모집요강의 학과·전형명을 확인해 입력합니다. 현재 표시된 전형명은 ${escapeHtml(row.year)}학년도 입결 기준이며 2027 전형명으로 간주하지 않습니다.</p>
+            <p>화면의 전형명은 ${escapeHtml(row.year)}학년도 입결 기준입니다. 상담카드에는 2027학년도 공식 모집요강에서 확인한 학과·전형명을 입력하세요.</p>
           </section>
           <dl class="detail-grid">
             ${detailMetric("전형 큰 분류", row.category)}

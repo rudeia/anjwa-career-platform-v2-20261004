@@ -237,7 +237,7 @@ function renderGradeRecords(state = ConsultationCardStore.read()) {
     ? incomplete
       ? `${records.length}과목 중 ${incomplete}과목의 등급·성취도를 확인해야 합니다.`
       : `${records.length}과목의 필수값이 입력되었습니다. 대학별 반영 교과와 예외 규칙은 계산 단계에서 다시 확인합니다.`
-    : "입력한 과목이 없습니다. 대학 환산점수는 과목별 자료가 있어야 계산할 수 있습니다.";
+    : "대학 환산점수를 계산하려면 과목별 성적을 입력하세요.";
   byId("gradeRecordStatus").classList.toggle("is-warning", incomplete > 0);
   byId("gradeRecordList").innerHTML = records.length
     ? records.map(gradeRecordMarkup).join("")
@@ -1059,8 +1059,8 @@ function renderHistoryReferenceGroup(entries, type) {
   const isOtherAdmission = type === "other-admission";
   const title = isOtherAdmission ? "같은 모집단위의 다른 전형 참고" : "유사 모집단위 참고";
   const description = isOtherAdmission
-    ? "학과가 같아도 전형별 평가방법과 지원자 집단이 다르므로 선택한 전형의 입결로 합치지 않습니다."
-    : "학과명 변경·통합·분리 가능성이 있거나 학문 분야가 비슷한 자료입니다. 공식 계보가 확인되기 전에는 선택한 학과의 입결로 합치지 않습니다.";
+    ? "전형별 평가 방법과 지원자 집단의 차이를 고려해 별도 참고 입결로 표시합니다."
+    : "학과명 변경·통합·분리 가능성이 있거나 학문 분야가 비슷한 자료입니다. 대학 공식 자료에서 학과의 연속성을 확인할 때까지 별도 참고 입결로 표시합니다.";
   const officialReferences = entries.filter((entry) => entry.lineageReviewStatus === "approved_reference").length;
   return `<details class="similar-history history-reference-group${isOtherAdmission ? " is-other-admission" : ""}">
     <summary>${title} ${entries.length}건${officialReferences ? ` · 공식 참고 ${officialReferences}건` : ""}</summary>
@@ -1198,8 +1198,8 @@ function renderHistory(item) {
       </div>
     </div>
     ${renderLineageEvidence(item)}
-    <p class="history-identity-note">수능최저·모집인원·전형방법·반영비율이 달라졌다는 이유만으로 다른 모집단위가 되지 않습니다. 전형명까지 달라진 경우에만 대학 공식 근거를 확인한 다음 연결합니다. 연도별로 바뀐 조건은 학년도별 모집요강에서 따로 비교합니다.</p>
-    ${referenceYears.length ? '<p class="history-user-reference-note"><strong>사용자 선택 참고</strong>는 유사 학과를 비교하기 위해 직접 고른 자료이며, 현재 학과의 공식 입결은 아닙니다.</p>' : ""}
+    <p class="history-identity-note">같은 모집단위의 입결은 수능최저·모집인원·전형방법·반영비율이 달라져도 이어서 표시합니다. 전형명이 바뀌면 대학 공식 자료에서 이전 전형과의 연결을 확인합니다. 조건 비교는 학년도별 모집요강을 보세요.</p>
+    ${referenceYears.length ? '<p class="history-user-reference-note"><strong>사용자 선택 참고</strong>는 유사 학과를 비교하도록 직접 고른 별도 참고 자료입니다.</p>' : ""}
     <div class="history-table-wrap"><table class="history-table"><thead><tr><th>학년도</th><th>경쟁률</th><th>학생부 성적</th><th>모집/추합·충원</th><th>출처</th></tr></thead><tbody>${rows}</tbody></table></div>
     ${renderHistoryReferencePicker(item)}
     ${renderHistoryReferenceGroup(suggestionGroups.similarDepartments, "similar-department")}

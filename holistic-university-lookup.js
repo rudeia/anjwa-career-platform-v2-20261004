@@ -19,15 +19,15 @@
       ? `서류 ${track.documentPercent}% · 면접 ${track.interviewPercent}%`
       : `서류 ${track.documentPercent}% · 면접 없음`;
     const criterionNote = track.criterionStatus === "배점 공개" ? "" :
-      '<p class="holistic-lookup-note">확인한 2028학년도 자료에는 서류 평가 항목별 배점이 나와 있지 않습니다.</p>';
+      '<p class="holistic-lookup-note">확인한 2028학년도 자료에 항목별 배점 미기재</p>';
     return `<article class="holistic-lookup-track">
       <h4>${escapeHtml(track.name)}</h4>
       <dl>
-        <div><dt>최종 점수 반영 비율</dt><dd><strong>${escapeHtml(finalScore)}</strong>
+        <div><dt>최종 반영 비율</dt><dd><strong>${escapeHtml(finalScore)}</strong>
           ${track.selectionNote ? `<p class="holistic-lookup-note">${escapeHtml(track.selectionNote)}</p>` : ""}
         </dd></div>
-        <div><dt>수능최저</dt><dd>${escapeHtml(track.minimum)}</dd></div>
-        <div><dt>서류 점수를 매기는 기준</dt><dd>${escapeHtml(track.documentCriteria)}${criterionNote}</dd></div>
+        <div><dt>수능최저</dt><dd>${escapeHtml(track.minimum).replaceAll("\n", "<br>")}</dd></div>
+        <div><dt>서류 평가 기준</dt><dd>${escapeHtml(track.documentCriteria)}${criterionNote}</dd></div>
       </dl>
       <details class="admission-reading-more">
         <summary>선발 단계·면접·원문 보기</summary>
@@ -123,7 +123,7 @@
         return;
       }
       status.textContent = normalizeUniversityName(input.value)
-        ? "이 이름으로 찾은 대학이 없습니다. 다른 이름으로 검색하거나 목록에서 골라 보세요."
+        ? "검색 결과 없음. 다른 이름으로 검색하거나 목록에서 골라 보세요."
         : "대학 이름을 입력하거나 목록에서 골라 보세요.";
     });
 

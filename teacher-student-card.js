@@ -224,7 +224,7 @@
       ? revisions.map((entry) => `<div class="revision-entry"><time>${escapeHtml(localDateTime(entry.editedAt))}</time><p>${escapeHtml(entry.label || "상담카드를 확인했습니다.")}</p></div>`).join("")
       : `<div class="empty-row">${state.mode === "teacher"
         ? "아직 교사 확인 이력이 없습니다."
-        : "학생 제출 원본에는 교사 수정 이력을 적용하지 않습니다."}</div>`;
+        : "학생 제출 원본은 제출 당시 내용만 표시합니다."}</div>`;
   }
 
   function render() {

@@ -58,7 +58,7 @@ test('classroom source basis and school-specific limitations survive in the new 
  assert.equal(classroomCount,22);
  const military=records.find(r=>r.id==='2022:군리더십(광주)'),html=api.render({course:military,guide:military.profile});
  assert.match(html,/지역 승인 과목의 성취기준이나 실제 수업계획을 확인하지 않았습니다/);
- assert.match(html,/특기 배정이나 임용 요건을 뜻하지 않습니다/);
+ assert.match(html,/특기 배정 기준과 임용 요건은 공식 공고에서 확인/);
  const fallback=api.render({course:{name:'예시'},guide:{learning:'설명',activityGuides:[{title:'자료',question:'질문',method:'방법',output:'결과',limits:'범위',gradeBasis:'선수 개념 확인',exampleStatus:'앱의 제안'}]}});
  assert.match(fallback,/참고 자료와 활동 범위/);assert.match(fallback,/선수 개념 확인/);assert.match(fallback,/앱의 제안/);
 });

@@ -43,7 +43,7 @@ test('loading classroom proposals leaves curriculum and original profiles unchan
  for(const plan of Object.values(plans))assert.match(plan.basis,/제안/);
  for(const key of ['2022:사무행정','2022:군리더십(광주)']){
   assert.match(plans[key].basis,/과목명|명칭/);
-  assert.match(plans[key].basis,/확인.*(?:않|아닙)/);
+  assert.match(plans[key].basis,/성취기준.*학교에서 별도로 확인|확인.*(?:않|아닙)/);
   assert.match(plans[key].activityPlans[0].limits,/실제.*수업|성취기준/);
  }
 });
