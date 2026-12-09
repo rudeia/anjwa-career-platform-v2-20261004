@@ -120,3 +120,51 @@ vm.runInNewContext('loadState(); renderCurriculum();', context);
 assert.equal(vm.runInNewContext('state.curriculumSemesters.join(",")', context), "1,2");
 assert.match(summaryElement.innerHTML, /65학점/);
 console.log("curriculum filter tests passed");
+
+// Searching a cohort across all grades leaves the normal view at its original term.
+vm.runInNewContext('state.activeCurriculumScope="semester"; state.curriculumGrade="1"; state.curriculumSemesters=["1"]; state.curriculumSemester="1";', context);
+select("curriculumPlan", "incoming2027");
+select("curriculumSearchScope", "all", "change");
+select("curriculumSearch", "생태와 환경");
+assert.match(element("#curriculumSearchStatus").textContent, /2027학년도 입학생.*1~3학년 전체.*1과목/);
+assert.match(element("#curriculumMobileList").innerHTML, /3학년 2학기.*생태와 환경/);
+assert.equal(element("#curriculumGrade").value, "1");
+assert.equal(element("#curriculumSemester").value, "1");
+select("curriculumSearchScope", "view", "change");
+assert.match(element("#curriculumMobileList").innerHTML, /해당 조건에 맞는 과목이 없습니다/);
+assert.equal(element("#curriculumSearchAll").hidden, false);
+element("#curriculumSearch").focus = () => {};
+element("#curriculumSearchAll").listeners.click();
+assert.match(element("#curriculumMobileList").innerHTML, /생태와 환경/);
+select("curriculumPlan", "incoming2026");
+assert.match(element("#curriculumMobileList").innerHTML, /해당 조건에 맞는 과목이 없습니다/);
+assert.match(element("#curriculumSearchStatus").textContent, /2026학년도 입학생/);
+select("curriculumPlan", "incoming2027");
+select("curriculumSearch", "");
+assert.equal(element("#curriculumGrade").value, "1");
+assert.equal(element("#curriculumSemester").value, "1");
+assert.doesNotMatch(element("#curriculumMobileList").innerHTML, /생태와 환경/);
+
+function followups(planKey, fieldNames) {
+  return JSON.parse(vm.runInNewContext(`
+    state.plannerDepartment = "general";
+    state.plannerPlan = ${JSON.stringify(planKey)};
+    state.plan = createEmptyPlan();
+    for (const name of ${JSON.stringify(fieldNames)}) {
+      const course = getPlannerCurriculumPlan().courses.find(item => item.name === name);
+      const [grade, semester] = course.semesters[0].split("-");
+      state.plan[grade][semester].regular.push({id:course.id});
+    }
+    JSON.stringify(getPlannerScienceFollowups().map(({base, candidates}) =>
+      [base.name, candidates.map(({course, term}) => [course.name, term])]));
+  `, context));
+}
+
+const recommendations = Object.fromEntries(followups("incoming2027", ["(온) 물리학", "(온) 화학", "생명과학", "지구과학"]));
+assert.deepEqual(recommendations["(온) 물리학"], [["(온) 역학과 에너지", "2-2"], ["(온) 전자기와 양자", "3-1"]]);
+assert.deepEqual(recommendations["(온) 화학"], [["(온) 물질과 에너지", "2-2"], ["(온) 화학 반응의 세계", "3-1"]]);
+assert.deepEqual(recommendations["생명과학"], [["세포와 물질대사", "3-1"]]);
+assert.deepEqual(recommendations["지구과학"], [["지구시스템과학", "2-2"], ["행성우주과학", "3-2"]]);
+assert.deepEqual(followups("incoming2025", ["(온) 물리학"]), [["(온) 물리학", [["(온) 역학과 에너지", "3-1"]]]]);
+assert.deepEqual(followups("incoming2024", ["화학Ⅰ"]), [["화학Ⅰ", [["화학Ⅱ", "3-1"]]]]);
+assert.deepEqual(followups("incoming2027", []), []);

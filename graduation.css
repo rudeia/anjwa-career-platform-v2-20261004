@@ -79,3 +79,213 @@
 .graduation-advice {
   margin-block: .8rem;
 }
+
+#home .home-graduation-link {
+  text-align: left;
+  cursor: pointer;
+}
+
+#home .home-graduation-link:hover {
+  border-color: var(--lit-accent, #70548c);
+}
+
+#home .home-graduation-link .home-library-icon {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+#planner #planner-title {
+  flex: 0 1 auto;
+}
+
+#planner #planner-title:focus,
+.graduation-dialog-header h2:focus {
+  outline: none;
+}
+
+#planner #planner-title > span {
+  white-space: normal;
+  word-break: keep-all;
+}
+
+#planner .planner-control-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .8rem;
+}
+
+#planner .planner-settings-row,
+#planner .planner-print-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .7rem 1rem;
+}
+
+#planner .planner-fields {
+  flex: 1 1 29rem;
+  display: grid;
+  grid-template-columns: minmax(6rem, .7fr) minmax(12rem, 1.4fr) minmax(7rem, .9fr);
+  gap: .65rem;
+  min-width: 0;
+}
+
+#planner .planner-save-actions,
+#planner .planner-print-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .45rem;
+  min-width: 0;
+}
+
+#planner .planner-print-row {
+  justify-content: space-between;
+  border-top: 1px solid var(--lit-line, #a99ab3);
+  padding-top: .65rem;
+}
+
+#planner .planner-control-row label {
+  display: grid;
+  gap: .28rem;
+  min-width: 0;
+}
+
+#planner .planner-control-row :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+}
+
+#planner .planner-control-row :is(button, a, summary) {
+  min-height: 44px;
+  width: auto;
+  align-content: center;
+}
+
+#planner .planner-control-row .planner-save-status {
+  margin: 0;
+  text-align: left;
+}
+
+#planner .planner-mode-panel {
+  display: flex;
+  padding: .7rem;
+}
+
+#planner .planner-mode-buttons {
+  width: 100%;
+}
+
+.graduation-dialog {
+  width: min(700px, calc(100% - 1.5rem));
+  max-width: none;
+  max-height: calc(100vh - 1.5rem);
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--lit-line, #a99ab3);
+  border-radius: 12px;
+  background: var(--lit-surface, #fbf9f4);
+  color: var(--lit-ink, #33283d);
+}
+
+.graduation-dialog::backdrop {
+  background: rgb(24 19 30 / 58%);
+}
+
+.graduation-dialog-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .8rem clamp(.85rem, 3vw, 1.4rem);
+  border-bottom: 1px solid var(--lit-line, #a99ab3);
+  background: inherit;
+  background-color: var(--lit-surface, #fbf9f4);
+}
+
+.graduation-dialog-header h2,
+.graduation-dialog-header form {
+  margin: 0;
+}
+
+.graduation-dialog .graduation-panel {
+  margin: 0;
+}
+
+.graduation-context,
+.graduation-pdf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .65rem;
+  margin-bottom: .75rem;
+}
+
+.graduation-context > span {
+  padding-block: .5rem;
+  font-weight: 700;
+}
+
+.graduation-context > label,
+.graduation-pdf-actions > label {
+  flex: 1 1 12rem;
+  max-width: 21rem;
+}
+
+#graduationMissingDetails {
+  margin-bottom: .75rem;
+}
+
+#graduationMissing {
+  columns: 2 13rem;
+}
+
+#graduationMissing li {
+  break-inside: avoid;
+}
+
+#graduationPdfOptions .graduation-pdf-actions {
+  margin-top: .75rem;
+}
+
+#graduationRecordStatus:empty,
+#graduationPdfStatus:empty {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  #planner .planner-fields {
+    grid-template-columns: minmax(5rem, .65fr) minmax(0, 1.35fr);
+    width: 100%;
+  }
+
+  #planner .planner-fields > label:last-child {
+    grid-column: 1 / -1;
+  }
+
+  #planner .planner-save-actions,
+  #planner .planner-print-actions {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  #planner .planner-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #planner .planner-print-actions > label {
+    width: 100%;
+  }
+
+  .graduation-context > label {
+    max-width: none;
+  }
+}

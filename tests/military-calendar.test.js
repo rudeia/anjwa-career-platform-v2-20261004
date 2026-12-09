@@ -75,3 +75,32 @@ test('December review adds verified dates and keeps conflicting dates out of the
  assert.deepEqual(D.events.filter(event=>event.course==='mc419').map(event=>event.start),['2026-11-26']);
  assert.equal(D.events.filter(event=>event.course==='mc420').length,0);
 });
+
+test('date navigation has one Tab stop and arrows cross month boundaries without changing filters',()=>{
+ const handlers={}, root={innerHTML:''};
+ let saved=state({month:'2026-12',day:'2026-12-31',kind:'apply'});
+ let focused;
+ const host={document:{addEventListener:(name,fn)=>handlers[name]=fn,getElementById:id=>id==='military-calendar-root'?root:null,
+   querySelector:selector=>({focus:()=>{focused=selector;}})},
+   localStorage:{getItem:()=>JSON.stringify(saved),setItem:(_,value)=>{saved=JSON.parse(value);}}};
+ const api=C.mount(host,D);
+ const initial=api.renderPage('airforce');
+ assert.equal((initial.match(/data-calendar-day="[^"]+" tabindex="0"/g)||[]).length,1);
+ assert.match(initial,/data-calendar-day="2026-12-31" tabindex="0"/);
+ function press(day,key) {
+   let prevented=false;
+   const button={dataset:{calendarDay:day}};
+   handlers.keydown({key,target:{closest:()=>button},preventDefault(){prevented=true;}});
+   assert.ok(prevented);
+ }
+ press('2026-12-31','ArrowRight');
+ assert.deepEqual([saved.month,saved.day,saved.kind],['2027-01','2027-01-01','apply']);
+ assert.equal(focused,'[data-calendar-day="2027-01-01"]');
+ assert.match(root.innerHTML,/data-calendar-day="2027-01-01" tabindex="0" aria-pressed="true"/);
+ press('2027-01-01','ArrowDown');
+ assert.equal(saved.day,'2027-01-08');
+ press('2027-01-08','ArrowUp');
+ assert.equal(saved.day,'2027-01-01');
+ press('2027-01-01','ArrowLeft');
+ assert.equal(saved.month,'2026-12');
+});

@@ -2737,9 +2737,8 @@ function bindNavigation() {
       state.curriculumDepartment = 'military';
       state.activeCurriculumPlan = /^incoming\d{4}$/.test(cohort || '') && Object.hasOwn(curriculumData.militaryPlans || {},cohort) ? cohort : 'current2027';
       renderCurriculumPlanOptions(); renderCurriculum(); setView('curriculum');
-    } else if (view === 'planner') {
-      switchPlannerDepartment('military', cohort);
-      setView('planner');
+    } else if (view === 'graduation') {
+      openGraduationDialog('military', cohort);
     } else if (['departments','military','militaryEntry','militarySpecialties','militaryCertificates','militaryCalendar'].includes(view)) setView(view);
   });
   window.addEventListener('hashchange', restore);
@@ -2855,6 +2854,12 @@ function bindCurriculumControls() {
     $("#" + id).addEventListener("change", update);
   });
   $("#curriculumSearch").addEventListener("input", renderCurriculum);
+  $("#curriculumSearchScope")?.addEventListener("change", renderCurriculum);
+  $("#curriculumSearchAll")?.addEventListener("click", () => {
+    $("#curriculumSearchScope").value = "all";
+    renderCurriculum();
+    $("#curriculumSearch").focus({ preventScroll: true });
+  });
   $("#curriculumSearchClear")?.addEventListener("click", () => {
     $("#curriculumSearch").value = ""; renderCurriculum(); $("#curriculumSearch").focus({ preventScroll: true });
   });
@@ -2915,6 +2920,20 @@ function bindControls() {
   $("#plannerExportButton")?.addEventListener("click", exportMineCurriculumPdf);
 
   $("#courseSearch")?.addEventListener("input", renderCoursePool);
+  $("#plannerScienceRecommendations")?.addEventListener("click", event => {
+    const button = event.target.closest("[data-planner-science-course]");
+    if (!button) return;
+    state.plannerTargetSemester = button.dataset.term;
+    state.activeGrade = state.plannerTargetSemester[0];
+    const search = $("#courseSearch");
+    search.value = "";
+    saveStudentScreenState();
+    renderCoursePool();
+    renderPlanner();
+    const card = $all("#coursePool [data-course-id]").find(item => item.dataset.courseId === button.dataset.plannerScienceCourse);
+    const target = card?.querySelector("[data-add-course]:not([disabled])") || card?.querySelector("button") || search;
+    target.focus();
+  });
 
   $all(".year-tab").forEach((button) => {
     button.addEventListener("click", () => {
@@ -5391,14 +5410,15 @@ function renderCurriculum() {
   if (updatedTarget) updatedTarget.textContent = formatDateLabel(curriculumData.updated);
 
   const scope = $("#curriculumScope").value;
-  $("#curriculumCourseSectionTitle").textContent = getCurriculumCourseSectionTitle(scope);
   const grade = $("#curriculumGrade").value;
   const semester = $("#curriculumSemester").value;
   const selectedSemesters = state.curriculumSemesters || [semester];
-  const semesterKeys = ["grade", "plan"].includes(scope)
+  const viewSemesterKeys = ["grade", "plan"].includes(scope)
     ? getCurriculumSemesterKeys(scope, grade, semester)
     : selectedSemesters.flatMap((value) => getCurriculumSemesterKeys(scope, grade, value));
   const query = normalizeText($("#curriculumSearch").value);
+  const allGradeSearch = $("#curriculumSearchScope")?.value !== "view";
+  const semesterKeys = query && allGradeSearch ? curriculumSemesterOrder : viewSemesterKeys;
   const activeSearchPanel = document.getElementById?.('curriculumSearchPanel');
   if (query && activeSearchPanel) {
     activeSearchPanel.hidden = false;
@@ -5422,14 +5442,14 @@ function renderCurriculum() {
   const courseGroupMap = buildCourseChoiceGroupMap(choiceGroups);
   const visibleCourses = sortCurriculumCourses(semesterCourses, semesterKeys, courseGroupMap);
 
-  renderCurriculumSummary(plan, semesterKeys, semesterCourses);
+  renderCurriculumSummary(plan, viewSemesterKeys, semesterCourses);
   const unconfirmed = allScopeCourses.some(course => course.semesters.some(key => semesterKeys.includes(key) && getCourseOpeningStatus(course, [key]) === 'unconfirmed'));
   $('#curriculumAvailabilityNote').textContent = '학교지정 과목은 개설 확정입니다. 온라인 수업 여부와 선택 묶음의 택N 조건은 별도로 확인하세요.'
     + (state.curriculumOffering === 'open' ? ' 개설이 확정된 과목만 보는 중입니다. 편성 학점은 전체 편성표 기준입니다.' : unconfirmed ? ' 학생선택 과목 중 개설 확인이 필요한 과목은 수요 조사와 학교 안내를 확인하세요.' : ' 학생선택 과목은 개설 표시와 선택 묶음을 함께 확인하세요.')
     + (plan.approvedSummary ? ` 확정 합계: 교과 ${plan.approvedSummary.courseCredits} + 창체 ${plan.approvedSummary.creativeCredits} = 총 ${plan.approvedSummary.totalCredits}학점.` : '')
     + ((plan.dataQualityNotes || []).length ? ' 원본 확인 필요: ' + plan.dataQualityNotes.join(' ') : '')
     + (state.curriculumDepartment === 'military' ? ' 부사관과 진로·임용 정보는 부사관과 홈에서 확인하세요.' : '');
-  const unresolved = getCurriculumSummaryForScope(plan, semesterKeys).unresolvedTerms || [];
+  const unresolved = getCurriculumSummaryForScope(plan, viewSemesterKeys).unresolvedTerms || [];
   if (unresolved.length) $('#curriculumPlanDescription').textContent += ' · 표시한 합계는 원본 편성표의 학기 합계입니다. 일부 과목과 선택 묶음은 원본 합계와 차이가 있어 학교 편성표를 다시 확인해야 합니다.';
   updateCurriculumSortHeaders();
   $("#curriculumTableBody").innerHTML = semesterCourses.length
@@ -5443,7 +5463,18 @@ function renderCurriculum() {
   if (careerText) careerText.textContent = military ? '부사관과 홈에서 지원 공고를 읽는 법, 군에서 하는 일과 계급, 학교 공부와 연결되는 자격증을 확인하세요.' : '관심 학과의 핵심·권장 과목과 학교 편성표를 비교해 보세요. 학교에 없는 과목은 공동교육과정 등 다른 수강 방법을 담당 선생님과 상담할 수 있습니다.';
   if (careerLink) {careerLink.href = military ? '#militarySpecialties' : './holistic-subjects.html';careerLink.textContent = military ? '부사관 주특기·계급 알아보기' : '학과별 추천 과목 보기';}
   if (state.activeView === 'curriculum') syncDepartmentNavigation();
-  syncCurriculumButtons(scope, grade, semesterKeys);
+  syncCurriculumButtons(scope, grade, viewSemesterKeys);
+  const title = $("#curriculumCourseSectionTitle");
+  if (query && title) title.textContent = `검색 결과 · ${allGradeSearch ? "전 학년" : title.textContent}`;
+  const searchStatus = $("#curriculumSearchStatus");
+  const searchAll = $("#curriculumSearchAll");
+  if (searchStatus) {
+    const cohort = state.activeCurriculumPlan.match(/^incoming(\d{4})$/);
+    const planLabel = cohort ? `${cohort[1]}학년도 입학생` : (plan.label || getCurriculumPlanLabel(state.activeCurriculumPlan));
+    const rangeLabel = allGradeSearch ? "1~3학년 전체" : "현재 조회 범위";
+    searchStatus.textContent = `${planLabel} · ${rangeLabel}${query ? ` · ${visibleCourses.length}과목` : ""}`;
+  }
+  if (searchAll) searchAll.hidden = !query || allGradeSearch || visibleCourses.length > 0 || viewSemesterKeys.length === curriculumSemesterOrder.length;
 }
 
 function syncCurriculumButtons(scope, grade, semesterKeys) {
@@ -5740,13 +5771,6 @@ function getCurriculumSemesterKeys(scope, grade, semester) {
   if (scope === "semesterAllGrades") return ["1", "2", "3"].map((gradeKey) => `${gradeKey}-${semester}`);
   if (scope === "grade") return [`${grade}-1`, `${grade}-2`];
   return [`${grade}-${semester}`];
-}
-
-function getCurriculumCourseSectionTitle(scope) {
-  if (scope === "plan") return "전체 교육과정 과목";
-  if (scope === "semesterAllGrades") return "선택 학기 전학년 과목";
-  if (scope === "grade") return "해당 학년 전체 과목";
-  return "해당 학기 과목";
 }
 
 function updateCurriculumScopeControls(scope) {
@@ -7140,6 +7164,20 @@ function getGraduationResult() {
   });
 }
 
+function openGraduationDialog(department, cohort = "") {
+  const dialog = $("#graduationDialog");
+  if (!dialog || dialog.open) return;
+  switchPlannerDepartment(department, cohort);
+  $("#graduationStudentNumber").value = state.plannerStudentNumber;
+  $("#graduationMissingDetails").open = false;
+  $("#graduationPdfOptions").open = false;
+  $("#graduationRecordStatus").textContent = "";
+  $("#graduationPdfStatus").textContent = "";
+  renderGraduationPanel();
+  dialog.showModal();
+  $("#graduationTitle").focus();
+}
+
 function renderGraduationPanel() {
   const panel = $('#graduationPanel');
   if (!panel || !window.AnjwaGraduation) return;
@@ -7147,11 +7185,18 @@ function renderGraduationPanel() {
   const records = getGraduationRecords();
   const startIndex = records.transferEnabled ? policy.terms.indexOf(records.transferStart) : -1;
   const result = getGraduationResult();
+  const planSelect = $("#graduationPlanSelect");
+  planSelect.innerHTML = $("#plannerPlanSelect").innerHTML;
+  planSelect.value = state.plannerPlan;
+  $("#graduationDepartment").textContent = state.plannerDepartment === "military" ? "부사관과" : "보통과";
+  $("#graduationMissingDetails").hidden = result.ready;
+  $("#graduationMissingSummary").textContent = `남은 항목 ${result.missing.length}개 보기`;
+  $("#graduationPdfOptions").hidden = !result.ready;
   $('#graduationRun').disabled = !result.ready;
   $('#graduationPdf').disabled = !result.ready;
   $('#graduationStatus').textContent = !result.ready
-    ? '아래 항목을 채우면 졸업 학점 점검 버튼이 열립니다.'
-    : '선택과목을 모두 담았습니다. 졸업 학점을 확인해 보세요.';
+    ? '남은 항목을 채우면 졸업 학점을 확인할 수 있습니다.'
+    : '필수 선택과목을 모두 담았습니다. 졸업 학점을 확인해 보세요.';
   $('#graduationMissing').innerHTML = result.missing.map(item => `<li>${escapeHtml(item)}</li>`).join('');
   $('#graduationResult').hidden = true;
   $('#graduationTransfer').setAttribute('aria-expanded', String(records.transferEnabled));
@@ -7212,6 +7257,18 @@ function bindGraduationControls() {
   if (!panel || !policy) return;
   const printScope = $("#plannerPrintScope");
   if (printScope) printScope.innerHTML += ["1", "2", "3", ...policy.terms].map(key => `<option value="${key}">${plannerPrintScopeLabel(key)}</option>`).join("");
+  $("#openGraduationCheck").addEventListener("click", () => openGraduationDialog("general"));
+  $("#graduationPlanSelect").addEventListener("change", event => {
+    switchPlannerPlan(event.target.value);
+    renderGraduationPanel();
+  });
+  $("#graduationChooseCourses").addEventListener("click", () => {
+    $("#graduationDialog").close();
+    selectNextPlannerTarget();
+    renderCoursePool();
+    renderPlanner();
+    setView("planner");
+  });
   const transferStart = $('#graduationTransferStart');
   transferStart.innerHTML += policy.terms.slice(1).map(term => `<option value="${term}">${policy.termLabel(term)}</option>`).join('');
   const update = (status = '') => {
@@ -7714,7 +7771,7 @@ function renderAdditionalCourseForm(grade, semester, selectedCount) {
 
 function exportGraduationPdf() {
   const result = getGraduationResult();
-  if (result.ready) exportMineCurriculumPdf(result);
+  if (result.ready) exportMineCurriculumPdf(result, $("#graduationStudentNumber"));
 }
 
 function plannerPrintScopeLabel(scope) {
@@ -7739,16 +7796,18 @@ function graduationPlanForPrint(result) {
     ${pending}</section>`;
 }
 
-function exportMineCurriculumPdf(result = null) {
+function exportMineCurriculumPdf(result = null, input = $("#plannerStudentNumber")) {
   const graduation = result?.ready ? result : null;
   const scope = graduation ? "all" : $("#plannerPrintScope")?.value || "all";
-  const input = $("#plannerStudentNumber");
-  const studentNumber = normalizeStudentNumber(input?.value || state.plannerStudentNumber);
+  const status = graduation ? $("#graduationPdfStatus") : null;
+  const notify = status ? message => { status.textContent = message; } : showToast;
+  if (status) status.textContent = "";
+  const studentNumber = normalizeStudentNumber(input ? input.value : state.plannerStudentNumber);
   state.plannerStudentNumber = studentNumber;
   saveState(false);
   updateFormValues();
   if (!studentNumber) {
-    showToast("PDF를 내보내려면 학번을 먼저 입력해 주세요.");
+    notify("PDF를 내보내려면 학번을 먼저 입력해 주세요.");
     input?.focus();
     return;
   }
@@ -7757,7 +7816,7 @@ function exportMineCurriculumPdf(result = null) {
   const fileTitle = `${sanitizePdfFilePart(studentNumber)}_${graduation ? "졸업학점점검" : `교육과정_${plannerPrintScopeLabel(scope)}`}_${exportTime.compact}`;
   const printWindow = window.open("", "_blank");
   if (!printWindow) {
-    showToast("PDF 창을 열 수 없습니다. 브라우저의 팝업 허용 여부를 확인해 주세요.");
+    notify("PDF 창을 열 수 없습니다. 브라우저의 팝업 허용 여부를 확인해 주세요.");
     return;
   }
   printWindow.document.open();
@@ -8992,12 +9051,81 @@ function renderFixedCourseChip(course, grade, semester) {
   `;
 }
 
+
+const scienceFollowupCourses = {
+  물리학: ["역학과 에너지", "전자기와 양자"],
+  화학: ["물질과 에너지", "화학 반응의 세계"],
+  생명과학: ["세포와 물질대사", "생물의 유전"],
+  지구과학: ["지구시스템과학", "행성우주과학"],
+  물리학I: ["물리학Ⅱ"],
+  화학I: ["화학Ⅱ"],
+  생명과학I: ["생명과학Ⅱ"],
+  지구과학I: ["지구과학Ⅱ"]
+};
+
+function getPlannerScienceFollowups() {
+  const plan = getPlannerCurriculumPlan();
+  const {canonicalName} = window.ANJWA_STUDENT_MODEL;
+  const science = plan.courses.filter(course => course.area === "과학");
+  const courseById = new Map(science.map(course => [course.id, course]));
+  const followups = science.filter(course => course.category === "진로" && isPlannerChoiceCourse(course) && course.creditTreatment !== "separate");
+  const recommendations = new Map();
+
+  // Use the earliest selected foundation course if it is listed in more than one term.
+  for (const term of curriculumSemesterOrder) {
+    const [grade, semester] = term.split("-");
+    for (const {id} of getPlannedItemsForSemester(grade, semester)) {
+      const base = courseById.get(id);
+      if (!base || base.category !== "일반") continue;
+      const key = canonicalName(base.name);
+      const subjects = scienceFollowupCourses[key];
+      if (!Array.isArray(subjects) || recommendations.has(key)) continue;
+      const names = subjects.map(canonicalName);
+      const offered = followups.flatMap(course => names.includes(canonicalName(course.name))
+        ? course.semesters.filter(candidateTerm => candidateTerm >= term && getCourseOpeningStatus(course, [candidateTerm]) !== "not-open")
+          .map(candidateTerm => ({course, term: candidateTerm}))
+        : []);
+      const candidates = names.flatMap(name => {
+        const terms = offered.filter(item => canonicalName(item.course.name) === name).sort((a, b) => a.term.localeCompare(b.term));
+        const preferred = terms.find(({course, term}) => isCoursePlanned(course.id, term[0], term[2]))
+          || terms.find(candidate => candidate.term > term) || terms[0];
+        return preferred ? [preferred] : [];
+      }).sort((a, b) => a.term.localeCompare(b.term));
+      recommendations.set(key, {base, term, candidates});
+    }
+  }
+  return [...recommendations.values()].filter(item => item.candidates.length);
+}
+
+function renderPlannerScienceFollowups() {
+  const panel = $("#plannerScienceRecommendations");
+  if (!panel || !window.ANJWA_STUDENT_MODEL) return;
+  const recommendations = getPlannerScienceFollowups();
+  panel.hidden = recommendations.length === 0;
+  $("#plannerScienceList").innerHTML = recommendations.map(({base, term, candidates}) => `
+    <li><b>${escapeHtml(base.name)}에서 이어 보기</b>
+      <ul>${candidates.map(({course, term: nextTerm}) => {
+        const {group, selected, disabledByLimit} = getPlannerCourseActionState(course, nextTerm[0], nextTerm[2]);
+        const notes = [
+          group?.shortLabel,
+          nextTerm === term ? "같은 학기 · 시간표 확인" : "",
+          selected ? "이미 담음" : disabledByLimit ? "이 묶음의 선택 수를 채웠어요" : "",
+          getCourseOpeningStatus(course, [nextTerm]) === "unconfirmed" ? "개설 확인 필요" : ""
+        ].filter(Boolean);
+        return `<li><button type="button" class="ghost-button" data-planner-science-course="${escapeAttribute(course.id)}" data-term="${nextTerm}">
+          ${escapeHtml(course.name)} · ${getSemesterLabel(nextTerm)}
+        </button>${notes.length ? `<small>${escapeHtml(notes.join(" · "))}</small>` : ""}</li>`;
+      }).join("")}</ul>
+    </li>`).join("");
+}
+
 function renderCoursePool() {
   const pool = $("#coursePool");
   const guide = $("#recommendBox");
   if (!pool) return;
 
   renderNextPlannerTarget();
+  renderPlannerScienceFollowups();
   const query = normalizeText($("#courseSearch")?.value || "");
   const selectableCourses = getPlannerSelectableCourses()
     .filter((course) => course.semesters.some((semesterKey) => state.plannerTargetSemester ? semesterKey === state.plannerTargetSemester : semesterKey.startsWith(`${state.activeGrade}-`)))
@@ -9094,7 +9222,6 @@ function renderCourseChoiceStatus(course) {
 
 function renderPlanner() {
   renderPlannerReview();
-  renderGraduationPanel();
   renderPlannerFixedView();
   renderPlannerMineView();
   $("#semesterGrid").innerHTML = ["1", "2"].map((semester) => renderSemesterBoard(state.activeGrade, semester)).join("");

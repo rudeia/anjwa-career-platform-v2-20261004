@@ -22,8 +22,8 @@
 <link rel="stylesheet" href="./theme.css?v=2.14.02">
 <link rel="stylesheet" href="./literary.css?v=2.14.02">
 <link rel="stylesheet" href="./literary-interior.css?v=2.16.06">
-<link rel="stylesheet" href="./graduation.css?v=2.17.00">
-<link rel="stylesheet" href="./pocket-note.css?v=2.14.02"><link rel="stylesheet" href="./curriculum-experience.css?v=2.14.02">
+<link rel="stylesheet" href="./graduation.css?v=2.17.01">
+<link rel="stylesheet" href="./pocket-note.css?v=2.14.02"><link rel="stylesheet" href="./curriculum-experience.css?v=2.17.01">
 </head>
   <body class="home-design-app department-screen">
     <div class="app-shell">
@@ -91,6 +91,13 @@
               <span class="home-library-copy"><strong>진학좌표</strong><span>내 대학 진학을 위한 수시카드 작성하기</span></span>
               <span class="home-library-state"><span class="home-library-state-text">진학좌표 열기</span> <span aria-hidden="true">↗</span></span>
             </a>
+          </section>
+          <section class="home-library-block" aria-label="졸업 학점 점검">
+            <button type="button" class="home-library-link home-graduation-link" id="openGraduationCheck" aria-haspopup="dialog" aria-controls="graduationDialog">
+              <span class="home-library-icon" aria-hidden="true">✓</span>
+              <span class="home-library-copy"><strong>졸업 학점 점검</strong><span>내 3년 과목 계획과 졸업 기준을 확인합니다.</span></span>
+              <span class="home-library-state"><span class="home-library-state-text">확인하기</span> <span aria-hidden="true">→</span></span>
+            </button>
           </section>
           <div class="student-start-grid" aria-label="내 상황에서 시작하기">
             <button class="student-start-card" type="button" data-view="courseDesigner" data-student-start="activity"><span class="home-start-icon" aria-hidden="true">◇</span><span><b>진로가 아직 없어요</b><small>어떤 진로가 있을지 궁금해요.</small></span><span aria-hidden="true">›</span></button>
@@ -227,6 +234,14 @@
               <div class="filter-search" id="curriculumSearchPanel" hidden>
                 <label for="curriculumSearch">과목 검색</label>
                 <div class="curriculum-search-row"><input id="curriculumSearch" type="search" enterkeyhint="search" maxlength="200" placeholder="과목명 또는 교과군 검색" /><button type="button" class="ghost-button" id="curriculumSearchClear" aria-label="학교 과목 검색 지우기" hidden>지우기</button></div>
+                <label class="curriculum-search-scope">검색 범위
+                  <select id="curriculumSearchScope">
+                    <option value="all">전 학년(1~3학년)</option>
+                    <option value="view">현재 조회 범위</option>
+                  </select>
+                </label>
+                <p class="curriculum-search-status" id="curriculumSearchStatus" role="status"></p>
+                <button type="button" class="ghost-button" id="curriculumSearchAll" hidden>전 학년에서 찾기</button>
               </div>
             </div>
 
@@ -571,83 +586,41 @@
                 </h2>
                 <button class="ghost-button back-home-button" id="plannerBackButton" data-view="home">첫 화면으로</button>
               </div>
-              <p>학교지정 과목을 먼저 확인하고, 선택과목 창에서 수강하고 싶은 과목을 저장합니다.</p>
+              <p>기본 과목을 확인하고, 듣고 싶은 선택과목을 담아 보세요.</p>
             </div>
-            <div class="control-row planner-control-row">
-              <label>학과<select id="plannerDepartment"><option value="general">보통과</option><option value="military">부사관과</option></select></label>
-              <label>
-                내 학년도
-                <select id="plannerPlanSelect"></select>
-              </label>
-              <label>
-                학번
-                <input id="plannerStudentNumber" type="text" inputmode="numeric" maxlength="12"
-                  autocomplete="off" placeholder="예: 10101" />
-              </label>
-              <button class="primary-button" id="savePlanButton">저장</button>
-              <button class="ghost-button" id="loadPlanButton">저장 내용 불러오기</button>
-              <a class="primary-button planner-demand-link" href="./course-demand.html">선택과목 신청서</a>
-              <label>출력 범위<select id="plannerPrintScope"><option value="all">3년 편성</option></select></label>
-              <button class="primary-button" id="plannerExportButton" type="button">PDF 내보내기</button>
-              <details class="toolbar-more"><summary>더 보기</summary><div><button class="ghost-button reset-button" id="resetPlanButton" type="button">현재 학년도 초기화</button></div></details>
-              <span class="planner-save-status" id="plannerSaveStatus">입력 내용은 이 기기의 브라우저에 저장됩니다.</span>
+            <div class="planner-control-row">
+              <div class="planner-settings-row">
+                <div class="planner-fields">
+                  <label>학과<select id="plannerDepartment"><option value="general">보통과</option><option value="military">부사관과</option></select></label>
+                  <label>입학 학년도<select id="plannerPlanSelect"></select></label>
+                  <label>학번<input id="plannerStudentNumber" type="text" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="예: 10101" /></label>
+                </div>
+                <div class="planner-save-actions">
+                  <button class="primary-button" id="savePlanButton">저장</button>
+                  <button class="ghost-button" id="loadPlanButton">저장 내용 불러오기</button>
+                  <a class="ghost-button planner-demand-link" href="./course-demand.html">선택과목 신청서</a>
+                </div>
+              </div>
+              <div class="planner-print-row">
+                <div class="planner-print-actions">
+                  <label>출력 범위<select id="plannerPrintScope"><option value="all">3년 편성</option></select></label>
+                  <button class="ghost-button" id="plannerExportButton" type="button">PDF 내보내기</button>
+                  <details class="toolbar-more"><summary>더 보기</summary><div><button class="ghost-button reset-button" id="resetPlanButton" type="button">현재 학년도 초기화</button></div></details>
+                </div>
+                <span class="planner-save-status" id="plannerSaveStatus">입력 내용은 이 기기의 브라우저에 저장됩니다.</span>
+              </div>
             </div>
           </div>
 
           <section id="plannerReview" class="planner-review panel" aria-live="polite" hidden></section>
           <div class="planner-mode-panel">
-            <div>
-              <span class="label">진행 순서</span>
-              <h3>기본 과목을 확인하고 선택과목을 담아 내 교육과정으로 확인합니다</h3>
-              <p>학교지정 과목은 기본으로 확인하고, 선택과목은 별도 화면에서 담은 뒤 내 교육과정에서 함께 봅니다.</p>
-            </div>
-            <div class="planner-mode-buttons">
+            <div class="planner-mode-buttons" role="group" aria-label="과목 설계 화면">
               <button class="active" type="button" id="plannerFixedModeButton">기본 교육과정 보기</button>
               <button type="button" id="plannerChoiceModeButton">선택과목 고르기</button>
               <button type="button" id="plannerMineModeButton">내 교육과정 보기</button>
             </div>
           </div>
 
-          <section class="panel graduation-panel" id="graduationPanel" aria-labelledby="graduationTitle">
-            <h3 id="graduationTitle">졸업에 필요한 학점 확인하기</h3>
-            <p>1~3학년 여섯 학기에 필요한 선택과목을 모두 담으면 졸업 학점 기준을 확인할 수 있습니다.</p>
-            <p id="graduationStatus" role="status"></p>
-            <ul id="graduationMissing"></ul>
-            <div class="graduation-actions">
-              <button type="button" class="primary-button" id="graduationRun" disabled>졸업에 필요한 학점 확인하기</button>
-              <button type="button" class="ghost-button" id="graduationPdf" disabled>최종 점검 PDF</button>
-              <button type="button" class="ghost-button" id="graduationTransfer" aria-expanded="false" aria-controls="graduationPrevious">전입생 이수 과목 입력</button>
-            </div>
-            <section id="graduationPrevious" hidden>
-              <h4>이전 학교에서 이수한 과목</h4>
-              <label>안좌고에서 이수할 첫 학기 <select id="graduationTransferStart"><option value="">학기 선택</option></select></label>
-              <p>전입 전 학기에 이수한 과목과 창의적 체험활동을 입력하세요. 안좌고에서 인정 여부를 확인한 뒤 인정 상태를 표시하세요.</p>
-              <form class="graduation-form" data-graduation-form="transfer">
-                <label>학년·학기<select name="term" required></select></label>
-                <label>과목명<input name="subject" required maxlength="70"></label>
-                <label>교과군<select name="group"><option value="">교과군 확인 필요</option></select></label>
-                <label>학점<input name="credits" type="number" inputmode="numeric" min="1" max="192" required></label>
-                <label>인정 상태<select name="status"><option value="pending">학교 확인 필요</option><option value="recognized">졸업 학점으로 인정받음</option></select></label>
-                <button class="ghost-button" type="submit">과목 기록</button>
-              </form>
-              <ul class="graduation-records" data-graduation-records="transfer"></ul>
-            </section>
-            <details>
-              <summary>일과 후 온라인 공동교육과정 기록</summary>
-              <p>일과 후에 들은 온라인 공동교육과정을 기록하세요. 학교가 졸업 학점으로 인정한 과목만 더합니다. 일과 중 온라인 과목은 학교 편성표에 들어 있습니다.</p>
-              <form class="graduation-form" data-graduation-form="external">
-                <label>학년·학기<select name="term" required></select></label>
-                <label>과목명<input name="subject" required maxlength="70"></label>
-                <label>교과군<select name="group"><option value="">교과군 확인 필요</option></select></label>
-                <label>학점<input name="credits" type="number" inputmode="numeric" min="1" max="192" required></label>
-                <label>인정 상태<select name="status"><option value="pending">학교 확인 필요</option><option value="recognized">졸업 학점으로 인정받음</option></select></label>
-                <button class="ghost-button" type="submit">과목 기록</button>
-              </form>
-              <ul class="graduation-records" data-graduation-records="external"></ul>
-            </details>
-            <p id="graduationRecordStatus" role="status"></p>
-            <section id="graduationResult" aria-labelledby="graduationResultHeading" hidden></section>
-          </section>
 
           <div class="planner-fixed-view" id="plannerFixedView"></div>
 
@@ -660,6 +633,12 @@
                 <input id="courseSearch" type="search" placeholder="학교 밖 과목도 검색" />
               </div>
               <div class="recommend-box" id="recommendBox"></div>
+              <details class="recommend-box planner-science-recommendations" id="plannerScienceRecommendations" open hidden>
+                <summary>이어서 들을 과학 과목</summary>
+                <p>고른 과학 과목과 이어지는 진로선택 과목입니다. 과목을 누르면 편성 학기의 선택 후보를 볼 수 있습니다.</p>
+                <ul id="plannerScienceList"></ul>
+                <a href="https://www.hscredit.kr/curriculum/subjects" target="_blank" rel="noopener noreferrer">고교학점제 과목 선택 안내</a>
+              </details>
               <div class="course-pool" id="coursePool"></div>
             </aside>
 
@@ -910,6 +889,66 @@
         </section>
 
       </main>
+      <dialog id="graduationDialog" class="graduation-dialog" aria-labelledby="graduationTitle">
+        <div class="graduation-dialog-header">
+          <h2 id="graduationTitle" tabindex="-1">졸업 학점 점검</h2>
+          <form method="dialog"><button type="submit" class="ghost-button">닫기</button></form>
+        </div>
+        <section id="graduationPanel" class="graduation-panel">
+          <div class="graduation-context">
+            <span id="graduationDepartment"></span>
+            <label>입학 학년도<select id="graduationPlanSelect"></select></label>
+          </div>
+          <p id="graduationStatus" role="status"></p>
+          <details id="graduationMissingDetails">
+            <summary id="graduationMissingSummary">남은 항목 보기</summary>
+            <ul id="graduationMissing"></ul>
+          </details>
+          <div class="graduation-actions">
+            <button type="button" class="ghost-button" id="graduationChooseCourses">과목 고르기</button>
+            <button type="button" class="primary-button" id="graduationRun" disabled>졸업 학점 확인하기</button>
+            <button type="button" class="ghost-button" id="graduationTransfer" aria-expanded="false" aria-controls="graduationPrevious">전입생 이수 과목 입력</button>
+          </div>
+          <section id="graduationPrevious" hidden>
+            <h4>이전 학교에서 이수한 과목</h4>
+            <label>안좌고에서 이수할 첫 학기 <select id="graduationTransferStart"><option value="">학기 선택</option></select></label>
+            <p>전입 전 학기에 이수한 과목과 창의적 체험활동을 입력하세요. 안좌고에서 인정 여부를 확인한 뒤 인정 상태를 표시하세요.</p>
+            <form class="graduation-form" data-graduation-form="transfer">
+              <label>학년·학기<select name="term" required></select></label>
+              <label>과목명<input name="subject" required maxlength="70"></label>
+              <label>교과군<select name="group"><option value="">교과군 확인 필요</option></select></label>
+              <label>학점<input name="credits" type="number" inputmode="numeric" min="1" max="192" required></label>
+              <label>인정 상태<select name="status"><option value="pending">학교 확인 필요</option><option value="recognized">졸업 학점으로 인정받음</option></select></label>
+              <button class="ghost-button" type="submit">과목 기록</button>
+            </form>
+            <ul class="graduation-records" data-graduation-records="transfer"></ul>
+          </section>
+          <details>
+            <summary>일과 후 온라인 공동교육과정 기록</summary>
+            <p>일과 후에 들은 온라인 공동교육과정을 기록하세요. 학교가 졸업 학점으로 인정한 과목만 더합니다. 일과 중 온라인 과목은 학교 편성표에 들어 있습니다.</p>
+            <form class="graduation-form" data-graduation-form="external">
+              <label>학년·학기<select name="term" required></select></label>
+              <label>과목명<input name="subject" required maxlength="70"></label>
+              <label>교과군<select name="group"><option value="">교과군 확인 필요</option></select></label>
+              <label>학점<input name="credits" type="number" inputmode="numeric" min="1" max="192" required></label>
+              <label>인정 상태<select name="status"><option value="pending">학교 확인 필요</option><option value="recognized">졸업 학점으로 인정받음</option></select></label>
+              <button class="ghost-button" type="submit">과목 기록</button>
+            </form>
+            <ul class="graduation-records" data-graduation-records="external"></ul>
+          </details>
+          <p id="graduationRecordStatus" role="status"></p>
+          <section id="graduationResult" aria-labelledby="graduationResultHeading" hidden></section>
+          <details id="graduationPdfOptions" hidden>
+            <summary>최종 PDF 내보내기</summary>
+            <div class="graduation-pdf-actions">
+              <label>학번<input id="graduationStudentNumber" type="text" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="예: 10101" /></label>
+              <button type="button" class="ghost-button" id="graduationPdf" disabled>최종 점검 PDF</button>
+            </div>
+            <p id="graduationPdfStatus" role="status"></p>
+          </details>
+        </section>
+      </dialog>
+
     </div>
 
     <nav class="app-bottom-nav" aria-label="주요 메뉴">
@@ -943,12 +982,12 @@
     <script src="./topic-data.js?v=2.14.02"></script><script src="./topic-stem-society-data.js?v=2.14.02"></script><script src="./topic-arts-language-data.js?v=2.14.02"></script><script src="./topic-data-loader.js?v=2.14.02"></script>
     <script src="./motion.js?v=2.03.00"></script>
     <script src="./military-calendar-data.js?v=2.17.00"></script>
-    <script src="./military-calendar.js?v=2.17.00"></script>
-    <script src="./military-guide.js?v=2.17.00"></script>
+    <script src="./military-calendar.js?v=2.17.01"></script>
+    <script src="./military-guide.js?v=2.17.01"></script>
     <script src="./graduation.js?v=2.17.00"></script>
-    <script src="./app.js?v=2.17.00"></script>
+    <script src="./app.js?v=2.17.01"></script>
     <script src="./pwa-install.js?v=2.14.02" defer></script>
-    <script src="./site-meta.js?v=2.17.00" defer></script>
+    <script src="./site-meta.js?v=2.17.01" defer></script>
     <script src="./button-effects.js?v=20261004c" defer></script>
   </body>
 </html>
