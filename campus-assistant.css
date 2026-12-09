@@ -162,3 +162,6 @@
 
 #campus-assistant .ca-bank{display:flex;gap:6px;flex-wrap:wrap;min-width:100%;padding:3px 0}
 #campus-assistant .ca-faq-list select{max-width:100%}
+
+#yeongi-color-filters{position:absolute;pointer-events:none}
+#campus-ask img,#campus-assistant header img,#campus-assistant .ca-guide>img{filter:url("#yeongi-lavender-skirt")}

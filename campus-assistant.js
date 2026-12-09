@@ -7,6 +7,21 @@
   let enabled = true, compact = false, lastContextView = '';
   try { enabled = localStorage.getItem(storageKey) !== 'off'; compact = localStorage.getItem(compactKey) === 'on'; } catch {}
   const frames = './assets/campus-assistant/yeongi-';
+  // Recolor only the original green cloth; leave all five sprite files intact.
+  const skirtFilter = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  skirtFilter.setAttribute('id', 'yeongi-color-filters');
+  skirtFilter.setAttribute('width', '0');
+  skirtFilter.setAttribute('height', '0');
+  skirtFilter.setAttribute('aria-hidden', 'true');
+  skirtFilter.innerHTML = `<defs><filter id="yeongi-lavender-skirt" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0   -24 24 0 0 -.22" result="clothMask"/>
+    <feColorMatrix in="SourceGraphic" type="matrix" values=".17 .57 .06 0 .51   .17 .57 .06 0 .43   .17 .57 .06 0 .63   0 0 0 1 0" result="lavender"/>
+    <feComposite in="lavender" in2="clothMask" operator="in" result="tintedCloth"/>
+    <feComposite in="SourceGraphic" in2="clothMask" operator="out" result="originalDetails"/>
+    <feComposite in="tintedCloth" in2="originalDetails" operator="arithmetic" k2="1" k3="1"/>
+  </filter></defs>`;
+  document.body.append(skirtFilter);
+
   const art = pose => '<img alt="" draggable="false" src="' + frames + pose + '.webp">';
   const node = (tag, text, cls) => {
     const element = document.createElement(tag);
