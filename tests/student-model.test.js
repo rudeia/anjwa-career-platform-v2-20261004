@@ -65,18 +65,21 @@ test('per-semester credits use choice budget and do not divide it again across s
  c.saved={3:{1:{regular:[{id:choice.id,credits:2,reason:'가상 저장 이유'}]}}};
  const restored=run('normalizePlannerPlan(saved,"incoming2024")');assert.equal(restored['3']['1'].regular.length,0);assert.equal(restored['3']['1'].review[0].item.credits,2);assert.equal(restored['3']['1'].review[0].item.reason,'가상 저장 이유');assert.match(restored['3']['1'].review[0].reasons.join(),/학점/);assert.equal(c.saved[3][1].regular[0].credits,2);
 });
-test('identical reordered options are grouped; subset options name omitted subjects',()=>{
- const target={innerHTML:''};c.document.querySelector=()=>target;
+test('equivalent options are grouped and course differences stay out of the tabs',()=>{
+ const target={innerHTML:''},differences={innerHTML:''};
+ c.document.querySelector=selector=>selector==='#courseDesignerOptionDifferences'?differences:target;
  run(`var originalSelections=getCourseDesignerOptionSelections;
  courseDesignerData.optionProfiles=[{id:'deep',label:'집중',code:'A',description:'가상 비교'},{id:'balanced',label:'균형',code:'B',description:'가상 비교'},{id:'explore',label:'탐색',code:'C',description:'가상 비교'}];
  var testCourses=curriculumData.plans.incoming2026.courses.slice(0,2);
  getCourseDesignerOptionSelections=(_,id)=>({'1':(id==='deep'?testCourses:[...testCourses].reverse()).map(course=>({course}))});
  renderCourseDesignerOptionTabs({});`);
  assert.equal((target.innerHTML.match(/role="tab"/g)||[]).length,0);
- assert.match(target.innerHTML,/과목 구성이 같아/);
- run(`getCourseDesignerOptionSelections=(_,id)=>({'1':(id==='deep'?testCourses.slice(0,1):testCourses).map(course=>({course}))});renderCourseDesignerOptionTabs({});`);
+ assert.equal(target.hidden,true);
+ assert.equal(differences.hidden,true);
+ run(`state.courseDesignerOption='deep';getCourseDesignerOptionSelections=(_,id)=>({'1':(id==='deep'?testCourses.slice(0,1):testCourses).map(course=>({course}))});renderCourseDesignerOptionTabs({});`);
  assert.equal((target.innerHTML.match(/role="tab"/g)||[]).length,2);
- assert.match(target.innerHTML,/이 안에서 빠짐 1학년 공통국어2/);
+ assert.doesNotMatch(target.innerHTML,/살펴볼 과목|공통국어2/);
+ assert.match(differences.innerHTML,/비교 안에만 · 1학년 공통국어2/);
  run('getCourseDesignerOptionSelections=originalSelections');c.document.querySelector=()=>null;
 });
 test('mixed current-year lookup retains each cohort curriculum revision',()=>{

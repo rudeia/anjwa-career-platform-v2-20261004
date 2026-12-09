@@ -10,7 +10,7 @@
     <title>안좌고 교육과정 도우미</title>
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-    <link rel="stylesheet" href="./styles.css?v=2.14.02" />
+    <link rel="stylesheet" href="./styles.css?v=2.17.04-career-results" />
     <link rel="stylesheet" href="./pwa-install.css?v=2.14.02" />
     <link rel="stylesheet" href="./ui-v2.css?v=2.14.02" />
     <link rel="stylesheet" href="./home-design.css?v=2.14.02" />
@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="./literary.css?v=2.14.02">
 <link rel="stylesheet" href="./literary-interior.css?v=2.16.06">
 <link rel="stylesheet" href="./graduation.css?v=2.17.03">
-<link rel="stylesheet" href="./pocket-note.css?v=2.14.02"><link rel="stylesheet" href="./curriculum-experience.css?v=2.17.01">
+<link rel="stylesheet" href="./pocket-note.css?v=2.17.04-career-results"><link rel="stylesheet" href="./curriculum-experience.css?v=2.17.01">
 <link rel="stylesheet" href="./campus-assistant.css?v=2.18.01">
 </head>
   <body class="home-design-app department-screen">
@@ -334,8 +334,18 @@
                 </h2>
                 <button class="ghost-button back-home-button" data-view="home">첫 화면으로</button>
               </div>
-              <p>관심 분야를 찾아보고, 우리학교에서 어떤 과목을 배울 수 있는지 확인합니다.</p>
             </div>
+          </div>
+
+          <div class="course-designer-control-grid course-designer-career-bar">
+            <label>
+              진로 하나 선택
+              <select id="courseDesignerQuickInterest" aria-controls="courseDesignerResults"></select>
+            </label>
+            <label>
+              내 학년도
+              <select id="courseDesignerPlanSelect"></select>
+            </label>
           </div>
 
           <div class="course-designer-document-bar">
@@ -365,20 +375,14 @@
 
           <section class="course-designer-setup" id="courseDesignerSetup"
             data-course-designer-panel="setup" aria-labelledby="course-designer-setup-title">
-            <div class="course-designer-control-grid">
-              <label>
-                내 학년도
-                <select id="courseDesignerPlanSelect"></select>
-              </label>
-              <fieldset class="course-designer-status-fieldset">
-                <legend>지금 어떤 도움이 필요한가요?</legend>
-                <div class="course-designer-status-switch" id="courseDesignerStatusSwitch">
-                  <button type="button" data-course-designer-status="clear">관심 분야가 있어요</button>
-                  <button class="active" type="button" data-course-designer-status="considering">2~3개 분야를 비교할래요</button>
-                  <button type="button" data-course-designer-status="exploring">아직 진로를 모르겠어요</button>
-                </div>
-              </fieldset>
-            </div>
+            <fieldset class="course-designer-status-fieldset">
+              <legend>지금 어떤 도움이 필요한가요?</legend>
+              <div class="course-designer-status-switch" id="courseDesignerStatusSwitch">
+                <button type="button" data-course-designer-status="clear">관심 분야가 있어요</button>
+                <button class="active" type="button" data-course-designer-status="considering">2~3개 분야를 비교할래요</button>
+                <button type="button" data-course-designer-status="exploring">아직 진로를 모르겠어요</button>
+              </div>
+            </fieldset>
 
             <details class="compact-guide"><summary>선택 방법 안내</summary><div class="course-designer-path-guide" id="courseDesignerPathGuide"></div></details>
             <div class="course-designer-exploration" id="courseDesignerExploration" hidden></div>
@@ -412,9 +416,8 @@
             data-course-designer-panel="courses" aria-live="polite" hidden>
             <div class="course-designer-result-head">
               <div>
-                <span class="label">관심 분야와 관련 과목</span>
-                <h3 id="courseDesignerResultTitle">관심 분야와 관련된 과목을 살펴보세요</h3>
-                <p class="course-designer-scope-note">관심 분야와 관련된 과목을 학기별로 비교하세요.</p>
+                <h3 id="courseDesignerResultTitle">추천 과목</h3>
+                <p class="course-designer-result-interests" id="courseDesignerResultInterests" hidden></p>
               </div>
               <div class="course-designer-result-tools">
                 <span id="courseDesignerResultBasis"></span>
@@ -424,11 +427,13 @@
                 </div>
               </div>
             </div>
-            <div class="course-designer-option-tabs" id="courseDesignerOptionTabs" role="tablist" aria-label="과목 선택안 비교"></div>
-            <details class="course-designer-result-detail"><summary>추천안과 비교 방법 보기</summary>
-            <div class="course-designer-option-intro" id="courseDesignerOptionIntro"></div>
-            <div class="course-designer-comparison" id="courseDesignerComparison"></div></details>
+            <div class="course-designer-option-tabs" id="courseDesignerOptionTabs" role="tablist" aria-label="과목 선택안 비교" hidden></div>
             <div class="course-designer-map" id="courseDesignerMap"></div>
+            <details class="course-designer-result-detail">
+              <summary>추천 근거와 분야별 비교</summary>
+              <div class="course-designer-comparison" id="courseDesignerComparison"></div>
+              <div id="courseDesignerOptionDifferences" hidden></div>
+            </details>
             <details class="course-designer-result-detail"><summary>학교에 없는 관련 과목 보기</summary><div class="course-designer-alternatives" id="courseDesignerAlternatives"></div></details>
             <div class="course-designer-caution">
               <b>선택 전에 확인하세요</b>
@@ -1000,7 +1005,7 @@
     <script src="./military-calendar.js?v=2.17.01"></script>
     <script src="./military-guide.js?v=2.17.01"></script>
     <script src="./graduation.js?v=2.17.03"></script>
-    <script src="./app.js?v=2.17.03"></script>
+    <script src="./app.js?v=2.17.04-career-results"></script>
     <script src="./pwa-install.js?v=2.14.02" defer></script>
     <script src="./site-meta.js?v=2.18.01" defer></script>
     <script src="./button-effects.js?v=20261004c" defer></script>

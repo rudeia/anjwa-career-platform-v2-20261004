@@ -47,7 +47,9 @@ const out=path.resolve(__dirname,'../검토/학생관점개선');fs.mkdirSync(ou
  await check('interest → field/course comparison → decision → review',async()=>{
   await interested.locator('[data-student-start="interest"]').click();assert.equal(await interested.evaluate(()=>state.courseDesignerStatus),'clear');
   await interested.locator('.course-designer-interest-group summary').first().click();await interested.locator('[data-course-designer-interest]').first().click();await interested.locator('#courseDesignerGenerateButton').click();
-  assert.ok(await interested.locator('.student-option-difference').innerText());await interested.locator('[data-course-designer-decision="review"]').first().click();
+  assert.match(await interested.locator('#courseDesignerResultTitle').innerText(),/추천 과목$/);
+  assert.doesNotMatch(await interested.locator('#courseDesignerOptionTabs').textContent(), /살펴볼 과목 \d+개|이 안에서 빠짐/);
+  await interested.locator('[data-course-designer-decision="review"]').first().click();
   await interested.locator('#courseDesignerReviewButton').click();await shot(interested,'after-interest-review');
  });
  let planner=await page(390);

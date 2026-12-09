@@ -3654,6 +3654,7 @@ function bindCourseDesignerControls() {
   $("#courseDesignerExportButton")?.addEventListener("click", exportCourseDesignerPdf);
   $("#courseDesignerReviewSaveButton")?.addEventListener("click", () => saveCourseDesignerState(true));
   $("#courseDesignerReviewExportButton")?.addEventListener("click", exportCourseDesignerPdf);
+  bindCourseDesignerQuickInterest();
 
   $("#courseDesignerStepTabs")?.addEventListener("click", (event) => {
     const button = event.target instanceof Element ? event.target.closest("[data-course-designer-step]") : null;
@@ -3661,7 +3662,14 @@ function bindCourseDesignerControls() {
   });
 
   $("#courseDesignerPlanSelect")?.addEventListener("change", (event) => {
+    const refreshSingleInterest = state.courseDesignerStatus === "clear" &&
+      state.courseDesignerInterests.length === 1 && state.courseDesignerGenerated &&
+      !state.courseDesignerNeedsReview && state.courseDesignerStep !== "setup";
     state.courseDesignerPlan = event.target.value;
+    if (refreshSingleInterest) {
+      generateCourseDesignerOptions({scrollToResults:false});
+      return;
+    }
     state.courseDesignerGenerated = false;
     state.courseDesignerNeedsReview = false;
     saveCourseDesignerState();
@@ -3736,8 +3744,31 @@ function bindCourseDesignerControls() {
   $("#courseDesignerReviewButton")?.addEventListener("click", () => setCourseDesignerStep("review"));
   $("#courseDesignerBackToCoursesButton")?.addEventListener("click", () => setCourseDesignerStep("courses"));
 
-  $("#courseDesignerGenerateButton")?.addEventListener("click", generateCourseDesignerOptions);
+  $("#courseDesignerGenerateButton")?.addEventListener("click", () => generateCourseDesignerOptions());
   $("#courseDesignerResetButton")?.addEventListener("click", resetCourseDesigner);
+}
+
+function bindCourseDesignerQuickInterest() {
+  const select = $("#courseDesignerQuickInterest");
+  if (!select) return;
+  const groups = new Map();
+  for (const interest of courseDesignerData.interests || []) {
+    if (!groups.has(interest.group)) groups.set(interest.group, []);
+    groups.get(interest.group).push(interest);
+  }
+  select.innerHTML = '<option value="" disabled>추천받을 진로를 고르세요</option>' +
+    [...groups].map(([group, interests]) => `
+      <optgroup label="${escapeAttribute(group)}">
+        ${interests.map(interest => `<option value="${escapeAttribute(interest.id)}">${escapeHtml(interest.label)}</option>`).join("")}
+      </optgroup>`).join("");
+  select.addEventListener("change", event => chooseCourseDesignerQuickInterest(event.target.value));
+}
+
+function chooseCourseDesignerQuickInterest(interestId) {
+  if (!(courseDesignerData.interests || []).some(interest => interest.id === interestId)) return;
+  state.courseDesignerStatus = "clear";
+  state.courseDesignerInterests = [interestId];
+  generateCourseDesignerOptions({scrollToResults:false});
 }
 
 function renderCourseDesignerPlanOptions() {
@@ -3767,6 +3798,7 @@ function renderCourseDesigner() {
 
   const selected = getSelectedCourseDesignerInterests();
   const config = getCourseDesignerStatusConfig();
+  const quickInterest = $("#courseDesignerQuickInterest");
   const count = $("#courseDesignerInterestCount");
   const summary = $("#courseDesignerSelectionSummary");
   const setup = $("#courseDesignerSetup");
@@ -3790,6 +3822,9 @@ function renderCourseDesigner() {
   }
   if (selected.length > config.max && summary) summary.textContent = `이전에 고른 ${selected.length}개 분야는 유지했습니다. 이 방식에서는 ${config.max}개 이하로 골라 비교합니다. 관심 순서에서 비교할 분야를 정리하세요.`;
   const ready = state.courseDesignerGenerated && selected.length && selected.length <= config.max && !state.courseDesignerNeedsReview;
+  if (quickInterest) {
+    quickInterest.value = ready && state.courseDesignerStatus === "clear" && selected.length === 1 ? selected[0].id : "";
+  }
   if (!ready && state.courseDesignerStep !== "setup") state.courseDesignerStep = "setup";
   if (!["setup", "courses", "review"].includes(state.courseDesignerStep)) state.courseDesignerStep = "setup";
   if (setup) setup.hidden = state.courseDesignerStep !== "setup";
@@ -4048,7 +4083,7 @@ function moveCourseDesignerInterest(interestId, direction) {
   renderCourseDesigner();
 }
 
-function generateCourseDesignerOptions() {
+function generateCourseDesignerOptions({scrollToResults = true} = {}) {
   const selected = getSelectedCourseDesignerInterests();
   const config = getCourseDesignerStatusConfig();
   if (config.requiresExploration && !state.courseDesignerExplorationTags.length) {
@@ -4066,9 +4101,11 @@ function generateCourseDesignerOptions() {
   state.courseDesignerStep = "courses";
   saveCourseDesignerState();
   renderCourseDesigner();
-  window.requestAnimationFrame(() => {
-    $("#courseDesignerStepTabs")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
+  if (scrollToResults) {
+    window.requestAnimationFrame(() => {
+      $("#courseDesignerStepTabs")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
 }
 
 function resetCourseDesigner() {
@@ -4592,19 +4629,20 @@ function renderCourseDesignerResults() {
   const planMeta = recommendationCurriculumPlans.find((plan) => plan.key === state.courseDesignerPlan);
   const basis = $("#courseDesignerResultBasis");
   const resultTitle = $("#courseDesignerResultTitle");
+  const resultInterests = $("#courseDesignerResultInterests");
   if (basis) {
     const entranceYear = Number(state.courseDesignerPlan.replace("incoming", ""));
     basis.textContent = `${getCurriculumPlanLabel(state.courseDesignerPlan)} · ${planMeta?.standard || ""} 개정 · 일반적인 3년 이수 기준 ${entranceYear + 3}학년도 대입 · 교육과정 ${formatDateLabel(curriculumData.updated)}${getCurriculumDataWarning(state.courseDesignerPlan)}`;
   }
   if (resultTitle) {
-    resultTitle.textContent = state.courseDesignerStatus === "clear"
-      ? "관심 분야와 관련된 우리학교 과목을 찾았습니다"
-      : state.courseDesignerStatus === "exploring"
-        ? "좋아하는 활동과 관련된 분야와 과목을 찾았습니다"
-        : "고른 분야에 공통으로 관련된 과목과 분야별 과목을 비교하세요";
+    resultTitle.textContent = selectedInterests.length === 1
+      ? `${selectedInterests[0].label} 추천 과목` : "관심 분야별 추천 과목";
+  }
+  if (resultInterests) {
+    resultInterests.hidden = selectedInterests.length < 2;
+    resultInterests.textContent = selectedInterests.map(interest => interest.label).join(" · ");
   }
   renderCourseDesignerOptionTabs(context);
-  renderCourseDesignerOptionIntro(profile, context, selections, selectedInterests);
   renderCourseDesignerComparison(context, selections, selectedInterests);
   renderCourseDesignerThreeYearMap(context, selections);
   renderCourseDesignerAlternativeList(alternatives, planMeta);
@@ -4780,63 +4818,51 @@ function buildCourseDesignerPrintDocument(studentNumber, exportTime, fileTitle) 
 function renderCourseDesignerOptionTabs(context) {
   const target = $("#courseDesignerOptionTabs");
   if (!target) return;
-  const profiles = courseDesignerData.optionProfiles || [];
-  const sets = profiles.map(profile => ({ profile, ids: [...new Set(Object.entries(getCourseDesignerOptionSelections(context, profile.id)).flatMap(([grade,candidates]) => candidates.map(c => `${grade}|${c.course.id}`)))].sort() }));
-  const unique = [];
-  sets.forEach(item => { const same = unique.find(previous => JSON.stringify(previous.ids) === JSON.stringify(item.ids)); if (same) same.aliases.push(item.profile.label); else unique.push({...item, aliases:[item.profile.label]}); });
-  if (unique.length === 1) {
-    target.innerHTML = '<p class="student-option-difference">선택안의 과목 구성이 같아 하나로 보여줍니다.</p>';
+  const differences = $("#courseDesignerOptionDifferences");
+  const options = new Map();
+  for (const profile of courseDesignerData.optionProfiles || []) {
+    const selections = getCourseDesignerOptionSelections(context, profile.id);
+    const courses = new Map(Object.entries(selections).flatMap(([grade, candidates]) =>
+      candidates.map(({course}) => [`${grade}|${course.id}`, `${grade}학년 ${course.name}`])));
+    const signature = JSON.stringify([...courses.keys()].sort());
+    const existing = options.get(signature);
+    if (existing) existing.profileIds.push(profile.id);
+    else options.set(signature, {profile, profileIds:[profile.id], courses});
+  }
+  target.hidden = options.size < 2;
+  if (differences) {
+    differences.hidden = target.hidden;
+    differences.innerHTML = "";
+  }
+  if (target.hidden) {
+    target.innerHTML = "";
     return;
   }
-  const describe = ids => ids.map(id => {
-    const separator = id.indexOf('|');
-    const course = curriculumData.plans[state.courseDesignerPlan].courses.find(c => c.id === id.slice(separator+1));
-    return course ? `${id.slice(0,separator)}학년 ${course.name}` : '';
-  }).filter(Boolean).join(' · ');
-  const explanations = unique.map(item => {
-    const comparison = unique.filter(other => other !== item).map(other => {
-      const added = describe(item.ids.filter(id => !other.ids.includes(id)));
-      const omitted = describe(other.ids.filter(id => !item.ids.includes(id)));
-      return `${other.aliases.join('·')}과 비교: ${added ? '이 안에 포함 ' + added : '추가 과목 없음'}${omitted ? '; 이 안에서 빠짐 ' + omitted : ''}.`;
-    }).join(' ');
-    return `${item.aliases.join('·')}: ${item.aliases.length > 1 ? '과목 구성이 같아 함께 표시합니다. ' : ''}${comparison || '비교할 안의 과목 구성이 모두 같습니다.'} 선택 이유: ${item.profile.description}`;
-  }).join(' ');
-  target.innerHTML = unique.map(({profile, aliases}) => {
-    const selections = getCourseDesignerOptionSelections(context, profile.id);
-    const selectedCourses = Object.values(selections).flat();
-    const preview = selectedCourses.slice(0, 3).map((candidate) => candidate.course.name).join(" · ");
-    const active = profile.id === state.courseDesignerOption || aliases.includes(profiles.find(p => p.id === state.courseDesignerOption)?.label);
+  const distinct = [...options.values()];
+  const selected = distinct.find(option => option.profileIds.includes(state.courseDesignerOption)) || distinct[0];
+  target.innerHTML = distinct.map(option => {
+    const {profile} = option;
+    const active = option === selected;
     return `
       <button class="course-designer-option-tab${active ? " active" : ""}" type="button" role="tab"
         aria-selected="${active}" data-course-designer-option="${escapeAttribute(profile.id)}">
         <span>${escapeHtml(profile.code)}</span>
-        <b>${escapeHtml(aliases.join(" · "))}</b>
-        <small>${selectedCourses.length ? `살펴볼 과목 ${selectedCourses.length}개 · ${escapeHtml(preview)}` : "학교 선택과목 찾아보기"}</small>
+        <b>${escapeHtml(profile.label)}</b>
       </button>
     `;
-  }).join("") + `<p class="student-option-difference">${escapeHtml(explanations)} 추천안은 관심 분야별 과목 선택 예시입니다. 지원 조건과 평가 기준은 대학·전형별로 확인하세요.</p>`;
-}
-
-function renderCourseDesignerOptionIntro(profile, context, selections, interests) {
-  const target = $("#courseDesignerOptionIntro");
-  if (!target) return;
-  const selectedCount = Object.values(selections).flat().length;
-  const fixedCount = new Set(["1", "2", "3"].flatMap(grade => getCourseDesignerFoundationCourses(context, grade)).map(course => course.id)).size;
-  target.innerHTML = `
-    <div>
-      <span class="course-designer-option-code">${escapeHtml(profile.code)}</span>
-      <div>
-        <h3>${escapeHtml(profile.label)}</h3>
-        <p>${escapeHtml(profile.description)}</p>
-      </div>
-    </div>
-    <dl>
-      <div><dt>관심 분야</dt><dd>${interests.length}</dd></div>
-      <div><dt>살펴볼 과목</dt><dd>${selectedCount}</dd></div>
-      <div><dt>기본 과목</dt><dd>${fixedCount}</dd></div>
-    </dl>
-    <p class="course-designer-option-caution">${escapeHtml(profile.caution)}</p>
-  `;
+  }).join("");
+  if (differences) {
+    const courseDifference = (left, right) => [...left.courses]
+      .filter(([key]) => !right.courses.has(key)).map(([,name]) => escapeHtml(name)).join(" · ");
+    differences.innerHTML = `<h4>선택안별 다른 과목</h4>${distinct.filter(option => option !== selected).map(option => {
+      const currentOnly = courseDifference(selected, option);
+      const otherOnly = courseDifference(option, selected);
+      return `<div><b>${escapeHtml(option.profile.label)}</b><ul>
+        ${currentOnly ? `<li>현재 안에만 · ${currentOnly}</li>` : ""}
+        ${otherOnly ? `<li>비교 안에만 · ${otherOnly}</li>` : ""}
+      </ul></div>`;
+    }).join("")}`;
+  }
 }
 
 function renderCourseDesignerComparison(context, selections, interests) {
@@ -4988,8 +5014,8 @@ function renderCourseDesignerThreeYearMap(context, selections) {
   }
   target.innerHTML = `
     <div class="course-designer-map-head">
-      <div><span class="label">선택과목 살펴보기</span><h3>${nextTerm ? escapeHtml(getSemesterLabel(nextTerm)) + "부터 살펴보세요" : "다음 학년 선택과목이 없습니다"}</h3></div>
-      <span>${nextTerm ? "개설 학기와 선택 묶음을 확인하세요." : "현재 편성표에는 다음 학년 선택 묶음이 없습니다. 현재 학년 과목이나 다른 이수 방법은 선생님과 상담하세요."}</span>
+      <h3>${nextTerm ? escapeHtml(getSemesterLabel(nextTerm)) + "부터 살펴보세요" : "다음 학년 선택과목이 없습니다"}</h3>
+      ${nextTerm ? "" : "<span>현재 학년 과목이나 다른 이수 방법은 선생님과 상담하세요.</span>"}
     </div>
     <div class="course-designer-grade-grid">
       ${grades.map(grade => grade === nextGrade
@@ -5021,7 +5047,7 @@ function renderCourseDesignerGradeCard(context, selectedCourses, grade) {
         </div>
       </details>
       <div class="course-designer-grade-courses">
-        <b>먼저 살펴볼 선택과목 <small>비교 후보 최대 5개 · 입시 우선순위 아님</small></b>
+        <b>먼저 살펴볼 선택과목</b>
         ${selectedCourses.length
           ? renderCourseDesignerSemesterCards(selectedCourses, grade)
           : `<p class="course-designer-grade-empty">이 화면에서 먼저 보여줄 선택과목이 없습니다. 다음 학년 과목을 살펴보거나, 기본 과목에서 관심 분야와 이어지는 질문을 찾아보세요.</p>`}

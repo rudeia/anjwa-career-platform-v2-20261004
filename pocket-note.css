@@ -299,10 +299,10 @@
   }
   @media(max-width:480px) {
     html[data-theme] .course-designer-option-tab {
-      align-content:start;
+      align-content:center;
       gap:7px;
-      padding:10px 6px;
-      min-height:82px;
+      padding:7px 6px;
+      min-height:65px;
     }
     html[data-theme] .course-designer-option-tab > span:not(.button-feedback-wave) {
       width:auto;
@@ -325,8 +325,6 @@
 /* Subject evidence uses the same readable structure in search, planning and dialogs. */
 @media screen {
   html[data-theme] #courseDesigner .course-designer-results {gap:12px;}
-  html[data-theme] #courseDesigner .course-designer-option-tabs > .student-option-difference {margin:0;}
-  html[data-theme] #courseDesigner .course-designer-option-tabs:not(:has(button)) {display:block;}
   html[data-theme] #courseDesigner .course-designer-result-detail {margin:0;}
   html[data-theme] .subject-context-concept {
     padding:12px;
