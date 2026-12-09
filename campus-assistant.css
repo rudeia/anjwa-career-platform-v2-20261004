@@ -1,0 +1,164 @@
+#campus-ask,#campus-setting,#campus-assistant{font-family:inherit}
+#campus-ask[hidden],#campus-setting[hidden]{display:none!important}
+#campus-ask{position:fixed;z-index:65;right:clamp(16px,4vw,42px);bottom:calc(86px + env(safe-area-inset-bottom));display:grid;justify-items:center;gap:2px;border:1px solid #c4d6ca;border-radius:22px;padding:4px 10px 7px;background:#f4faf4;color:#194637;font-weight:800;font-size:12px;box-shadow:0 8px 23px #12372827;cursor:pointer}
+#campus-ask svg{width:49px;height:51px;transform-origin:bottom center}
+#campus-setting{color:inherit;background:transparent;border:1px solid currentColor;border-radius:9px;padding:4px 8px;cursor:pointer}
+#campus-assistant{padding:0;background:#f8fbf8;color:#18362b;border:1px solid #bacdc1;border-radius:20px;max-width:calc(100vw - 24px);width:455px;max-height:calc(100dvh - 112px);margin:auto 20px 84px auto;overflow:auto;box-shadow:0 15px 55px #11251f40;text-align:left}
+#campus-assistant::backdrop{background:#132b2133}
+#campus-assistant header{display:flex;align-items:center;gap:10px;padding:12px 15px;color:#fff;background:#1b4537}
+#campus-assistant header svg{width:38px;height:42px;flex:none}
+#campus-assistant h2{margin:0;font-size:1.1rem;color:inherit}
+#campus-assistant header p{margin:2px 0 0;font-size:12px;color:#e8f4e9}
+#campus-assistant header button{margin-left:auto;color:inherit;background:transparent;border:0;padding:6px 9px;font-size:23px;cursor:pointer}
+#campus-assistant .ca-main{padding:14px;display:grid;gap:10px}
+#campus-assistant .ca-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#campus-assistant label{display:grid;gap:4px;font-size:13px;font-weight:700;min-width:0}
+#campus-assistant input,#campus-assistant select,#campus-assistant .ca-main button{min-height:40px;border:1px solid #aabfb1;border-radius:9px;background:#fff;color:#18362b;font:inherit;padding:5px 8px;min-width:0}
+#campus-assistant .ca-main button{cursor:pointer;font-size:13px}
+#campus-assistant .ca-card{display:grid;gap:5px;padding:9px;background:#fff;border:1px solid #c9d8cc;border-radius:12px}
+#campus-assistant .ca-card p,#campus-assistant .ca-card small,#campus-assistant p{margin:0;overflow-wrap:anywhere}
+#campus-assistant .ca-card small,#campus-assistant .ca-note{color:#415c4d;font-size:12px}
+#campus-assistant .ca-grid{display:grid;gap:7px}
+#campus-assistant .ca-compare{grid-template-columns:repeat(2,minmax(0,1fr))}
+#campus-assistant .ca-actions{display:flex;gap:7px;flex-wrap:wrap}
+#campus-assistant :focus-visible,#campus-ask:focus-visible,#campus-setting:focus-visible{outline:3px solid #e19739;outline-offset:2px}
+@media(max-width:620px){
+#campus-assistant{width:100%;max-width:100%;max-height:min(84dvh,750px);margin:auto 0 0;border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+#campus-ask{right:12px;bottom:calc(77px + env(safe-area-inset-bottom))}
+#campus-assistant input,#campus-assistant select{font-size:16px}
+}
+@media print{#campus-ask,#campus-assistant,#campus-setting,#campus-assistant::backdrop{display:none!important}}
+#campus-ask{min-width:76px;min-height:91px;touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
+#campus-ask svg,#campus-ask img{width:54px;height:60px;object-fit:contain;pointer-events:none}
+#campus-ask.is-compact{right:0;bottom:calc(120px + env(safe-area-inset-bottom));min-width:42px;min-height:79px;width:42px;display:grid;align-content:center;padding:6px 4px;border-radius:13px 0 0 13px}
+#campus-ask.is-compact svg,#campus-ask.is-compact img{width:29px;height:33px}
+#campus-dock-menu{position:fixed;right:15px;bottom:calc(185px + env(safe-area-inset-bottom));background:#f7fbf7;border:1px solid #aabfb1;border-radius:12px;padding:6px;z-index:66;box-shadow:0 7px 20px #16342735}
+#campus-dock-menu[hidden]{display:none}
+#campus-dock-menu button{min-height:44px;border:0;background:transparent;color:#18362b;font:inherit;padding:6px 9px;cursor:pointer}
+#campus-assistant header img{width:38px;height:46px;object-fit:contain;flex:none}
+#campus-assistant .ca-question{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:7px;margin:0}
+#campus-assistant .ca-faq summary{cursor:pointer;font-size:13px;font-weight:750;padding:6px 0}
+#campus-assistant .ca-faq .ca-actions{max-height:185px;overflow-y:auto;padding:4px 1px}
+#campus-assistant .ca-answer{border-color:#afcbb7;background:#f0f7ef}
+@media(max-width:620px){#campus-dock-menu{bottom:calc(178px + env(safe-area-inset-bottom))}}
+@media print{#campus-dock-menu{display:none!important}}
+
+/* Yeongi chat: fixed heading and composer, independently scrolling conversation. */
+#home .home-search>button{
+ flex:0 0 auto;min-height:32px;height:32px;min-width:58px;width:auto;
+ padding:0 10px;border:1px solid #315f49;border-radius:18px;background:#edf5ec;
+ color:#204637;font-weight:750;font-size:13px;box-shadow:none;white-space:nowrap
+}
+#home .home-search>button::before{content:none}
+#home .home-search>button:hover{background:#dcecdf}
+#home .home-search>button:focus-visible{outline:2px solid #b36b1f;outline-offset:2px}
+@media(max-width:580px){
+ #home .home-search{width:62px;min-width:62px;justify-content:center}
+ #home .home-search>button{min-width:51px;height:33px;padding:0 7px}
+ #home .home-search:focus-within{padding:0 4px;gap:2px}
+}
+#campus-assistant[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;height:min(655px,calc(100dvh - 126px));overflow:hidden;border-color:#668a76}
+#campus-assistant::backdrop{background:#10261a77}
+#campus-assistant header{padding:10px 13px;gap:9px}
+#campus-assistant header img{width:39px;height:43px}
+#campus-assistant header button{width:44px;height:44px;margin-left:auto}
+#campus-assistant .ca-context{background:#f1f6ef;border-bottom:1px solid #c7d7ca;padding:0 13px;min-width:0}
+#campus-assistant .ca-context summary{padding:10px 0;color:#365545;font-weight:700;font-size:12px;cursor:pointer}
+#campus-assistant .ca-context .ca-row{padding:0 0 10px}
+#campus-assistant .ca-transcript{min-height:0;overflow:auto;overscroll-behavior:contain;padding:15px 12px;display:flex;flex-flow:column nowrap;gap:13px;background:#f6f8f2;scrollbar-gutter:stable}
+#campus-assistant .ca-turn{display:flex;align-items:flex-start;gap:7px;flex:none}
+#campus-assistant .ca-guide>img{width:31px;height:37px;object-fit:contain;flex:none;margin-top:13px}
+#campus-assistant .ca-student{justify-content:flex-end}
+#campus-assistant .ca-stack{min-width:0;max-width:94%;display:grid;gap:4px}
+#campus-assistant .ca-student .ca-stack{max-width:83%;justify-items:end}
+#campus-assistant .ca-speaker{font-size:11px;font-weight:800;color:#38564b;padding:0 3px}
+#campus-assistant .ca-speech{padding:10px 11px;background:white;color:#18362b;border:1px solid #bfcec1;border-radius:4px 15px 15px 15px;min-width:0;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+#campus-assistant .ca-student .ca-speech{border-radius:15px 4px 15px 15px;background:#dcece0;border-color:#a2b9a6}
+#campus-assistant .ca-course-results,#campus-assistant .ca-compare{display:grid;gap:6px;margin-top:8px}
+#campus-assistant .ca-compare{grid-template-columns:repeat(2,minmax(0,1fr))}
+#campus-assistant .ca-composer{border-top:1px solid #a9bdaf;background:#fff;padding:7px 10px 10px;box-shadow:0 -3px 10px #23463412}
+#campus-assistant .ca-chat-actions{display:flex;align-items:center;gap:4px}
+#campus-assistant .ca-chat-actions button{font:inherit;font-size:12px;min-height:36px;border:0;background:none;padding:4px 7px;color:#305847;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+#campus-assistant .ca-chat-actions button:first-child{margin-right:auto}
+#campus-assistant .ca-question{display:flex;align-items:stretch;gap:7px}
+#campus-assistant .ca-question input{width:100%;height:44px;min-width:0;border:1.5px solid #779685;border-radius:11px;background:#fff;color:#17372a;padding:0 11px;font-size:16px}
+#campus-assistant .ca-question>button{flex:none;min-width:71px;min-height:44px;background:#215540;color:white;border:1.5px solid #143528;border-radius:11px;padding:0 10px;font-size:14px;font-weight:800;cursor:pointer}
+#campus-assistant .ca-question>button:hover{background:#174332}
+#campus-assistant .ca-speech button,#campus-assistant .ca-faq-list button{background:#f0f7ef;border:1px solid #6c8e76;border-radius:9px;color:#224737;font:inherit;font-weight:700;font-size:12px;min-height:44px;padding:5px 9px;cursor:pointer}
+#campus-assistant .ca-speech .ca-actions{margin-top:8px}
+#campus-assistant .ca-faq-list{max-height:min(160px,24dvh);overflow:auto;display:flex;flex-wrap:wrap;gap:5px;padding:3px 1px}
+#campus-assistant .ca-faq-list[hidden]{display:none}
+#campus-assistant .ca-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:620px){
+ #campus-assistant[open]{height:min(83dvh,750px);max-height:83dvh;margin:auto 0 0}
+ #campus-assistant .ca-compare{grid-template-columns:1fr}
+}
+
+/* Navy and lavender preview. The visual palette does not change answer routing. */
+#campus-ask{background:#f2edfc;color:#252149;border-color:#9687b7;box-shadow:0 8px 23px #21163230}
+#campus-dock-menu{background:#f5f0ff;color:#282245;border-color:#9989bd}
+#campus-dock-menu button{color:#282245}
+#campus-assistant{background:#fcfaff;color:#24213e;border-color:#8880a5}
+#campus-assistant::backdrop{background:#20193679}
+#campus-assistant header{background:#222043;color:#fff}
+#campus-assistant header p{color:#e8e0ff}
+#campus-assistant .ca-context{background:#ede7fb;border-bottom-color:#c9bddf}
+#campus-assistant .ca-context summary,#campus-assistant .ca-speaker{color:#4a3f6e}
+#campus-assistant .ca-transcript{background:#f7f4fb}
+#campus-assistant .ca-speech{color:#25213c;border-color:#cec3df}
+#campus-assistant .ca-student .ca-speech{background:#ebdfff;border-color:#aa96cf}
+#campus-assistant .ca-composer{background:#fff;border-top-color:#b8abcd;box-shadow:0 -3px 10px #2b1b4212}
+#campus-assistant .ca-chat-actions button{color:#57437e}
+#campus-assistant .ca-question input{color:#25213c;border-color:#8677ab}
+#campus-assistant .ca-question>button{background:#29244e;color:#fff;border-color:#1c1936}
+#campus-assistant .ca-question>button:hover{background:#3d326d}
+#campus-assistant .ca-speech button,#campus-assistant .ca-faq-list button{color:#39295a;background:#f2ecfc;border-color:#8b78b1}
+#campus-assistant .ca-card{background:#fff;border-color:#cbc0da}
+#campus-assistant .ca-card small,#campus-assistant .ca-note{color:#584b71}
+#campus-assistant select{color:#282245;border-color:#9e8cbd}
+#campus-assistant :focus-visible,#campus-ask:focus-visible,#campus-setting:focus-visible{outline-color:#6e43a0}
+#home .home-search>button{border-color:#645381;background:#f0e9fc;color:#392953}
+#home .home-search>button:hover{background:#e9ddfb}
+#home .home-search>button:focus-visible{outline-color:#6e43a0}
+#campus-assistant .ca-career{display:grid;gap:7px;margin-top:10px}
+#campus-assistant .ca-career>strong:not(:first-child){margin-top:7px}
+#campus-assistant .ca-career>small{color:#584b71}
+#campus-assistant .ca-career>.ca-card{margin:0}
+
+/* The normal launcher is only the visible sprite, not a floating card. */
+#campus-ask:not(.is-compact){
+ width:60px;height:76px;min-width:0;min-height:0;padding:0;
+ background:transparent!important;border:0!important;border-radius:0;box-shadow:none!important;
+ display:block;appearance:none;transform:none!important;isolation:isolate
+}
+#campus-ask:not(.is-compact)::before,#campus-ask:not(.is-compact)::after{display:none!important}
+#campus-ask:not(.is-compact)>span{display:none}
+#campus-ask:not(.is-compact)>img{display:block;width:100%;height:100%;object-fit:contain}
+#campus-ask:not(.is-compact):focus-visible{outline:none;filter:brightness(1.11) contrast(1.12)}
+
+#campus-ask:not(.is-compact){clip-path:polygon(10.4% 22.6%,12.0% 18.1%,16.1% 14.2%,16.1% 12.9%,24.3% 6.5%,36.5% 1.9%,47.1% 1.9%,49.6% 3.2%,58.6% 2.6%,69.2% 5.8%,71.7% 8.4%,74.1% 9.0%,74.1% 10.3%,77.4% 12.3%,80.6% 16.8%,83.1% 25.2%,82.3% 31.0%,79.8% 33.5%,81.5% 38.7%,78.2% 41.9%,74.1% 42.6%,74.1% 43.9%,77.4% 46.5%,76.6% 50.3%,80.6% 52.9%,81.5% 56.8%,83.1% 56.8%,85.5% 54.8%,89.6% 55.5%,91.3% 59.4%,86.4% 61.9%,88.0% 61.9%,89.6% 64.5%,92.9% 66.5%,92.9% 69.0%,88.8% 71.6%,86.4% 71.6%,85.5% 69.7%,83.9% 69.7%,82.3% 71.6%,77.4% 72.3%,77.4% 74.8%,75.7% 76.8%,80.6% 84.5%,79.8% 90.3%,70.8% 92.3%,63.5% 92.3%,63.5% 97.4%,60.2% 98.7%,48.8% 98.1%,47.1% 96.8%,48.0% 92.9%,45.5% 92.9%,44.7% 98.1%,32.4% 98.7%,29.2% 96.8%,30.0% 92.9%,16.1% 91.6%,11.2% 89.7%,11.2% 83.9%,15.3% 78.1%,15.3% 76.1%,13.6% 74.8%,14.5% 71.0%,12.8% 68.4%,17.7% 61.3%,23.4% 56.8%,23.4% 55.5%,31.6% 49.0%,33.2% 49.0%,35.7% 47.1%,30.8% 46.5%,29.2% 45.2%,25.9% 45.2%,26.7% 47.1%,23.4% 47.1%,21.8% 46.5%,19.4% 42.6%,16.9% 42.6%,13.6% 40.6%,13.6% 33.5%,12.0% 32.9%,10.4% 29.7%,10.4% 22.6%)}
+#campus-ask:not(.is-compact):has(img[data-pose="blink"]){clip-path:polygon(12.0% 25.2%,13.6% 18.7%,17.7% 12.9%,21.0% 11.0%,21.0% 9.7%,29.2% 4.5%,37.3% 1.9%,48.0% 1.9%,50.4% 3.2%,61.8% 2.6%,70.0% 5.2%,77.4% 10.3%,77.4% 11.6%,79.8% 12.9%,83.1% 18.1%,84.7% 27.1%,83.9% 31.0%,81.5% 33.5%,83.1% 36.1%,82.3% 40.0%,79.8% 41.9%,75.7% 42.6%,75.7% 43.9%,79.0% 46.5%,78.2% 50.3%,80.6% 51.0%,80.6% 52.3%,82.3% 52.9%,83.1% 56.8%,87.2% 54.8%,89.6% 54.8%,91.3% 56.1%,92.1% 60.0%,88.8% 60.6%,88.0% 61.9%,90.5% 62.6%,94.5% 67.1%,94.5% 69.0%,90.5% 71.6%,88.0% 71.6%,87.2% 69.7%,85.5% 69.7%,83.9% 71.6%,79.0% 72.3%,78.2% 77.4%,82.3% 83.2%,82.3% 90.3%,74.1% 92.3%,64.3% 92.9%,65.1% 97.4%,61.8% 98.7%,50.4% 98.1%,48.8% 96.8%,48.8% 92.3%,46.3% 92.3%,47.1% 96.8%,45.5% 98.1%,34.9% 98.7%,30.8% 97.4%,30.8% 92.3%,21.8% 92.3%,14.5% 91.0%,12.8% 89.7%,12.8% 84.5%,16.9% 78.1%,16.9% 75.5%,15.3% 73.5%,15.3% 67.7%,19.4% 61.9%,21.0% 61.3%,21.0% 60.0%,26.7% 55.5%,26.7% 54.2%,37.3% 47.1%,32.4% 46.5%,30.8% 45.2%,27.5% 45.2%,28.3% 46.5%,25.1% 47.1%,23.4% 46.5%,21.0% 42.6%,18.5% 42.6%,15.3% 40.0%,15.3% 32.9%,13.6% 32.3%,12.0% 25.2%)}
+#campus-ask:not(.is-compact):has(img[data-pose="talk"]){clip-path:polygon(10.4% 21.9%,16.1% 12.3%,24.3% 5.8%,34.9% 1.9%,45.5% 1.9%,48.0% 3.2%,61.8% 3.2%,67.6% 5.2%,75.7% 11.0%,81.5% 20.0%,82.3% 28.4%,80.6% 32.9%,79.0% 33.5%,80.6% 35.5%,80.6% 38.7%,79.0% 41.3%,77.4% 41.3%,76.6% 42.6%,73.3% 42.6%,73.3% 43.9%,76.6% 46.5%,75.7% 51.0%,77.4% 51.0%,79.8% 52.9%,79.8% 56.8%,81.5% 56.8%,83.9% 54.8%,88.0% 55.5%,89.6% 59.4%,85.5% 61.9%,89.6% 64.5%,89.6% 65.8%,92.1% 67.7%,87.2% 71.6%,84.7% 71.6%,84.7% 70.3%,83.1% 69.7%,79.8% 72.3%,75.7% 72.3%,75.7% 75.5%,74.1% 76.8%,79.0% 83.9%,79.0% 90.3%,75.7% 91.6%,61.8% 92.9%,62.7% 96.8%,59.4% 98.7%,47.1% 98.1%,46.3% 92.3%,43.9% 92.9%,44.7% 96.8%,43.1% 98.1%,31.6% 98.7%,29.2% 98.1%,27.5% 96.1%,28.3% 92.9%,14.5% 91.6%,10.4% 89.7%,10.4% 85.2%,15.3% 77.4%,12.8% 75.5%,12.0% 67.7%,16.1% 61.9%,21.8% 57.4%,21.8% 56.1%,27.5% 52.3%,27.5% 51.0%,34.9% 47.7%,27.5% 44.5%,25.9% 44.5%,25.1% 47.1%,22.6% 47.1%,20.2% 45.2%,19.4% 42.6%,16.9% 42.6%,12.8% 40.0%,12.8% 32.9%,10.4% 29.7%,10.4% 21.9%)}
+#campus-ask:not(.is-compact):has(img[data-pose="ready"]){clip-path:polygon(12.8% 20.0%,16.1% 14.2%,22.6% 7.7%,24.3% 7.7%,26.7% 5.2%,30.0% 3.9%,39.0% 1.3%,44.7% 1.3%,49.6% 3.2%,64.3% 3.2%,71.7% 6.5%,78.2% 11.6%,83.1% 20.6%,83.1% 29.7%,80.6% 32.9%,82.3% 37.4%,78.2% 41.3%,74.9% 41.9%,77.4% 43.2%,77.4% 49.0%,79.0% 49.0%,81.5% 51.0%,82.3% 54.8%,85.5% 52.9%,90.5% 53.5%,91.3% 58.1%,87.2% 59.4%,93.7% 64.5%,93.7% 66.5%,89.6% 69.0%,87.2% 69.0%,84.7% 67.1%,84.7% 68.4%,83.1% 68.4%,82.3% 69.7%,78.2% 69.7%,77.4% 74.8%,82.3% 82.6%,81.5% 88.4%,73.3% 90.3%,64.3% 91.0%,65.1% 95.5%,63.5% 96.8%,49.6% 96.1%,49.6% 91.0%,46.3% 91.0%,47.1% 95.5%,45.5% 96.8%,33.2% 96.8%,30.8% 95.5%,31.6% 91.0%,17.7% 89.7%,12.8% 87.1%,13.6% 81.9%,16.9% 75.5%,18.5% 74.8%,20.2% 71.0%,24.3% 67.7%,25.9% 64.5%,28.3% 63.2%,21.8% 61.9%,18.5% 58.7%,18.5% 54.8%,20.2% 51.6%,27.5% 45.8%,25.1% 45.8%,22.6% 43.9%,21.8% 41.3%,17.7% 40.6%,14.5% 37.4%,15.3% 32.3%,12.8% 29.0%,12.8% 20.0%)}
+#campus-ask:not(.is-compact):has(img[data-pose="wave"]){clip-path:polygon(9.1% 21.9%,13.2% 14.2%,19.8% 8.4%,21.4% 8.4%,25.5% 5.2%,34.5% 2.6%,42.6% 2.6%,46.7% 4.5%,59.8% 4.5%,68.8% 8.4%,73.7% 12.3%,79.4% 21.9%,79.4% 31.0%,77.0% 34.2%,77.8% 40.0%,76.2% 41.9%,72.1% 43.2%,74.5% 46.5%,73.7% 49.7%,77.0% 50.3%,77.0% 51.6%,78.6% 52.3%,78.6% 55.5%,83.5% 52.9%,86.0% 52.9%,87.6% 54.2%,88.4% 58.1%,84.3% 58.7%,84.3% 60.0%,86.0% 60.0%,90.9% 64.5%,90.9% 66.5%,88.4% 68.4%,84.3% 69.0%,82.7% 67.1%,80.2% 69.7%,77.8% 69.7%,76.2% 73.5%,74.5% 74.2%,74.5% 76.1%,79.4% 83.9%,79.4% 87.7%,77.8% 89.0%,68.8% 91.0%,61.4% 91.0%,62.3% 94.8%,59.8% 96.8%,47.5% 96.8%,45.9% 95.5%,46.7% 91.0%,43.5% 91.0%,44.3% 94.8%,41.8% 96.8%,29.6% 96.8%,27.9% 95.5%,28.8% 91.0%,16.5% 90.3%,10.8% 88.4%,10.8% 83.2%,12.4% 79.4%,16.5% 72.9%,23.0% 66.5%,23.0% 65.2%,28.8% 61.3%,28.8% 59.4%,23.0% 60.0%,18.1% 58.1%,13.2% 53.5%,13.2% 47.7%,10.8% 46.5%,10.0% 44.5%,13.2% 40.0%,10.8% 38.1%,11.6% 32.3%,9.1% 29.0%,9.1% 21.9%)}
+
+/* Name and occasional prompt are decorative: only the character receives clicks. */
+#campus-name-tag,#campus-nudge{position:fixed;z-index:65;pointer-events:none;color:#211c3e;font-family:inherit;user-select:none}
+#campus-name-tag[hidden],#campus-nudge[hidden]{display:none!important}
+#campus-name-tag{
+ right:calc(clamp(16px,4vw,42px) + 30px);transform:translateX(50%);
+ bottom:calc(166px + env(safe-area-inset-bottom));color:#fff;line-height:1.1;
+ font-size:13px;font-weight:850;text-shadow:0 1px 3px #211c3e,0 -1px 2px #211c3e,1px 0 2px #211c3e,-1px 0 2px #211c3e
+}
+#campus-nudge{
+ right:calc(clamp(16px,4vw,42px) + 65px);
+ bottom:calc(125px + env(safe-area-inset-bottom));min-height:0;max-width:min(210px,calc(100vw - 112px));
+ padding:6px 9px;border:1px solid #8f81ac;border-radius:13px;background:#fff;
+ color:#30264d;font-size:12px;font-weight:700;line-height:1.25
+}
+#campus-nudge::after{content:'';position:absolute;right:-4px;bottom:8px;width:6px;height:6px;background:#fff;border-right:1px solid #8f81ac;border-top:1px solid #8f81ac;transform:rotate(45deg)}
+@media(max-width:620px){#campus-name-tag{right:42px;bottom:calc(157px + env(safe-area-inset-bottom))}#campus-nudge{right:77px;bottom:calc(116px + env(safe-area-inset-bottom))}}
+@media print{#campus-name-tag,#campus-nudge{display:none!important}}
+
+#campus-assistant .ca-bank{display:flex;gap:6px;flex-wrap:wrap;min-width:100%;padding:3px 0}
+#campus-assistant .ca-faq-list select{max-width:100%}

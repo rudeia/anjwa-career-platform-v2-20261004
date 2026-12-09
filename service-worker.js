@@ -1,4 +1,4 @@
-const CACHE_NAME = "anjwa-career-shell-v2.17.04";
+const CACHE_NAME = "anjwa-career-shell-v2.18.00";
 const DATA_CACHE_NAME = "anjwa-career-data-v1";
 const OFFLINE_URL = "./index.html";
 const APP_SHELL = [
@@ -36,6 +36,14 @@ const APP_SHELL = [
   "./assets/home-design/home-heading-serif.woff2",
   "./assets/home-design/home-title-serif.woff2",
   "./app.js",
+  "./campus-questions.js",
+  "./campus-assistant.js",
+  "./campus-assistant.css",
+  "./assets/campus-assistant/yeongi-blink.webp",
+  "./assets/campus-assistant/yeongi-idle.webp",
+  "./assets/campus-assistant/yeongi-ready.webp",
+  "./assets/campus-assistant/yeongi-talk.webp",
+  "./assets/campus-assistant/yeongi-wave.webp",
   "./subject-detail-data.js",
   "./subject-supplement-data.js",
   "./subject-profile.js",
@@ -159,7 +167,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (["/holistic-university-data.js", "/holistic-university-lookup.js", "/holistic-university-lookup.css", "/subject-overview-core-data.js","/subject-overview-science-society-data.js","/subject-overview-applied-data.js","/subject-overview.js","/topic-stem-society-data.js", "/topic-arts-language-data.js", "/topic-data-loader.js", "/subject-experience.js", "/curriculum-experience.css", "/subject-classroom-data.js", "/pocket-note.css", "/subject-profile.js", "/subject-supplement-data.js", "/subject-library.js", "/subject-library.css", "/subject-detail-data.js", "/literary-interior.css", "/literary.css", "/theme.js", "/theme.css", "/layout-refinement.css", "/military-calendar-data.js", "/military-calendar.js", "/military-guide.js", "/military-guide.css", "/planner-validation.js", "/graduation.js", "/graduation.css", "/department.css", "/home-design.css", "/motion.css", "/motion.js", "/demand-core.js", "/demand-files.js", "/demand-ui.js", "/demand.css", "/ui-v2.css", "/styles.css", "/app.js", "/curriculum-data.js", "/student-data-model.js", "/site-meta.js", "/subject-guide-data.js", "/admission-pages.js", "/recommendation-data.js", "/university-recommendation-data.js", "/course-designer-data.js", "/topic-data.js"].some((path) => url.pathname.endsWith(path))) {
+  if (["/campus-questions.js","/campus-assistant.js","/campus-assistant.css", "/holistic-university-data.js", "/holistic-university-lookup.js", "/holistic-university-lookup.css", "/subject-overview-core-data.js","/subject-overview-science-society-data.js","/subject-overview-applied-data.js","/subject-overview.js","/topic-stem-society-data.js", "/topic-arts-language-data.js", "/topic-data-loader.js", "/subject-experience.js", "/curriculum-experience.css", "/subject-classroom-data.js", "/pocket-note.css", "/subject-profile.js", "/subject-supplement-data.js", "/subject-library.js", "/subject-library.css", "/subject-detail-data.js", "/literary-interior.css", "/literary.css", "/theme.js", "/theme.css", "/layout-refinement.css", "/military-calendar-data.js", "/military-calendar.js", "/military-guide.js", "/military-guide.css", "/planner-validation.js", "/graduation.js", "/graduation.css", "/department.css", "/home-design.css", "/motion.css", "/motion.js", "/demand-core.js", "/demand-files.js", "/demand-ui.js", "/demand.css", "/ui-v2.css", "/styles.css", "/app.js", "/curriculum-data.js", "/student-data-model.js", "/site-meta.js", "/subject-guide-data.js", "/admission-pages.js", "/recommendation-data.js", "/university-recommendation-data.js", "/course-designer-data.js", "/topic-data.js"].some((path) => url.pathname.endsWith(path))) {
     event.respondWith(networkFirst(request, CACHE_NAME));
     return;
   }
