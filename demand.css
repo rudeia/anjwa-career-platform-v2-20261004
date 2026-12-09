@@ -185,3 +185,14 @@
     outline-offset:3px;
   }
 }
+
+#plannerImportPreview {
+  border-top: 1px solid var(--line, currentColor);
+  margin-top: .8rem;
+  padding-top: .8rem;
+  overflow-wrap: anywhere;
+}
+
+.choice-category {
+  margin: .15rem 0 .5rem;
+}

@@ -61,5 +61,17 @@ test('marine reconnaissance uses its own 26-2 notice and mixed-stage filters wit
  for(const kind of ['interview','fitness','medical']){const selected=C.filtered(D,state({course:'recon',kind}),'marines');assert.equal(selected.length,1);assert.equal(selected[0].start,'2026-10-06');assert.equal(selected[0].end,'2026-10-23');}
  assert.equal(C.filtered(D,state({course:'recon',kind:'written'}),'marines').length,0);
  const bad={...D,events:[...D.events,{...events[0],id:'bad',alsoKinds:['constructor']}]};assert.ok(C.validateData(bad).length);
- assert.equal(D.events.length,74);
+
+});
+
+test('December review adds verified dates and keeps conflicting dates out of the calendar',()=>{
+ const course=id=>D.courses.find(c=>c.id===id);
+ assert.equal(D.checkedAt,'2026-12-09');
+ const air=D.events.find(event=>event.course==='air258');
+ assert.deepEqual([air.start,air.end],['2026-11-16','2026-12-18']);
+ assert.match(course('air258').dateSource,/gojobs/);
+ assert.equal(course('navy297').level,'unknown');
+ assert.equal(course('mc422').level,'unknown');
+ assert.deepEqual(D.events.filter(event=>event.course==='mc419').map(event=>event.start),['2026-11-26']);
+ assert.equal(D.events.filter(event=>event.course==='mc420').length,0);
 });

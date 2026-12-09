@@ -5,13 +5,18 @@ const air='https://www.korea.kr/archive/recruitInfoView.do?dataId=374214';
 const marines='https://cms.dankook.ac.kr/ko/web/tic/-12?_dku_bbs_web_BbsPortlet_action=view_message&_dku_bbs_web_BbsPortlet_bbsMessageId=158738&p_p_id=dku_bbs_web_BbsPortlet&p_p_lifecycle=0';
 const navy296='https://www.mma.go.kr/board/boardView.do?gesipan_id=13&gsgeul_no=1523182&mc=usr0000137';
 const recon26='https://www.rokmc.mil.kr:10005/recruit/board/139/list';
+const officialPortal = 'https://m-recruit.mnd.go.kr/';
 const courses=[
+{id:'air258',branch:'airforce',name:'공군 부사관후보생 258기',level:'individual',source:'https://www.mma.go.kr/board/boardView.do?gesipan_id=13&gsgeul_no=1523501',sourceLabel:'공군본부 제258기 개별 공고 · 병무청',dateSource:'https://www.gojobs.go.kr/apmView.do?empmnsn=400784',note:'접수 기간은 나라일터 공식 공고에서도 확인했습니다.',unknown:'접수 마감 시각과 전형별 일정은 개별 공고 첨부를 확인하세요.',checkedAt:'2026-12-09'},
+{id:'navy297',branch:'navy',name:'해군 부사관후보생 297기',level:'unknown',source:'https://www.mma.go.kr/board/boardView.do?gesipan_id=13&gsgeul_no=1523498',sourceLabel:'해군본부 제297기 개별 공고 · 병무청',note:'11월 18일 수정된 개별 공고가 있습니다. 이전 연간 안내와 후속 안내의 접수 기간이 달라 달력 날짜는 보류했습니다.',unknown:'접수 기간과 마감 시각은 최신 공고의 첨부에서 확인하세요.',checkedAt:'2026-12-09'},
+{id:'mc422',branch:'marines',name:'해병대 부사관후보생 422기',level:'unknown',source:officialPortal,sourceLabel:'국방통합모집포털',note:'해병대 부사관 공고에서 제422기 원문을 찾으세요.',unknown:'기수별 공식 원문에서 접수 기간과 전형일을 확인해야 합니다.',checkedAt:'2026-12-09'},
+
 {id:'sw268',branch:'army',name:'특전부사관 268기 · 민간 미필',level:'individual',source:sw,sourceLabel:'특수전사령부 개별 공고 · 병무청 게시',note:'민간 미필 입영일을 표시합니다. 현역병·예비역·현역부사관 입영일과 다릅니다. 개별 공고를 우선해 연간표와 다른 접수·평가 일정을 반영했습니다.',unknown:'별도 필기시험 날짜는 이 공고의 일정표에서 미확인. 개인별 신체검사·평가 일시와 장소는 추가 안내를 확인하세요.'},
 {id:'air256',branch:'airforce',name:'공군 부사관후보생 256기 · 일반전형',level:'individual',source:air,sourceLabel:'공군 제256기 개별 공고',note:'접수는 2026년 상반기에 마감된 과정입니다. 하반기 면접·입영과 2027년 임관 흐름을 비교할 수 있습니다. 현재 지원할 기수와 구분하세요.',unknown:'면접은 지역·개인별로 지정됩니다. 현재 지원할 기수의 공고는 별도로 확인하세요.'},
 {id:'sart256',branch:'airforce',name:'공군 256기 · 항공구조사(SART) 특별전형Ⅰ',level:'individual',source:air,sourceLabel:'공군 제256기 공고 및 항공구조사 특별전형 첨부',note:'특별전형Ⅰ 평가 기간과 공통 후속 일정입니다. 일반전형 필기일은 일반전형 공고에서 따로 확인하세요.',unknown:'분야별 평가의 개인별 일시는 별도 안내 확인이 필요합니다. 일반전형 중복지원 시 해당 필기 일정도 따로 확인하세요.'},
 {id:'cct256',branch:'airforce',name:'공군 256기 · 항공특수통제사(CCT) 특별전형Ⅰ',level:'individual',source:air,sourceLabel:'공군 제256기 공고 및 항공특수통제사 특별전형 첨부',note:'특별전형Ⅰ 평가 기간과 공통 후속 일정입니다. 일반전형 필기일은 일반전형 공고에서 따로 확인하세요.',unknown:'분야별 평가의 개인별 일시는 별도 안내 확인이 필요합니다. 일반전형 중복지원 시 해당 필기 일정도 따로 확인하세요.'},
-{id:'mc419',branch:'marines',name:'해병대 부사관후보생 419기',level:'annual',source:marines,sourceLabel:'해병대사령부 2026 연간계획 · 단국대 게시',note:'연간계획에 나온 일정입니다. 기수별 공고와 변경 공지를 확인하세요. 수색 별도선발 일정은 별도 공고에서 확인하세요.',unknown:'1차 전형은 서류심사로 안내되며 별도 필기 날짜는 기재되지 않았습니다. 개인별 면접·신검 일시는 해당 기수 공고 확인이 필요합니다.'},
-{id:'mc420',branch:'marines',name:'해병대 부사관후보생 420기',level:'annual',source:marines,sourceLabel:'해병대사령부 2026 연간계획 · 단국대 게시',note:'연간계획에 나온 일정입니다. 기수별 공고와 변경 공지를 확인하세요. 수색 별도선발 일정은 별도 공고에서 확인하세요.',unknown:'1차 전형은 서류심사로 안내되며 별도 필기 날짜는 기재되지 않았습니다. 개인별 면접·신검 일시는 해당 기수 공고 확인이 필요합니다.'},
+ {id:'mc419',branch:'marines',name:'해병대 부사관후보생 419기',level:'reported',source:'https://kookbang.dema.mil.kr/newsWeb/20261127/1/ATCE_CTGR_0010040000/view.do',sourceLabel:'국방일보 · 해병대교육훈련단 임관식',note:'기존 연간계획과 실제 419기 일정에 차이가 있어 임관식 보도에 나온 날짜를 반영했습니다.',unknown:'이전 선발 일정은 개별 공고에서 확인하세요.',checkedAt:'2026-12-09'},
+ {id:'mc420',branch:'marines',name:'해병대 부사관후보생 420기',level:'unknown',source:officialPortal,sourceLabel:'국방통합모집포털',note:'이전 연간계획의 기수와 날짜를 개별 공고로 확인할 필요가 있습니다.',unknown:'연간계획에 있던 날짜는 해당 기수 원문을 대조한 뒤 안내합니다.',checkedAt:'2026-12-09'},
 {id:'mc-pre2',branch:'marines',name:'해병대 고교예비 부사관후보생 26-2차',level:'annual',source:marines,sourceLabel:'해병대사령부 2026 연간계획 · 단국대 게시',note:'연간계획이며 입영은 420기 이후로 안내됩니다. 420기의 입영·임관일을 이 과정에 그대로 붙이지 않았습니다.',unknown:'개인별 입영·임관일은 별도 확인이 필요합니다. 1차 전형은 서류심사로 안내됩니다.'},
 ...[
  ['udt','해군296기 · 특전(UDT/SEAL) 부사관'],['ssu','해군296기 · 잠수(SSU) 부사관']
@@ -40,10 +45,8 @@ for(const id of ['air256','sart256','cct256']){
  add(id,'entry','기본군사훈련 시작','2026-10-12');
  add(id,'commission','임관','2027-01-01');
 }
-for(const [id,applyStart,applyEnd,first,interviewStart,interviewEnd,result,entry,commission] of [
- ['mc419','2026-08-21','2026-09-18','2026-10-08','2026-10-19','2026-10-30','2026-11-20','2026-12-21','2027-03-05'],
- ['mc420','2026-11-13','2026-12-11','2026-12-24','2027-01-11','2027-01-22','2027-02-05','2027-03-08','2027-05-21']
-]){add(id,'apply','지원·접수',''+applyStart,applyEnd);add(id,'result','1차 발표',first);add(id,'interview','면접·신체검사 기간',interviewStart,interviewEnd);add(id,'result','최종 발표',result);add(id,'entry','입영',entry);add(id,'commission','임관',commission);}
+add('mc419', 'commission', '임관식', '2026-11-26');
+add('air258', 'apply', '지원·접수', '2026-11-16', '2026-12-18', '마감 시각과 변경 사항은 최신 공고 확인');
 for(const id of ['udt','ssu']){
  add(id,'apply','지원서 접수·서류 등록','2026-09-02','2026-10-16','09:00 시작 · 마감일17:00 (한국시간), 변경 공고 기준');
  add(id,'documents','1차 지원자격 확인·서류전형','2026-10-28','2026-11-13');
@@ -60,5 +63,5 @@ add('recon','interview','수색특기 2차전형(신체·인성·체력·면접)
 add('recon','result','수색특기 최종 합격자 발표','2026-11-27');
 add('recon','entry','수색특기 입영','2026-12-14');add('recon','commission','수색특기 임관','2027-02-26');
 add('mc-pre2','apply','고교예비 지원·접수','2026-09-01','2026-10-02');add('mc-pre2','result','1차 발표','2026-10-16');add('mc-pre2','interview','면접·신체검사 기간','2026-10-19','2026-10-30');add('mc-pre2','result','최종 발표','2026-12-04');
-return{checkedAt:'2026-11-11',courses,events};
+return{checkedAt:'2026-12-09',originalCheckedAt:'2026-11-11',courses,events};
 });

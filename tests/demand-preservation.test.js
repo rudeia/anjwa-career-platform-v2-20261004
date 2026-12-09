@@ -43,3 +43,18 @@ test('changed curriculum keeps old tab drafts visible for reference without sile
  const fresh=await setup({storage:original.storage});assert.equal(fresh.node('previousDrafts').hidden,false);assert.match(fresh.node('previousDrafts').innerHTML,/과목 A/);assert.doesNotMatch(fresh.node('demandGroups').innerHTML,/data-role="primary" checked/);
  assert.ok(Object.keys(JSON.parse(fresh.storage.get('anjwa.courseDemand.tabDraft.v1')).entries).some(k=>k.includes('old-curriculum')));
 });
+
+test('plan import previews changes and preserves a filled group until explicit replacement', async () => {
+ const planner={plannerPlan:'incoming2026',plan:{2:{1:{regular:[{id:'a',credits:3}]}}},plannerStudentNumber:'99991'};
+ const s=await setup({planner});s.select();
+ s.node('importPlanner').onclick();
+ assert.match(s.node('plannerImportPreview').innerHTML,/현재 우선 희망: 과목 A.*기존 입력 있음/s);
+ s.node('mergePlannerImport').onclick();
+ assert.match(s.node('demandMessage').textContent,/그대로/);
+ assert.match(s.node('demandGroups').innerHTML,/data-course="a" data-role="primary" checked/);
+ s.node('importPlanner').onclick();
+ s.node('demandName').value='다른 임시 이름';
+ await s.emit('demandName','input');
+ s.node('replacePlannerImport').onclick();
+ assert.match(s.node('demandMessage').textContent,/입력이 바뀌었습니다/);
+});

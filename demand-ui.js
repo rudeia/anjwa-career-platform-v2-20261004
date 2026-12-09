@@ -32,7 +32,7 @@ function renderPreviousDrafts(){
 }
 
 function renderContextLabel(){
- $('demandContext').textContent=`${ctx.planKey.replace('incoming','')} 입학생 · ${ctx.grade}학년 1·2학기 · 이전 학년도 ${Number(ctx.planKey.replace('incoming',''))+Number(ctx.grade)-2}년 2학기 수합 · 차수 ${ctx.round||'미입력'}`;
+ $('demandContext').textContent=`${ctx.planKey.replace('incoming','')} 입학생 · ${ctx.grade}학년 1·2학기 · ${Number(ctx.planKey.replace('incoming',''))+Number(ctx.grade)-1}학년도 수강 · ${Number(ctx.planKey.replace('incoming',''))+Number(ctx.grade)-2}학년도 2학기 수합 · 차수 ${ctx.round||'미입력'}`;
  if(ctx.planKey==='incoming2024')$('demandContext').textContent+=' · 원자료 불일치 확인이 필요하여 신청 파일 출력을 제한합니다.';
 }
 async function contextChanged(){
@@ -66,9 +66,85 @@ async function contextChanged(){
 }
 
 function renderGroups(){
- $('demandGroups').innerHTML='<div class="semester-grid">'+['1','2'].map(sem=>`<section class="panel"><h2>${ctx.grade}학년 ${sem}학기</h2>${ctx.groups.filter(g=>g.term.endsWith('-'+sem)).map(g=>{const a=answers[g.id];return `<section class="choice" data-group="${e(g.id)}"><h3>${e(g.section)} · ${g.count}과목 / ${g.credits}학점</h3><label>결정 상태<select data-decision="${e(g.id)}">${[['unknown','미정'],['decided','결정함'],['considering','고민 중'],['help','설명이 더 필요함']].map(([v,label])=>`<option value="${v}" ${a.decision===v?'selected':''}>${label}</option>`).join('')}</select></label><h4>우선 희망 (${g.count}개)</h4>${g.courses.map(c=>`<label class="check"><input type="checkbox" data-course="${e(c.id)}" data-role="primary" ${a.primary.includes(c.id)?'checked':''}><span>${e(c.name)} · ${e(c.area)} · ${g.credits/g.count}학점 · ${e(window.ANJWA_STUDENT_MODEL.label(c))}</span></label>${a.primary.includes(c.id)&&isConditional(c)?`<label class="condition">${e(c.name)} 참여 의향<select data-condition="${e(c.id)}"><option value="">조건 확인이 필요합니다</option>${[['possible','안내 조건으로 참여 가능'],['conditional','시간·기기 등 조건 확인 후 결정'],['unavailable','참여 어려움 · 대안 필요']].map(([v,l])=>`<option value="${v}" ${a.conditions[c.id]===v?'selected':''}>${l}</option>`).join('')}</select></label>`:''}`).join('')}<details><summary>대체 희망 (선택 사항 · 2개까지)</summary>${g.courses.map(c=>`<label class="check"><input type="checkbox" data-course="${e(c.id)}" data-role="alternative" ${a.alternative.includes(c.id)?'checked':''}>${e(c.name)}</label>`).join('')}</details></section>`}).join('')||'<p>이 학기의 선택 묶음이 없습니다. 교육과정 담당자에게 확인하세요.</p>'}</section>`).join('')+'</div>';
+ const container = $('demandGroups');
+ const openGroups = new Set(Array.from(container.querySelectorAll?.('[data-group] details[open]') || [], details => details.closest('[data-group]').dataset.group));
+ container.innerHTML='<div class="semester-grid">'+['1','2'].map(sem=>`<section class="panel"><h2>${ctx.grade}학년 ${sem}학기</h2>${ctx.groups.filter(g=>g.term.endsWith('-'+sem)).map(g=>{const a=answers[g.id];return `<section class="choice" data-group="${e(g.id)}"><h3>${g.courses.length}과목 중 ${g.count}과목 선택 · ${g.credits}학점</h3><p class="choice-category">${e(g.section.includes('학교지정') ? '학교지정 선택 묶음' : g.section)}</p><label>결정 상태<select data-decision="${e(g.id)}">${[['unknown','미정'],['decided','결정함'],['considering','고민 중'],['help','설명이 더 필요함']].map(([v,label])=>`<option value="${v}" ${a.decision===v?'selected':''}>${label}</option>`).join('')}</select></label><h4>우선 희망 (${g.count}개)</h4>${g.courses.map(c=>`<label class="check"><input type="checkbox" data-course="${e(c.id)}" data-role="primary" ${a.primary.includes(c.id)?'checked':''}><span>${e(c.name)} · ${e(c.area)} · ${g.credits/g.count}학점 · ${e(window.ANJWA_STUDENT_MODEL.label(c))}</span></label>${a.primary.includes(c.id)&&isConditional(c)?`<label class="condition">${e(c.name)} 참여 의향<select data-condition="${e(c.id)}"><option value="">조건 확인이 필요합니다</option>${[['possible','안내 조건으로 참여 가능'],['conditional','시간·기기 등 조건 확인 후 결정'],['unavailable','참여 어려움 · 대안 필요']].map(([v,l])=>`<option value="${v}" ${a.conditions[c.id]===v?'selected':''}>${l}</option>`).join('')}</select></label>`:''}`).join('')}<details ${openGroups.has(g.id) ? 'open' : ''}><summary>대체 희망 (선택 사항 · 2개까지)</summary>${g.courses.map(c=>`<label class="check"><input type="checkbox" data-course="${e(c.id)}" data-role="alternative" ${a.alternative.includes(c.id)?'checked':''}>${e(c.name)}</label>`).join('')}</details></section>`}).join('')||'<p>이 학기의 선택 묶음이 없습니다. 교육과정 담당자에게 확인하세요.</p>'}</section>`).join('')+'</div>';
  $('demandGroups').onchange=event=>{const el=event.target,gid=el.closest('[data-group]')?.dataset.group;if(!gid)return;const a=answers[gid];if(el.dataset.decision){a.decision=el.value;if(el.value==='unknown'){a.primary=[];a.conditions={};}renderGroups();document.querySelector(`[data-decision="${CSS.escape(gid)}"]`)?.focus();}else if(el.dataset.course){const role=el.dataset.role,id=el.dataset.course;a[role]=el.checked?[...a[role],id]:a[role].filter(x=>x!==id);if(role==='primary'){if(el.checked){a.alternative=a.alternative.filter(x=>x!==id);if(a.decision==='unknown')a.decision='considering';}else delete a.conditions[id];}renderGroups();document.querySelector(`[data-course="${CSS.escape(id)}"][data-role="${role}"]`)?.focus();}else if(el.dataset.condition)a.conditions[el.dataset.condition]=el.value;studentChanged();};
 }
+
+ function selectedPlanImport() {
+  if (contextBusy) throw Error('신청 대상을 바꾸고 있습니다. 잠시 뒤 다시 가져오세요.');
+  const saved = JSON.parse(localStorage.getItem('anjwa-career-platform-plan-v1') || 'null');
+  if (!saved || saved.plannerPlan !== ctx.planKey) throw Error('같은 입학생의 저장된 과목 계획이 없습니다. 과목 설계에서 저장한 뒤 가져오세요.');
+  const savedNumber = String(saved.plannerStudentNumber || '').trim();
+  const number = $('demandNumber').value.trim();
+  if (number && savedNumber && number !== savedNumber) throw Error('신청서와 저장한 계획의 학번이 다릅니다. 학번을 확인하세요.');
+  const validated = AnjwaPlannerValidation.revalidate(saved.plan, plans[ctx.planKey], ['2','3'].flatMap(grade => D.groups(plans[ctx.planKey], grade)));
+  const skipped = Object.values(validated).flatMap(grade => Object.values(grade)).reduce((sum, term) => sum + term.review.length, 0);
+  const groups = ctx.groups.flatMap(group => {
+   const [grade, semester] = group.term.split('-');
+   const plan = validated[grade][semester];
+   const ids = new Set([...plan.regular, ...plan.joint].map(item => item.id));
+   const proposed = group.courses.filter(course => ids.has(course.id)).map(course => course.id);
+   if (!proposed.length) return [];
+   const current = answers[group.id];
+   const hasInput = current.decision !== 'unknown' || current.primary.length || current.alternative.length || Object.keys(current.conditions).length;
+   return [{group, current, proposed, hasInput}];
+  });
+  return {groups, savedNumber, skipped, signature: studentSignature(), context: ctx};
+ }
+
+ function previewPlanImport() {
+  const preview = $('plannerImportPreview');
+  preview.hidden = true;
+  try {
+   const plan = selectedPlanImport();
+   const note = plan.skipped ? `편성 확인이 필요한 ${plan.skipped}건은 가져오기에서 제외했습니다. 과목 설계에서 확인하세요.` : '';
+   if (!plan.groups.length) {
+    message(`이 신청서에 가져올 희망 과목이 없습니다. ${note}`.trim());
+    return;
+   }
+   const describe = (group, ids) => ids.map(id => group.courses.find(course => course.id === id)?.name).filter(Boolean).map(e).join(', ') || '없음';
+   const items = plan.groups.map(({group, current, proposed, hasInput}) => {
+    const [grade, semester] = group.term.split('-');
+    return `<li><b>${grade}학년 ${semester}학기 · ${e(group.section)}</b><br>현재 우선 희망: ${describe(group, current.primary)} · 현재 대체 희망: ${describe(group, current.alternative)}<br>가져올 우선 희망: ${describe(group, proposed)} · ${hasInput ? '기존 입력 있음' : '빈 묶음'}</li>`;
+   });
+   preview.innerHTML = `<h3>가져올 과목 확인</h3><p>계획에 저장한 학번 ${e(plan.savedNumber || '미입력')}</p><ul>${items.join('')}</ul><p>빈 묶음만 채우면 입력해 둔 내용은 그대로 남습니다. 위 묶음을 계획대로 바꾸면 대체 희망과 참여 조건을 다시 입력해야 합니다.</p>${note ? `<p>${e(note)}</p>` : ''}<div class="actions"><button type="button" id="mergePlannerImport" class="primary">기존 입력 유지 · 빈 묶음만 채우기</button>${plan.groups.some(item => item.hasInput) ? '<button type="button" id="replacePlannerImport">위 묶음을 계획으로 바꾸기</button>' : ''}<button type="button" id="cancelPlannerImport">취소</button></div>`;
+   preview.hidden = false;
+   message('');
+   const apply = replace => {
+    if (contextBusy || ctx !== plan.context || studentSignature() !== plan.signature) {
+     preview.hidden = true;
+     message('신청서 입력이 바뀌었습니다. 가져올 과목을 다시 확인하세요.');
+     return;
+    }
+    const changes = plan.groups.filter(item => replace || !item.hasInput);
+    if (!changes.length) {
+     message('채울 빈 묶음이 없어 기존 입력을 그대로 두었습니다.');
+     preview.hidden = true;
+     $('importPlanner')?.focus();
+     return;
+    }
+    for (const {group, proposed} of changes) {
+     answers[group.id] = {groupId: group.id, primary: proposed, decision: 'considering', alternative: [], conditions: {}};
+    }
+    if (!$('demandNumber').value.trim() && plan.savedNumber) $('demandNumber').value = plan.savedNumber;
+    renderGroups();
+    studentChanged();
+    preview.hidden = true;
+    message(`${changes.reduce((sum, item) => sum + item.proposed.length, 0)}개 희망 과목을 가져왔습니다. 선택 개수와 참여 조건을 확인하세요.`);
+    $('importPlanner')?.focus();
+   };
+   $('mergePlannerImport').onclick = () => apply(false);
+   const replaceButton = $('replacePlannerImport');
+   if (replaceButton) replaceButton.onclick = () => apply(true);
+   $('cancelPlannerImport').onclick = () => { preview.hidden = true; $('importPlanner')?.focus(); };
+   $('mergePlannerImport').focus();
+  } catch (error) {
+   message(error.message);
+  }
+ }
+
 function record(){return {...ctx,groups:undefined,format:D.format,schema:D.schema,studentNumber:$('demandNumber').value.trim(),name:$('demandName').value.trim(),status:$('demandStatus').value,responseId:crypto.randomUUID(),exportedAt:new Date().toISOString(),answers:ctx.groups.map(g=>structuredClone(answers[g.id]))};}
 function checkedRecord(){if(contextBusy)throw Error('신청 대상을 바꾸고 있습니다. 잠시 후 다시 저장하세요.');if(!ctx.round||!ctx.groups.length||ctx.planKey==='incoming2024')throw Error('조사 차수와 선택군을 확인하세요. 2024 원자료는 학교 확인 후 사용할 수 있습니다.');const r=record(),errors=D.validate(r,ctx);if(errors.length)throw Error(errors.join('\n'));return r;}
 function preview(r){return `<div class="print-sheet"><h1>안좌고 선택과목 신청 희망서</h1><p><strong>학번 ${e(r.studentNumber)} · 이름 ${e(r.name)}</strong>　${r.planKey.replace('incoming','')} 입학생 · ${r.grade}학년 과정 · 차수 ${e(r.round)}</p><p class="print-note">${r.status==='withdrawn'?'기존 신청 희망 철회':'신청 희망'} · 학교 접수와 최종 수강 확정은 별도 확인합니다.</p><table><thead><tr><th>1학기</th><th>2학기</th></tr></thead><tbody><tr>${['1','2'].map(sem=>`<td>${ctx.groups.filter(g=>g.term.endsWith('-'+sem)).map(g=>{const a=r.answers.find(a=>a.groupId===g.id);const names=a.primary.map(id=>{const c=g.courses.find(c=>c.id===id);return e(c.name)+(a.conditions[id]==='conditional'?' (조건 확인)':a.conditions[id]==='unavailable'?' (참여 어려움)':'');});return `<p><b>${e(g.section)} · ${g.count}과목 / ${g.credits}학점</b><br>${a.decision==='unknown'?'미정':names.join(', ')}${a.decision==='help'?' · 설명 필요':a.decision==='considering'?' · 고민 중':''}${a.alternative.length?'<br>대체: '+a.alternative.map(id=>e(g.courses.find(c=>c.id===id).name)).join(', '):''}</p>`}).join('')}</td>`).join('')}</tr></tbody></table><small>편성 확인번호 ${e(r.version.slice(0,12))}<br>작성 ${e(F.displayDate(r.exportedAt))} · 온라인/공동교육과정의 실제 참여 조건과 시간표는 학교 확인이 필요합니다.</small></div>`;}
@@ -123,7 +199,7 @@ if(teacher){
  $('studentXlsx').onclick=()=>{try{const r=checkedRecord();F.download(F.workbook([r],ctx),`${r.studentNumber}_선택과목_${ctx.grade}학년.xlsx`);$('applicationPreview').innerHTML=preview(r);downloadedSignature=studentSignature();rememberDraft();message('엑셀을 내려받았습니다. 학교가 안내한 방법으로 전달하고 접수 여부를 확인하세요.');}catch(err){message(err.message);}};
  $('studentPdf').onclick=()=>{try{const r=checkedRecord();$('applicationPreview').innerHTML=preview(r);let print=$('printOnly');if(!print){print=document.createElement('div');print.id='printOnly';print.hidden=true;document.body.append(print);}print.innerHTML=preview(r);window.print();message('인쇄 창에서 PDF로 저장할 수 있습니다. 엑셀을 수합용으로 함께 전달하세요.');}catch(err){message(err.message);}};
  $('finishDemand').onclick=()=>{if(!confirm('이 화면의 학번·이름·희망 과목을 지울까요?'))return;for(const id of ['demandNumber','demandName'])$(id).value='';$('applicationPreview').innerHTML='';$('demandStatus').value='active';dirty=false;downloadedSignature='';draftStore={entries:{}};try{sessionStorage.removeItem(DRAFT_KEY);}catch{}ctx=undefined;contextChanged();};
- $('importPlanner').onclick=()=>{try{const saved=JSON.parse(localStorage.getItem('anjwa-career-platform-plan-v1')||'null');if(!saved||saved.plannerPlan!==ctx.planKey)throw Error('같은 입학생의 저장된 과목 계획이 없습니다. 과목 설계에서 저장한 뒤 가져오세요.');if(!confirm(`저장된 계획 학번 ${saved.plannerStudentNumber||'미입력'}을 확인하세요. 본인 계획이 맞나요?`))return;const validated=AnjwaPlannerValidation.revalidate(saved.plan,plans[ctx.planKey],['2','3'].flatMap(grade=>D.groups(plans[ctx.planKey],grade)));let skipped=0;for(const grade of ['1','2','3'])for(const sem of ['1','2'])skipped+=validated[grade][sem].review.length;let count=0;for(const g of ctx.groups){const [grade,sem]=g.term.split('-'),p=validated[grade]?.[sem];const ids=[...(p?.regular||[]),...(p?.joint||[])].map(x=>x.id),a=answers[g.id];a.primary=g.courses.filter(c=>ids.includes(c.id)).map(c=>c.id);a.decision=a.primary.length?'considering':'unknown';a.alternative=[];a.conditions={};count+=a.primary.length;}$('demandNumber').value=saved.plannerStudentNumber||'';renderGroups();studentChanged();message(`${count}개 희망 과목을 가져왔습니다.${skipped?` 편성 확인이 필요한 ${skipped}건은 가져오기에서 제외했습니다. 과목 설계에서 확인하세요.`:''} 학번·이름·선택 개수·온라인 조건을 확인하세요. 추가 개설 요청은 별도로 신청하세요.`);}catch(err){message(err.message);}};
+ $('importPlanner').onclick=previewPlanImport;
  $('studentFile').onchange=async event=>{try{const file=event.target.files[0];if(!file)return;if(file.size>5*1024*1024)throw Error('5MB 이하 파일만 가능합니다.');const r=F.read(await file.arrayBuffer(),ctx);if(r.length!==1)throw Error('학생 한 명의 신청 엑셀을 선택하세요.');if(!confirm(`학번 ${r[0].studentNumber} · ${r[0].name} 신청서를 불러올까요?`))return;const data=r[0];$('demandNumber').value=data.studentNumber;$('demandName').value=data.name;$('demandStatus').value=data.status;answers=Object.fromEntries(data.answers.map(a=>[a.groupId,a]));renderGroups();clearPreview();downloadedSignature=studentSignature();rememberDraft();message('기존 신청서를 불러왔습니다. 수정한 파일은 학교에 다시 전달하세요.');}catch(err){message(err.message);}finally{event.target.value='';}};
 }
 })().catch(error=>{const el=document.getElementById('demandMessage');if(el)el.textContent='화면을 열지 못했습니다: '+error.message;});

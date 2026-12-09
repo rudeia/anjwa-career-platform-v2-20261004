@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>선택과목 신청서 | 안좌고 교육과정 도우미</title>
-  <link rel="stylesheet" href="./demand.css?v=2.14.02">
+  <link rel="stylesheet" href="./demand.css?v=2.17.00">
 <script src="./theme.js?v=2.14.02"></script>
 <link rel="stylesheet" href="./layout-refinement.css?v=2.14.02">
 <link rel="stylesheet" href="./theme.css?v=2.14.02">
@@ -16,7 +16,7 @@
 <body class="demand-student">
   <header class="demand-app-header">
     <a class="demand-brand" href="./index.html#home">안좌고 교육과정 도우미</a>
-    <a class="demand-back" href="./index.html#planner">← 과목 설계로</a>
+    <a class="demand-back" href="./index.html?department=general#planner">← 과목 설계로</a>
   </header>
   <main>
     <div class="demand-intro">
@@ -47,6 +47,7 @@
         <button id="importPlanner">내 과목 계획 가져오기</button>
         <label class="file-button">기존 신청 엑셀 불러오기<input id="studentFile" type="file" accept=".xlsx"></label>
       </div>
+      <section id="plannerImportPreview" aria-label="가져올 과목 미리보기" hidden></section>
       <p>가져온 계획도 선택군과 참여 조건을 다시 확인하세요. 수정할 때는 엑셀을 직접 고치지 말고, 여기서 불러와 수정한 뒤 다시 내려받으세요.</p>
     </details>
     <div class="demand-section-heading"><h2>학기별 희망 과목</h2><p>각 묶음의 과목 수·학점을 확인하세요. 아직 결정하지 못했다면 ‘미정’으로 둘 수 있습니다.</p></div>
@@ -64,7 +65,7 @@
   <script src="./vendor/xlsx.full.min.js"></script>
   <script src="./demand-core.js?v=2.03.00"></script>
   <script src="./demand-files.js?v=2.03.00"></script>
-  <script src="./demand-ui.js?v=2.04.00-curriculum261111"></script>
+  <script src="./demand-ui.js?v=2.17.00"></script>
 <script src="./pwa-install.js?v=2.14.02" defer></script>
 </body>
 </html>
