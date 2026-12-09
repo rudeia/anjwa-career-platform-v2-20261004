@@ -95,8 +95,23 @@
   body[data-demand-teacher] { font-size:14px; line-height:1.5; color:var(--theme-fg-51b99aa5, #15233e); background:var(--theme-bg-01d3a379, #f5f6f8); }
   body[data-demand-teacher] main, body[data-demand-teacher] header { max-width:1240px; padding:0 24px; }
   .teacher-app-header { min-height:64px; border-bottom:1px solid var(--theme-line-c0413ba6, #d6deea); flex-wrap:wrap; }
+  .teacher-home-nav { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; }
   .teacher-nav { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
   .teacher-link { display:inline-flex; align-items:center; min-height:44px; padding:8px 10px; border:1px solid var(--theme-line-13439243, #c8d0dd); border-radius:7px; text-decoration:none; background:var(--theme-bg-e08de713, #fff); color:var(--theme-fg-33974af7, #30476c); font-size:13px; }
+  .teacher-back-link {
+    gap:8px;
+    padding-inline:12px;
+    background:var(--theme-bg-611a1e8c, #edf3ff);
+    color:var(--theme-fg-de141d88, #102647);
+    font-weight:700;
+    white-space:nowrap;
+  }
+  .teacher-back-link span { font-size:1.2em; line-height:1; }
+  .teacher-back-link:is(:hover, :focus-visible) {
+    border-color:var(--theme-line-f7fc6f98, #235acb);
+    color:var(--theme-fg-f7fc6f98, #235acb);
+  }
+  #teacherGate .teacher-back-link { margin-bottom:14px; }
   .teacher-intro { padding:24px 0 12px; }
   .teacher-eyebrow { color:var(--theme-fg-f7fc6f98, #235acb); font-size:12px; font-weight:650; }
   body[data-demand-teacher] h1 { font-size:26px; line-height:1.35; margin:5px 0 8px; }

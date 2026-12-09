@@ -1,12 +1,34 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>교사용 선택과목 수합</title><link rel="stylesheet" href="./demand.css?v=2.14.02"><script src="./theme.js?v=2.14.02"></script>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>교사용 선택과목 수합</title><link rel="stylesheet" href="./demand.css?v=2.17.04"><script src="./theme.js?v=2.14.02"></script>
 <link rel="stylesheet" href="./layout-refinement.css?v=2.14.02">
 <link rel="stylesheet" href="./theme.css?v=2.14.02">
 <link rel="stylesheet" href="./pwa-install.css?v=2.14.02">
 <link rel="stylesheet" href="./literary.css?v=2.14.02">
 <link rel="stylesheet" href="./literary-interior.css?v=2.14.02">
 <link rel="stylesheet" href="./pocket-note.css?v=2.14.02">
-</head><body data-demand-teacher><section id="teacherGate" class="gate panel"><form id="teacherGateForm"><h1>교사용 선택과목 수합</h1><p>교육과정 부장이 학생 신청 엑셀을 불러와 정리하는 기기 내부 도구입니다.</p><label>접속 비밀번호<input id="teacherPassword" type="password" inputmode="numeric" autocomplete="current-password" required></label><button class="primary" type="submit">접속</button><p id="gateError" role="alert"></p><a href="./index.html">첫 화면으로</a></form></section><div id="teacherApp" hidden>
-<header class="teacher-app-header"><a class="demand-brand" href="./index.html#home">안좌고 교육과정 도우미</a><div class="teacher-nav"><a class="teacher-link" href="./course-demand.html">학생 신청서</a><a class="teacher-link" href="./index.html#planner">과목 설계로</a><button id="lockDemand">잠금 · 자료 비우기</button></div></header>
+</head>
+<body data-demand-teacher>
+<section id="teacherGate" class="gate panel">
+  <a class="teacher-link teacher-back-link" href="./index.html#home"><span aria-hidden="true">←</span> 첫 화면으로</a>
+  <form id="teacherGateForm">
+    <h1>교사용 선택과목 수합</h1>
+    <p>교육과정 부장이 학생 신청 엑셀을 불러와 정리하는 기기 내부 도구입니다.</p>
+    <label>접속 비밀번호<input id="teacherPassword" type="password" inputmode="numeric" autocomplete="current-password" required></label>
+    <button class="primary" type="submit">접속</button>
+    <p id="gateError" role="alert"></p>
+  </form>
+</section>
+<div id="teacherApp" hidden>
+<header class="teacher-app-header">
+  <div class="teacher-home-nav">
+    <a class="teacher-link teacher-back-link" href="./index.html#home"><span aria-hidden="true">←</span> 첫 화면으로</a>
+    <a class="demand-brand" href="./index.html#home">안좌고 교육과정 도우미</a>
+  </div>
+  <div class="teacher-nav">
+    <a class="teacher-link" href="./course-demand.html">학생 신청서</a>
+    <a class="teacher-link" href="./index.html#planner">과목 설계로</a>
+    <button id="lockDemand">잠금 · 자료 비우기</button>
+  </div>
+</header>
 <main>
 <div class="teacher-intro"><span class="teacher-eyebrow">교육과정 담당 교사</span><h1>선택과목 수합</h1><p>학생 신청 엑셀로 희망 인원을 집계하고, 졸업 점검과 과목 계획을 함께 볼 수 있습니다.</p></div>
 <details class="teacher-storage-note"><summary>자료 저장·잠금 안내</summary><p>서버 전송 없음. 불러온 자료는 현재 화면이 열려 있는 동안 메모리에만 남습니다. 닫기 전에 수합 엑셀을 저장하세요. 비밀번호는 이 브라우저의 잠금용입니다. 서버 계정 인증 기능 없음.</p><a href="./teacher-admission-dashboard.html">기존 수시 상담 대시보드</a></details>
