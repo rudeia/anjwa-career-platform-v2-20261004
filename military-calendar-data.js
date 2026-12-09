@@ -8,7 +8,7 @@ const recon26='https://www.rokmc.mil.kr:10005/recruit/board/139/list';
 const officialPortal = 'https://m-recruit.mnd.go.kr/';
 const courses=[
 {id:'air258',branch:'airforce',name:'공군 부사관후보생 258기',level:'individual',source:'https://www.mma.go.kr/board/boardView.do?gesipan_id=13&gsgeul_no=1523501',sourceLabel:'공군본부 제258기 개별 공고 · 병무청',dateSource:'https://www.gojobs.go.kr/apmView.do?empmnsn=400784',note:'접수 기간은 나라일터 공식 공고에서도 확인했습니다.',unknown:'접수 마감 시각과 전형별 일정은 개별 공고 첨부를 확인하세요.',checkedAt:'2026-12-09'},
-{id:'navy297',branch:'navy',name:'해군 부사관후보생 297기',level:'unknown',source:'https://www.mma.go.kr/board/boardView.do?gesipan_id=13&gsgeul_no=1523498',sourceLabel:'해군본부 제297기 개별 공고 · 병무청',note:'11월 18일 수정된 개별 공고가 있습니다. 이전 연간 안내와 후속 안내의 접수 기간이 달라 달력 날짜는 보류했습니다.',unknown:'접수 기간과 마감 시각은 최신 공고의 첨부에서 확인하세요.',checkedAt:'2026-12-09'},
+{id:'navy297',branch:'navy',name:'해군 부사관후보생 297기',level:'individual',source:'https://www.mma.go.kr/board/boardView.do?gesipan_id=13&gsgeul_no=1523498',sourceLabel:'해군본부 제297기 개별 공고 · 병무청',dateSource:'https://www.mma.go.kr/boardFileView.do?gesipan_id=13&gsgeul_no=1523498&ilryeon_no=2',note:'11월 18일 수정된 해군본부 개별 공고의 일정표(첨부 PDF 3쪽) 기준입니다.',unknown:'2차 전형의 개인별 일시와 방법은 국방통합모집포털의 안내를 확인하세요.',checkedAt:'2026-12-09'},
 {id:'mc422',branch:'marines',name:'해병대 부사관후보생 422기',level:'unknown',source:officialPortal,sourceLabel:'국방통합모집포털',note:'해병대 부사관 공고에서 제422기 원문을 찾으세요.',unknown:'기수별 공식 원문에서 접수 기간과 전형일을 확인해야 합니다.',checkedAt:'2026-12-09'},
 
 {id:'sw268',branch:'army',name:'특전부사관 268기 · 민간 미필',level:'individual',source:sw,sourceLabel:'특수전사령부 개별 공고 · 병무청 게시',note:'민간 미필 입영일을 표시합니다. 현역병·예비역·현역부사관 입영일과 다릅니다. 개별 공고를 우선해 연간표와 다른 접수·평가 일정을 반영했습니다.',unknown:'별도 필기시험 날짜는 이 공고의 일정표에서 미확인. 개인별 신체검사·평가 일시와 장소는 추가 안내를 확인하세요.'},
@@ -47,6 +47,15 @@ for(const id of ['air256','sart256','cct256']){
 }
 add('mc419', 'commission', '임관식', '2026-11-26');
 add('air258', 'apply', '지원·접수', '2026-11-16', '2026-12-18', '마감 시각과 변경 사항은 최신 공고 확인');
+add('navy297', 'apply', '지원서 접수·서류 등록', '2026-11-18', '2027-01-06', '시작일 09:00 · 마감일 17:00 (한국시간)');
+add('navy297', 'documents', '1차 지원자격 확인·서류전형', '2027-01-13', '2027-01-22');
+add('navy297', 'result', '1차 합격자 발표', '2027-01-28', undefined, '14:00 (한국시간)');
+add('navy297', 'documents', '신원조사 서류 등록', '2027-01-29', '2027-02-11', '시작일 09:00 · 마감일 23:59 (한국시간)');
+add('navy297', 'interview', '2차 전형(신체·인성검사·면접)', '2027-02-15', '2027-02-26', '공고상 개인별 세부 일정은 2월 10일까지 안내');
+events.at(-1).alsoKinds = ['medical'];
+add('navy297', 'result', '최종 합격자 발표', '2027-05-11', undefined, '14:00 (한국시간)');
+add('navy297', 'entry', '입영', '2027-05-24');
+add('navy297', 'commission', '임관', '2027-07-23');
 for(const id of ['udt','ssu']){
  add(id,'apply','지원서 접수·서류 등록','2026-09-02','2026-10-16','09:00 시작 · 마감일17:00 (한국시간), 변경 공고 기준');
  add(id,'documents','1차 지원자격 확인·서류전형','2026-10-28','2026-11-13');

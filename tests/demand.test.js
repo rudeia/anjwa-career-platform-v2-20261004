@@ -7,6 +7,50 @@ const model=c.window.ANJWA_STUDENT_MODEL.curriculum.plans;
 const ctx={surveyId:'test',round:'1',planKey:'incoming2026',grade:'2',version:'test-version',groups:D.groups(model.incoming2026,'2')};
 function response(number='99001'){return {format:D.format,schema:1,responseId:crypto.randomUUID(),exportedAt:'2026-10-05T10:00:00Z',...ctx,groups:undefined,studentNumber:number,name:'가상학생',status:'active',answers:ctx.groups.map(g=>({groupId:g.id,decision:'decided',primary:g.courses.slice(0,g.count).map(c=>c.id),alternative:[],conditions:Object.fromEntries(g.courses.slice(0,g.count).filter(c=>c.deliveryMode==='online'||c.offeringStatus==='review').map(c=>[c.id,'possible']))}))};}
 const fileContext={AnjwaDemand:D,XLSX:X,TextEncoder,TextDecoder,Blob,console};vm.createContext(fileContext);vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../demand-files.js'),'utf8'),fileContext);const F=fileContext.AnjwaDemandFiles;
+
+test('teacher import reads a student graduation file and PDF alongside a portable request workbook', async () => {
+  const G = require('../graduation.js');
+  const nodes = new Map();
+  const node = id => {
+    if (!nodes.has(id)) nodes.set(id, {value: {demandGrade:'2', demandRound:'1', teacherTermFilter:'all'}[id] || '',
+      innerHTML:'', textContent:'', classList:{toggle() {}}, add() {}, addEventListener() {}});
+    return nodes.get(id);
+  };
+  const scope = {AnjwaDemand:D, AnjwaDemandFiles:F, crypto:crypto.webcrypto, TextEncoder, TextDecoder, Blob, URL,
+    document:{body:{hasAttribute:()=>true}, getElementById:node},
+    window:{ANJWA_STUDENT_MODEL:c.window.ANJWA_STUDENT_MODEL, AnjwaGraduation:G, addEventListener() {}},
+    Option:class {}, console};
+  await vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../demand-ui.js'),'utf8'),scope);
+  assert.equal(node('demandMessage').textContent, '');
+  c.window.AnjwaGraduation = G;
+  const result = vm.runInNewContext(`
+    state.plannerPlan='incoming2027'; state.plannerDepartment='military'; state.plan=createEmptyPlan();
+    for (const group of buildCurriculumChoiceGroups(getPlannerCurriculumPlan().courses, curriculumSemesterOrder)) {
+      const [grade,semester]=group.semesterKey.split('-');
+      state.plan[grade][semester].regular.push(...group.courses.slice(0,getPlannerChoiceLimit(group))
+        .map(course=>({id:course.id,credits:getPlannerCourseCredits(course,grade,semester)})));
+    }
+    getGraduationResult();
+  `, c);
+  const plan = G.createSubmission({studentNumber:'09902',year:2027,department:'military',
+    exportedAt:'2026-12-09T04:00:00Z',result});
+  const file = (name, bytes) => ({name, size:bytes.length, arrayBuffer:async() => Uint8Array.from(bytes).buffer});
+  const structured = file('학생 계획.anjwaplan', Buffer.from(JSON.stringify(plan)));
+  const pdf = file('학생 <계획>.pdf', Buffer.from('%PDF-1.7'));
+  const xlsx = file('학생 신청.xlsx', F.bytes(F.workbook([{...response(),schema:2}],ctx)));
+  const bad = file('잘못된 파일.pdf', Buffer.from('not a PDF'));
+  const target = {files:[structured,pdf,structured,xlsx,bad],value:'files'};
+  await node('teacherFiles').onchange({target});
+  assert.match(node('demandMessage').textContent,/새 응답 1건/);
+  assert.match(node('demandMessage').textContent,/새 졸업 점검·과목 계획 2건 · 동일 파일 제외 1건/);
+  assert.match(node('demandMessage').textContent,/잘못된 파일.pdf: PDF 파일 형식/);
+  assert.match(node('teacherPlanFiles').innerHTML,/09902 · 부사관과 · 2027학년도 입학생/);
+  assert.match(node('teacherPlanFiles').innerHTML,/졸업 점검 결과.*전문 교과.*3년 편성안/s);
+  assert.match(node('teacherPlanFiles').innerHTML,/학생 &lt;계획&gt;\.pdf/);
+  assert.match(node('teacherStudents').innerHTML,/99001/);
+  assert.doesNotMatch(node('teacherStudents').innerHTML,/09902/);
+  assert.equal(node('teacherPlanSubmissions').hidden,false);
+});
 test('demand groups exactly match existing curriculum groups in all cohort terms',()=>{for(const [key,plan]of Object.entries(model).filter(([key])=>/^incoming/.test(key)))for(const grade of ['2','3']){const expected=vm.runInNewContext(`['1','2'].flatMap(sem=>buildCurriculumChoiceGroupsForSemester(curriculumData.plans.${key}.courses,'${grade}-'+sem)).map(g=>[g.id,g.courses.map(c=>c.id)])`,c);assert.equal(JSON.stringify(D.groups(plan,grade).map(g=>[g.id,g.courses.map(c=>c.id)])),JSON.stringify(expected));}});
 test('XLSX round trip preserves identifier strings, choices, names and print settings',()=>{const r=response('09901');r.name='=가상 이름';const bytes=F.bytes(F.workbook([r],ctx)),records=F.read(bytes,ctx);assert.equal(D.signature(records[0]),D.signature(r));const zip=X.CFB.read(bytes,{type:'buffer'}),xml=new TextDecoder().decode(X.CFB.find(zip,'/xl/worksheets/sheet1.xml').content);assert.match(xml,/fitToWidth="1" fitToHeight="1"/);const wb=X.read(bytes,{type:'array'});assert.equal(wb.Sheets.응답목록.J2.t,'s');assert.ok(!wb.Sheets.응답목록.J2.f);});
 test('teacher XLSX restores multiple students and separate conditional/alternative counts',()=>{const a=response(),b=response('99002');const g=ctx.groups.find(g=>g.courses.some(c=>c.deliveryMode==='online'));const ans=b.answers.find(a=>a.groupId===g.id),online=g.courses.find(c=>c.deliveryMode==='online');ans.primary=[online.id,...g.courses.filter(c=>c.id!==online.id).slice(0,g.count-1).map(c=>c.id)];for(const id of ans.primary)if(g.courses.find(c=>c.id===id).deliveryMode==='online')ans.conditions[id]='conditional';ans.alternative=g.courses.filter(c=>!ans.primary.includes(c.id)).slice(0,1).map(c=>c.id);assert.deepEqual(D.validate(b,ctx),[]);const records=F.read(F.bytes(F.workbook([a,b],ctx,true)),ctx),stats=D.aggregate(records,ctx);assert.equal(stats.active,2);assert.equal(stats.stats.find(s=>s.courseId===online.id&&s.groupId===g.id).conditional,1);assert.equal(stats.stats.find(s=>s.courseId===ans.alternative[0]&&s.groupId===g.id).alternative,1);});

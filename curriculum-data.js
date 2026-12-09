@@ -8694,6 +8694,7 @@ window.ANJWA_CURRICULUM_DATA = {
       "label": "2024학년도 신입생",
       "description": "2024학년도 입학생 3개년 교육과정",
       "sheetName": "2024학년도 신입생",
+      "dataQualityNotes": ["3학년 일부 선택 묶음은 편성표에서 1·2학기를 합쳐 적었습니다. 과목별 이수 학기는 학교에서 확인하세요."],
       "courses": [
         {
           "id": "2024학년도_신입생_5_국어",
@@ -9088,11 +9089,14 @@ window.ANJWA_CURRICULUM_DATA = {
           "baseCredits": "5",
           "credits": 4,
           "semesters": [
+            "2-1",
             "2-2"
           ],
           "markers": {
+            "2-1": "[택3] / 12",
             "2-2": "[택3] / 12"
           },
+          "separateSemesterChoice": true,
           "row": 28
         },
         {
@@ -9104,11 +9108,14 @@ window.ANJWA_CURRICULUM_DATA = {
           "baseCredits": "5",
           "credits": 4,
           "semesters": [
+            "2-1",
             "2-2"
           ],
           "markers": {
+            "2-1": "[택3] / 12",
             "2-2": "[택3] / 12"
           },
+          "separateSemesterChoice": true,
           "row": 29
         },
         {
@@ -9120,11 +9127,14 @@ window.ANJWA_CURRICULUM_DATA = {
           "baseCredits": "5",
           "credits": 4,
           "semesters": [
+            "2-1",
             "2-2"
           ],
           "markers": {
+            "2-1": "[택3] / 12",
             "2-2": "[택3] / 12"
           },
+          "separateSemesterChoice": true,
           "row": 30
         },
         {
@@ -9136,11 +9146,14 @@ window.ANJWA_CURRICULUM_DATA = {
           "baseCredits": "5",
           "credits": 4,
           "semesters": [
+            "2-1",
             "2-2"
           ],
           "markers": {
+            "2-1": "[택3] / 12",
             "2-2": "[택3] / 12"
           },
+          "separateSemesterChoice": true,
           "row": 31
         },
         {
@@ -9152,11 +9165,14 @@ window.ANJWA_CURRICULUM_DATA = {
           "baseCredits": "5",
           "credits": 4,
           "semesters": [
+            "2-1",
             "2-2"
           ],
           "markers": {
+            "2-1": "[택3] / 12",
             "2-2": "[택3] / 12"
           },
+          "separateSemesterChoice": true,
           "row": 32
         },
         {
@@ -9168,11 +9184,14 @@ window.ANJWA_CURRICULUM_DATA = {
           "baseCredits": "5",
           "credits": 4,
           "semesters": [
+            "2-1",
             "2-2"
           ],
           "markers": {
+            "2-1": "[택3] / 12",
             "2-2": "[택3] / 12"
           },
+          "separateSemesterChoice": true,
           "row": 33
         },
         {
@@ -9184,11 +9203,14 @@ window.ANJWA_CURRICULUM_DATA = {
           "baseCredits": "5",
           "credits": 4,
           "semesters": [
+            "2-1",
             "2-2"
           ],
           "markers": {
+            "2-1": "[택3] / 12",
             "2-2": "[택3] / 12"
           },
+          "separateSemesterChoice": true,
           "row": 34
         },
         {
@@ -9200,11 +9222,14 @@ window.ANJWA_CURRICULUM_DATA = {
           "baseCredits": "5",
           "credits": 4,
           "semesters": [
+            "2-1",
             "2-2"
           ],
           "markers": {
+            "2-1": "[택3] / 12",
             "2-2": "[택3] / 12"
           },
+          "separateSemesterChoice": true,
           "row": 35
         },
         {
@@ -9287,6 +9312,7 @@ window.ANJWA_CURRICULUM_DATA = {
             "3-1": "[택3] / 12",
             "3-2": "[택3] / 12"
           },
+          "semesterAssignmentPending": true,
           "row": 40
         },
         {
@@ -9305,6 +9331,7 @@ window.ANJWA_CURRICULUM_DATA = {
             "3-1": "[택3] / 12",
             "3-2": "[택3] / 12"
           },
+          "semesterAssignmentPending": true,
           "row": 41
         },
         {
@@ -9323,6 +9350,7 @@ window.ANJWA_CURRICULUM_DATA = {
             "3-1": "[택3] / 12",
             "3-2": "[택3] / 12"
           },
+          "semesterAssignmentPending": true,
           "row": 42
         },
         {
@@ -9341,6 +9369,7 @@ window.ANJWA_CURRICULUM_DATA = {
             "3-1": "[택3] / 12",
             "3-2": "[택3] / 12"
           },
+          "semesterAssignmentPending": true,
           "row": 43
         },
         {
@@ -9359,6 +9388,7 @@ window.ANJWA_CURRICULUM_DATA = {
             "3-1": "[택3] / 12",
             "3-2": "[택3] / 12"
           },
+          "semesterAssignmentPending": true,
           "row": 44
         },
         {
@@ -9377,6 +9407,7 @@ window.ANJWA_CURRICULUM_DATA = {
             "3-1": "[택3] / 12",
             "3-2": "[택3] / 12"
           },
+          "semesterAssignmentPending": true,
           "row": 45
         },
         {
@@ -9395,6 +9426,7 @@ window.ANJWA_CURRICULUM_DATA = {
             "3-1": "[택4] / 16",
             "3-2": "[택4] / 16"
           },
+          "semesterAssignmentPending": true,
           "row": 46
         },
         {
@@ -9413,6 +9445,7 @@ window.ANJWA_CURRICULUM_DATA = {
             "3-1": "[택4] / 16",
             "3-2": "[택4] / 16"
           },
+          "semesterAssignmentPending": true,
           "row": 47
         },
         {
@@ -9431,6 +9464,7 @@ window.ANJWA_CURRICULUM_DATA = {
             "3-1": "[택4] / 16",
             "3-2": "[택4] / 16"
           },
+          "semesterAssignmentPending": true,
           "row": 48
         },
         {
@@ -9449,6 +9483,7 @@ window.ANJWA_CURRICULUM_DATA = {
             "3-1": "[택4] / 16",
             "3-2": "[택4] / 16"
           },
+          "semesterAssignmentPending": true,
           "row": 49
         },
         {
@@ -9467,6 +9502,7 @@ window.ANJWA_CURRICULUM_DATA = {
             "3-1": "[택4] / 16",
             "3-2": "[택4] / 16"
           },
+          "semesterAssignmentPending": true,
           "row": 50
         },
         {
@@ -9597,6 +9633,7 @@ window.ANJWA_CURRICULUM_DATA = {
             "3-1": "[택1] / 2",
             "3-2": "[택1] / 2"
           },
+          "semesterAssignmentPending": true,
           "row": 58
         },
         {
@@ -9615,6 +9652,7 @@ window.ANJWA_CURRICULUM_DATA = {
             "3-1": "[택1] / 2",
             "3-2": "[택1] / 2"
           },
+          "semesterAssignmentPending": true,
           "row": 59
         },
         {
@@ -9633,6 +9671,7 @@ window.ANJWA_CURRICULUM_DATA = {
             "3-1": "[택2] / 8",
             "3-2": "[택2] / 8"
           },
+          "semesterAssignmentPending": true,
           "row": 60
         },
         {
@@ -9651,6 +9690,7 @@ window.ANJWA_CURRICULUM_DATA = {
             "3-1": "[택2] / 8",
             "3-2": "[택2] / 8"
           },
+          "semesterAssignmentPending": true,
           "row": 61
         },
         {
@@ -9669,6 +9709,7 @@ window.ANJWA_CURRICULUM_DATA = {
             "3-1": "[택2] / 8",
             "3-2": "[택2] / 8"
           },
+          "semesterAssignmentPending": true,
           "row": 62
         },
         {

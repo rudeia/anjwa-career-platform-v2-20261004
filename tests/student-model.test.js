@@ -87,7 +87,7 @@ test('mixed current-year lookup retains each cohort curriculum revision',()=>{
 
 // A school confirmation concerns opening; online participation and choice limits
 // still come from their existing fields. Imported workbook evidence is retained.
-test('school-designated openings are confirmed in every department without changing workbook rows or choices',()=>{
+test('fixed and designated-choice rows preserve their workbook markers and distinguish confirmation',()=>{
  let confirmed=0,online=0,designatedChoice=0;
  for(const store of ['plans','militaryPlans'])for(const [key,plan] of Object.entries(source[store]||{})){
   const live=model.curriculum[store][key];if(!live)continue;
@@ -95,13 +95,17 @@ test('school-designated openings are confirmed in every department without chang
    const course=live.courses.find(c=>c.id===imported.id&&c.cohortPlanKey===(imported.cohortPlanKey||key))||live.courses.find(c=>c.id===imported.id);
    if(!course)continue;
    const designated=/^학교\s*지정/.test(imported.section);
+   const required=designated&&!/선택/.test(imported.section)&&!Object.values(imported.markers).some(v=>String(v).includes('택'));
    assert.equal(model.isSchoolDesignated(course),designated);
+   assert.equal(model.isSchoolRequired(course),required);
    for(const term of course.semesters){
-    if(designated){assert.equal(course.openingStatusBySemester[term],'open');confirmed++;}
-    else assert.equal(course.openingStatusBySemester[term],imported.openingStatusBySemester?.[term]||'unconfirmed');
+    const status=imported.openingStatusBySemester?.[term]||'unconfirmed';
+    const expected=status==='unconfirmed'&&required&&course.cohortPlanKey!=='incoming2027'?'open':status;
+    assert.equal(course.openingStatusBySemester[term],expected);
+    if(expected==='open')confirmed++;
    }
    if(designated){
-    assert.equal(course.openingBasis,'school-designated');
+    assert.equal(course.openingBasis,required?'school-designated':'semester-confirmation');
     assert.equal(JSON.stringify(course.markers),JSON.stringify(imported.markers));
     assert.equal(course.credits,imported.credits);
     if(course.deliveryMode==='online'){online++;assert.equal(course.offeringStatus,'online');}

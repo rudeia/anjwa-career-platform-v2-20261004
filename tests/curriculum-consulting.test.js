@@ -27,9 +27,10 @@ test('school-designated courses show confirmed openings while saved global filte
  assert.doesNotMatch(el('#curriculumAvailabilityNote').textContent,/입학생별 편성표|개설 확정표는 제공되지 않아/);
  assert.equal(el('#curriculumSummary').innerHTML,budget);
 });
-test('school-designated confirmation applies to future terms and military curricula stay separate',()=>{
+test('planned school courses display their status and military curricula stay separate',()=>{
  const {run,el}=setup();run("state.activeCurriculumPlan='incoming2027';state.curriculumGrade='2';state.curriculumSemesters=['1'];state.curriculumOffering='open';renderCurriculum()");
- assert.match(el('#curriculumTableBody').innerHTML,/data-opening-status="open"/);
+ assert.doesNotMatch(el('#curriculumTableBody').innerHTML,/data-opening-status="open"/);
+ assert.match(el('#curriculumTableBody').innerHTML,/학교지정 선택/);
  assert.doesNotMatch(el('#curriculumAvailabilityNote').textContent,/입학생별 편성표|개설 확정표는 제공되지 않아/);
  run("state.curriculumDepartment='military';state.activeCurriculumPlan='current2027';state.curriculumOffering='all';state.curriculumGrade='1';renderCurriculumPlanOptions();renderCurriculum()");
  assert.match(el('#curriculumTableBody').innerHTML,/기본수학1/);
@@ -62,4 +63,24 @@ test('credit sorting uses the displayed semester total rather than the annual co
   return {korean:getCurriculumCourseCreditsForScope(korean,['1-1']),music:getCurriculumCourseCreditsForScope(music,['1-1']),asc:compareCurriculumBySort(korean,music,{key:'credits',direction:'asc'},['1-1'],new Map()),desc:compareCurriculumBySort(korean,music,{key:'credits',direction:'desc'},['1-1'],new Map())};
  })()`);
  assert.equal(result.korean,3);assert.equal(result.music,4);assert.ok(result.asc<0);assert.ok(result.desc>0);
+});
+
+test('2024 choices with identical counts from two separate cells stay separate, while merged rows need a semester assignment', ()=>{
+  const {run}=setup();
+  const result=run(`(()=>{
+    const plan=curriculumData.plans.incoming2024;
+    const groups=buildCurriculumChoiceGroups(plan.courses,['2-1','2-2','3-1','3-2']);
+    const separate=mergeYearLinkedChoiceGroups(groups).filter(g=>g.semesterKey.startsWith('2-')&&g.creditText==='12학점');
+    const merged=plan.courses.find(c=>c.row===40);
+    return {
+      separate:separate.map(g=>[g.semesterKey,g.courses.length]),
+      mergedCredit:getCurriculumCourseCreditsForScope(merged,['3-1','3-2']),
+      mergedLabels:getCourseSemesterLabels(merged,['3-1']),
+      canAdd:!getPlannerCourseActionState(merged,'3','1').addDisabled
+    };
+  })()`);
+  assert.deepEqual(JSON.parse(JSON.stringify(result.separate)),[['2-1',8],['2-2',8]]);
+  assert.equal(result.mergedCredit,4);
+  assert.deepEqual(Array.from(result.mergedLabels),['3학년 · 학기 배정 확인']);
+  assert.equal(result.canAdd,false);
 });

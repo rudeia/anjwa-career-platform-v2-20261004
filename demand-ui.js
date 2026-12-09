@@ -1,5 +1,6 @@
 (async()=>{
 'use strict';const D=AnjwaDemand,F=AnjwaDemandFiles,$=id=>document.getElementById(id),e=D.esc,teacher=document.body.hasAttribute('data-demand-teacher');let ctx,answers={},candidates=new Map(),resolved=new Map(),generation=0,legacyCtx,activeBatch='';const batches=new Map();
+const planSubmissions = new Map();
 const model=window.ANJWA_STUDENT_MODEL.curriculum,plans=model.plans;
 function message(s){$('demandMessage').textContent=s;}
 function selectedRecords(){return [...candidates].flatMap(([key,items])=>items.length===1?[items[0]]:resolved.has(key)?[items[resolved.get(key)]]:[]);}
@@ -45,7 +46,13 @@ async function contextChanged(){
  }
  if(!teacher){contextBusy=true;for(const id of ['studentXlsx','studentPdf'])$(id).disabled=true;clearPreview();}
  try{
-  const plan=plans[planKey],digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify({courses:plan.courses,summary:plan.summary})));if(token!==generation)return;
+  const plan=plans[planKey];
+  // Keep existing request files and tab drafts compatible when only the opening badges change.
+  const courses = plan.courses.map(course => /^학교\s*지정/.test(course.section) ? {
+    ...course, openingStatusBySemester: Object.fromEntries(course.semesters.map(term => [term, 'open'])),
+    openingBasis: 'school-designated'
+  } : course);
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify({courses,summary:plan.summary})));if(token!==generation)return;
   const version=[...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join(''),surveyId=`${planKey}-grade${grade}-year${Number(planKey.replace('incoming',''))+Number(grade)-2}`;
   const next={planKey,grade,round:teacher?round:$('demandRound').value.trim(),version,surveyId,groups:D.groups(plan,grade)};
   const same=!teacher&&ctx&&draftKey(ctx)===draftKey(next),previousAnswers=answers;
@@ -74,12 +81,15 @@ function renderGroups(){
 
  function selectedPlanImport() {
   if (contextBusy) throw Error('신청 대상을 바꾸고 있습니다. 잠시 뒤 다시 가져오세요.');
-  const saved = JSON.parse(localStorage.getItem('anjwa-career-platform-plan-v1') || 'null');
-  if (!saved || saved.plannerPlan !== ctx.planKey) throw Error('같은 입학생의 저장된 과목 계획이 없습니다. 과목 설계에서 저장한 뒤 가져오세요.');
-  const savedNumber = String(saved.plannerStudentNumber || '').trim();
+  const key = 'anjwa-career-platform-plan-v1';
   const number = $('demandNumber').value.trim();
-  if (number && savedNumber && number !== savedNumber) throw Error('신청서와 저장한 계획의 학번이 다릅니다. 학번을 확인하세요.');
-  const validated = AnjwaPlannerValidation.revalidate(saved.plan, plans[ctx.planKey], ['2','3'].flatMap(grade => D.groups(plans[ctx.planKey], grade)));
+  const current = JSON.parse(localStorage.getItem(key) || 'null');
+  const savedNumber = number || String(current?.plannerStudentNumber || '').trim();
+  const saved = (savedNumber && JSON.parse(localStorage.getItem(`${key}:student:${savedNumber}`) || 'null')) ||
+    (String(current?.plannerStudentNumber || '').trim() === savedNumber ? current : null);
+  const savedPlan = saved?.plannerPlans?.[ctx.planKey] || (saved?.plannerPlan === ctx.planKey ? saved.plan : null);
+  if (!savedPlan) throw Error('같은 학번과 입학 학년도의 저장 계획이 없습니다. 과목 설계에서 학번을 확인하고 저장하세요.');
+  const validated = AnjwaPlannerValidation.revalidate(savedPlan, plans[ctx.planKey], ['2','3'].flatMap(grade => D.groups(plans[ctx.planKey], grade)));
   const skipped = Object.values(validated).flatMap(grade => Object.values(grade)).reduce((sum, term) => sum + term.review.length, 0);
   const groups = ctx.groups.flatMap(group => {
    const [grade, semester] = group.term.split('-');
@@ -168,8 +178,48 @@ function renderTeacherStats(a,recordCount){
 function batchLabel(batch){const c=batch.context;return `${c.planKey.replace('incoming','')} 입학생 · ${c.grade}학년 · 차수 ${c.round} · 편성 ${c.version.slice(0,12)} · ${batch.candidates.size}명`;}
 function renderBatchPicker(){if(!$('teacherBatch'))return;const keys=[...batches.keys()];$('teacherBatch').innerHTML=keys.length?keys.map((key,i)=>`<option value="${i}" ${key===activeBatch?'selected':''}>${e(batchLabel(batches.get(key)))}</option>`).join(''):'<option value="">파일을 불러오면 편성을 선택할 수 있습니다.</option>';$('teacherBatch').disabled=!keys.length;if($('teacherBatchNote'))$('teacherBatchNote').textContent=keys.length?`총 ${keys.length}개 조사·편성. 현재 선택한 편성만 집계·저장합니다. 다른 편성의 같은 학생도 별도 응답으로 표시됩니다.`:'새 형식은 파일에 포함된 전체 과목과 선택 조건을 기준으로 수합합니다. 구형 파일만 아래 기준 편성으로 확인합니다.';}
 function activateBatch(key){const batch=batches.get(key);if(!batch)return;activeBatch=key;ctx=batch.context;candidates=batch.candidates;resolved=batch.resolved;renderTeacher();}
-async function importTeacher(files){let added=0,duplicates=0;const errors=[],fallback=legacyCtx,importToken=generation;for(const file of files){try{
- if(file.size>5*1024*1024)throw Error('5MB 이하 파일만 가능합니다.');const bundle=F.readBundle(await file.arrayBuffer(),fallback),records=bundle.records,context=D.snapshot(bundle.context);
+function renderTeacherPlanSubmissions() {
+  $('teacherPlanSubmissions').hidden = planSubmissions.size === 0;
+  $('teacherPlanFiles').innerHTML = [...planSubmissions.values()].map(({name, url, plan}) => {
+    if (url) return `<p><a href="${e(url)}" target="_blank" rel="noopener noreferrer">${e(name)} (PDF 열기)</a></p>`;
+    const department = plan.department === 'military' ? '부사관과' : '보통과';
+    const checks = plan.checks.map(row => `<li>${e(row.name)} ${row.value}/${row.target}학점${row.maximum ? ' (상한)' : ''}${row.gap ? ` · ${row.gap}학점 ${row.maximum ? '초과' : '부족'}` : ''}</li>`).join('');
+    const notices = plan.pending.length ? `<h4>학교 확인 필요</h4><ul>${plan.pending.map(note => `<li>${e(note)}</li>`).join('')}</ul>` : '';
+    const suggestions = plan.suggestions.flatMap(group => group.candidates.slice(0, 5).map(item =>
+      `<li>${e(group.name)} · ${window.AnjwaGraduation.termLabel(item.term)} · ${e(item.label)} · ${e(item.name)} ${item.credits}학점${item.swaps.length ? ` · ${e(item.swaps.join(', '))} 대신 선택 검토` : ''}</li>`)).join('');
+    const terms = window.AnjwaGraduation.terms.map(term => {
+      const courses = plan.termRows[term].map(row => `<li>${e(row.name)} · ${row.credits}학점 · ${e(row.origin)}${row.eligible ? '' : ' · 합산 제외'}${row.note ? ` · ${e(row.note)}` : ''}</li>`).join('');
+      return `<section><h4>${window.AnjwaGraduation.termLabel(term)}</h4>${courses ? `<ul>${courses}</ul>` : '<p>기록 없음</p>'}</section>`;
+    }).join('');
+    return `<details class="teacher-storage-note"><summary>학번 ${e(plan.studentNumber)} · ${department} · ${plan.year}학년도 입학생 · ${e(F.displayDate(plan.exportedAt))}</summary>
+      <h3>졸업 점검 결과</h3><p>${e(plan.criteria)}</p><ul>${checks}</ul>
+      ${notices}${suggestions ? `<h4>보완할 과목</h4><ul>${suggestions}</ul>` : ''}
+      <h3>3년 편성안</h3>${terms}</details>`;
+  }).join('');
+}
+
+function clearTeacherPlanSubmissions() {
+  for (const {url} of planSubmissions.values()) if (url) URL.revokeObjectURL(url);
+  planSubmissions.clear();
+}
+
+async function importTeacher(files){let added=0,duplicates=0,plansAdded=0,planDuplicates=0;const errors=[],fallback=legacyCtx,importToken=generation;for(const file of files){try{
+ if(file.size>5*1024*1024)throw Error('5MB 이하 파일만 가능합니다.');
+ const bytes = await file.arrayBuffer();
+ if (/\.(?:anjwaplan|pdf)$/i.test(file.name)) {
+   const pdf = /\.pdf$/i.test(file.name);
+   const decoder = new TextDecoder();
+   if (pdf && decoder.decode(bytes.slice(0, 5)) !== '%PDF-') throw Error('PDF 파일 형식을 확인하세요.');
+   const plan = pdf ? null : window.AnjwaGraduation.readSubmission(decoder.decode(bytes));
+   const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)).join(',');
+   if (generation !== importToken) throw Error('불러오기가 취소되었습니다.');
+   if (planSubmissions.has(hash)) { planDuplicates++; continue; }
+   const url = pdf ? URL.createObjectURL(new Blob([bytes], {type:'application/pdf'})) : '';
+   planSubmissions.set(hash, {name:file.name, plan, url});
+   plansAdded++;
+   continue;
+ }
+ const bundle=F.readBundle(bytes,fallback),records=bundle.records,context=D.snapshot(bundle.context);
  if(generation!==importToken)throw Error('구형 기준이 바뀌었거나 불러오기가 취소되었습니다.');if(bundle.source==='legacy'&&(fallback.planKey==='incoming2024'||!fallback.round))throw Error('구형 파일의 학교 원자료와 조사 차수를 확인하세요.');
  const batchKey=D.contextKey(context);
  for(const batch of batches.values()){const sameIdentity=['surveyId','round','planKey','grade','version'].every(k=>batch.context[k]===context[k]);if(sameIdentity&&D.contextKey(batch.context)!==batchKey)throw Error('같은 편성 번호의 과목/선택 조건이 서로 다릅니다. 원본 파일을 확인하세요.');for(const r of records)if([...batch.candidates.values()].flat().some(x=>x.responseId===r.responseId&&D.signature(x)!==D.signature(r)))throw Error('같은 응답 ID의 내용이 달라 불러오지 않았습니다.');}
@@ -177,7 +227,8 @@ async function importTeacher(files){let added=0,duplicates=0;const errors=[],fal
  for(const r of records){const key=D.key(r),items=batch.candidates.get(key)||[];if(items.some(x=>D.signature(x)===D.signature(r))){duplicates++;continue;}items.push(r);batch.candidates.set(key,items);batch.resolved.delete(key);added++;}
  if(!activeBatch){activeBatch=batchKey;ctx=batch.context;candidates=batch.candidates;resolved=batch.resolved;}
  }catch(error){errors.push(`${file.name}: ${error.message}`);}}
- renderTeacher();message(`새 응답 ${added}건 · 동일 응답 제외 ${duplicates}건 · 조사·편성 ${batches.size}개${errors.length?'\n불러오지 않은 파일:\n'+errors.join('\n'):''}`);
+ renderTeacher();renderTeacherPlanSubmissions();
+ message(`새 응답 ${added}건 · 동일 응답 제외 ${duplicates}건 · 조사·편성 ${batches.size}개${plansAdded || planDuplicates ? `\n새 졸업 점검·과목 계획 ${plansAdded}건 · 동일 파일 제외 ${planDuplicates}건` : ''}${errors.length?'\n불러오지 않은 파일:\n'+errors.join('\n'):''}`);
 }
 for(const key of Object.keys(plans).filter(k=>/^incoming/.test(k)).sort().reverse())$('demandPlan').add(new Option(key.replace('incoming','')+'학년도 입학생',key));$('demandPlan').value='incoming2026';
 if(!teacher){const params=new URLSearchParams(location.search);const last=draftStore.current;if(last){if(plans[last.planKey])$('demandPlan').value=last.planKey;if(['2','3'].includes(last.grade))$('demandGrade').value=last.grade;$('demandRound').value=String(last.round||'1');}if(/^incoming\d{4}$/.test(params.get('plan')||'')&&plans[params.get('plan')])$('demandPlan').value=params.get('plan');if(['2','3'].includes(params.get('grade')))$('demandGrade').value=params.get('grade');}
@@ -191,8 +242,9 @@ if(teacher){
  $('teacherFiles').onchange=async event=>{event.target.disabled=true;try{await importTeacher([...event.target.files]);}finally{event.target.value='';event.target.disabled=false;}};
  $('teacherXlsx').onclick=()=>{try{if(conflicts())throw Error('수정본의 유효 응답을 먼저 고르세요.');F.download(F.workbook(selectedRecords().map(r=>({...r,schema:D.schema})),ctx,true),`${ctx.surveyId}_차수${ctx.round}_편성${ctx.version.slice(0,12)}_수합.xlsx`);message('현재 편성의 유효본과 전체 후보 과목을 수합 엑셀로 저장했습니다. 다음에 다시 불러올 수 있습니다. 이전 수정본은 원본 파일로 별도 보관하세요.');}catch(err){message(err.message);}};
  $('clearDemand').onclick=()=>{if(confirm('현재 편성의 불러온 자료를 비울까요? 다른 편성의 자료는 유지됩니다.')){generation++;batches.delete(activeBatch);activeBatch='';candidates=new Map();resolved=new Map();if(batches.size)activateBatch(batches.keys().next().value);else{ctx=legacyCtx;renderTeacher();}message('현재 편성의 자료를 비웠습니다. 원본 엑셀은 삭제하지 않았습니다.');}};
- window.addEventListener('beforeunload',event=>{if(batches.size){event.preventDefault();event.returnValue='';}});
- $('lockDemand').onclick=()=>{batches.clear();candidates.clear();resolved.clear();sessionStorage.removeItem('anjwa.teacherDashboard.unlocked');location.reload();};
+ window.addEventListener('beforeunload',event=>{if(batches.size || planSubmissions.size){event.preventDefault();event.returnValue='';}});
+ window.addEventListener('pagehide',event=>{if(!event.persisted)clearTeacherPlanSubmissions();});
+ $('lockDemand').onclick=()=>{batches.clear();candidates.clear();resolved.clear();clearTeacherPlanSubmissions();sessionStorage.removeItem('anjwa.teacherDashboard.unlocked');location.reload();};
 }else{
  for(const id of ['demandNumber','demandName','demandStatus'])$(id).addEventListener('input',studentChanged);
  window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});

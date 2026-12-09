@@ -10,7 +10,7 @@ const G = require('../graduation.js');
 function loadApp() {
   const storage = new Map();
   const ctx = {
-    localStorage: {getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value)},
+    localStorage: {getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value), removeItem: key => storage.delete(key)},
     window: { AnjwaGraduation: G, AnjwaPlannerValidation: require('../planner-validation.js') },
     document: {addEventListener() {}, querySelector() { return null; }, querySelectorAll() { return []; }},
     console
@@ -117,4 +117,98 @@ test('switching and reloading departments preserves each plan and the original g
   assert.equal(stored.military, '실생활 영어 회화');
   assert.equal(stored.application, '미술 창작');
   assert.equal(run("switchPlannerDepartment('general'); state.plan['2']['1'].regular[0].snapshot.name"), '미술 창작');
+});
+
+test('changing a planner student loads that student’s plan and graduation records only', () => {
+  const run = loadApp();
+  complete(run, 'general', 2026);
+  const first = run(`
+    renderCoursePool = () => {};
+    renderPlanner = () => {};
+    commitPlannerStudentNumber({value:'09901'});
+    getGraduationRecords().external.push({term:'2-1',name:'기존 학생만 이수',group:'art',credits:2,recognized:true});
+    saveState(false);
+    getPlannedItemsForSemester('2','1').length;
+  `);
+  assert.ok(first > 0);
+  const second = run(`
+    commitPlannerStudentNumber({value:'09902'});
+    loadSavedPlannerSelection();
+    [state.plannerStudentNumber,getPlannedItemsForSemester('2','1').length,getGraduationRecords().external.length,
+      JSON.parse(localStorage.getItem(STORAGE_KEY)).plan['2']['1'].regular.length];
+  `);
+  assert.deepEqual(Array.from(second), ['09902', 0, 0, 0]);
+  assert.equal(run(`commitPlannerStudentNumber({value:'09901'}); loadState(); getGraduationRecords().external[0].name;`), '기존 학생만 이수');
+  assert.equal(run(`getPlannedItemsForSemester('2','1').length`), first);
+});
+
+test('unreconciled source terms block final outputs and suppress inflated check totals', () => {
+  const run = loadApp();
+  const result = complete(run, 'general', 2024);
+  assert.deepEqual(Array.from(result.unresolvedTerms), ['3-1','3-2']);
+  assert.equal(result.termRows['2-1'].reduce((sum, item) => sum + (item.eligible ? item.credits : 0), 0), 32);
+  const message = run('graduationResultMarkup(getGraduationResult())');
+  assert.match(message, /편성표 학교 확인 필요/);
+  assert.doesNotMatch(message, /총 이수 학점|기준을 충족합니다/);
+  assert.throws(() => G.createSubmission({studentNumber:'09901',year:2024,department:'general',result}), /완료한 뒤/);
+});
+
+test('transfer review notices a missing common course and accepts a recognized basic alternative', () => {
+  const run = loadApp();
+  complete(run, 'general', 2026);
+  const result = run(`
+    const original = getGraduationResult();
+    const records=getGraduationRecords();
+    records.transferEnabled=true; records.transferStart='2-1';
+    records.transfer=['1-1','1-2'].flatMap(term=>original.termRows[term].filter(item=>item.eligible).map(item=>({
+      term, name:item.name.replace('공통수학1','기본수학1').replace('공통수학2','인정된 다른 수학'),
+      credits:item.credits,group:item.group,recognized:true
+    })));
+    getGraduationResult();
+  `);
+  assert.equal(result.checks.find(check => check.key === 'math').gap, 0);
+  assert.match(result.pending.join(' '), /공통수학2.*학교 확인 필요/);
+  assert.doesNotMatch(result.pending.join(' '), /공통수학1/);
+});
+
+test('online and vacation-campus records share the semester limit without counting timetable courses', () => {
+  const run = loadApp();
+  complete(run, 'general', 2026);
+  const result = run(`
+    const outside = getGraduationRecords().external;
+    outside.push(
+      {term:'2-1',name:'가상 온라인 과목',group:'art',credits:4,recognized:true},
+      {term:'2-1',name:'가상 꿈키움 과목',group:'science',credits:4,recognized:true,program:'campus'},
+      {term:'2-2',name:'다음 학기 꿈키움 과목',group:'science',credits:2,recognized:false,program:'campus'}
+    );
+    const before=getGraduationResult();
+    const scheduled=before.termRows['2-1'].find(row=>row.origin==='편성표'&&row.name.includes('(온)'));
+    if(scheduled) outside.push({term:'2-1',name:scheduled.name,group:'science',credits:2,recognized:true});
+    const withDuplicate=getGraduationResult();
+    outside.push({term:'2-1',name:'세 번째 과목',group:'art',credits:2,recognized:true,program:'campus'});
+    ({before,withDuplicate,after:getGraduationResult()});
+  `);
+  const {before, withDuplicate, after} = result;
+  const online = before.termRows['2-1'].find(row => row.name === '가상 온라인 과목');
+  const campus = before.termRows['2-1'].find(row => row.name === '가상 꿈키움 과목');
+  assert.equal(online.origin, '방과후 온라인 공동교육과정');
+  assert.equal(campus.origin, '방학 중 꿈키움캠퍼스');
+  assert.equal(online.eligible && campus.eligible, true);
+  assert.equal(before.checks[0].value, withDuplicate.checks[0].value);
+  assert.equal(before.termRows['2-2'].find(row => row.name === '다음 학기 꿈키움 과목').eligible, false);
+  assert.match(after.pending.join(' '), /세 번째 과목.*한도 2과목.*학교 확인/);
+  assert.equal(after.termRows['2-1'].find(row => row.name === '가상 꿈키움 과목').eligible, false);
+  assert.equal(after.checks[0].value, before.checks[0].value - 8);
+});
+
+test('legacy cohorts use credits for the outside-class limit and pending records still use capacity', () => {
+  const records = G.readRecords([
+    {term:'2-1',name:'가상 온라인',credits:3},
+    {term:'2-1',name:'가상 방학',credits:4,program:'campus'},
+    {term:'2-2',name:'다른 학기',credits:3,program:'campus'}
+  ]);
+  assert.deepEqual(G.externalUsage(2024, records, '2-1'), {used:7, maximum:6, unit:'학점'});
+  assert.deepEqual(G.externalUsage(2026, records, '2-1'), {used:2, maximum:2, unit:'과목'});
+  assert.deepEqual(G.externalUsage(2026, records, '2-2'), {used:1, maximum:2, unit:'과목'});
+  assert.equal(G.externalUsage(2026, records, '2-1', ['(온) 가상 온라인']).used, 1);
 });

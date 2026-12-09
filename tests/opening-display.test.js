@@ -19,16 +19,17 @@ function candidate(statuses,extra={}) {
   semesters:Object.keys(statuses),markers:Object.fromEntries(Object.keys(statuses).map(term=>[term,'3'])),openingStatusBySemester:statuses,
   deliveryMode:'classroom',offeringStatus:'classroom',row:1000,creditTreatment:'regular',...extra};
 }
-test('school-designated openings are confirmed in both departments including online and designated choices',()=>{
+test('placement and opening status remain separate for fixed and designated-choice rows',()=>{
  const {context,status,badge}=setup();let checked=0,online=0,choices=0;
  // Raw workbook rows exercise the operating rule independently of model copies.
  for(const store of ['plans','militaryPlans'])for(const [key,plan]of Object.entries(context.window.ANJWA_CURRICULUM_DATA[store])) {
   if(!/^incoming/.test(key))continue;
   for(const course of plan.courses.filter(c=>/^학교\s*지정/.test(c.section))) {
+   const required=context.window.ANJWA_STUDENT_MODEL.isSchoolRequired(course);
    for(const term of course.semesters) {
-    assert.equal(status(course,[term]),'open',key+':'+course.name+':'+term);
-    assert.match(badge(course,[term]),/opening-open.*학교지정 · 개설 확정/);
-    assert.doesNotMatch(badge(course,[term]),/미확정|확인 필요|2027 개설/);checked++;
+    const expected=course.openingStatusBySemester?.[term];
+    assert.equal(status({...course,cohortPlanKey:key},[term]),expected&&expected!=='unconfirmed'?expected:required&&key!=='incoming2027'?'open':'unconfirmed');
+    assert.match(badge({...course,cohortPlanKey:key},[term]),required?/학교지정 · /:/학교지정 선택 · /);checked++;
    }
    if(course.deliveryMode==='online')online++;
    if(Object.values(course.markers).some(value=>String(value).includes('택')))choices++;
@@ -49,7 +50,7 @@ test('student choices distinguish unconfirmed, closed and confirmed openings and
 });
 test('online delivery remains separate from opening and participation conditions',()=>{
  const {context,status,badge}=setup();
- const online=Object.values(context.window.ANJWA_STUDENT_MODEL.curriculum.plans).flatMap(p=>p.courses).find(c=>/^학교지정/.test(c.section)&&c.deliveryMode==='online');
+ const online=context.window.ANJWA_STUDENT_MODEL.curriculum.plans.incoming2026.courses.find(c=>context.window.ANJWA_STUDENT_MODEL.isSchoolRequired(c)&&c.deliveryMode==='online');
  const before=JSON.stringify(online);
  assert.equal(status(online,online.semesters),'open');assert.match(badge(online,online.semesters),/학교지정 · 개설 확정/);
  assert.equal(context.window.ANJWA_STUDENT_MODEL.label(online),'학교 편성 온라인');assert.equal(online.offeringStatus,'online');
@@ -87,15 +88,15 @@ test('confirmed-only rendering excludes closed terms without changing original c
  const mobile=el('#curriculumMobileList').innerHTML;
  assert.equal((mobile.match(/<span class="mobile-course-name">검증용 선택과목/g)||[]).length,1);
  assert.doesNotMatch(mobile,/검증용 미개설과목/);assert.equal(JSON.stringify(mixed),before);
- assert.match(el('#curriculumAvailabilityNote').textContent,/학교지정 과목은 개설 확정/);
+ assert.match(el('#curriculumAvailabilityNote').textContent,/학교지정 과목은 기본 편성/);
 });
 test('all-candidate mode explains confirmation limits when a complete opening table is unavailable',()=>{
  const {el,run}=setup();
  run("state.activeCurriculumPlan='incoming2027';state.activeCurriculumScope='grade';state.curriculumGrade='2';state.curriculumOffering='open';renderCurriculum()");
  assert.equal(run('state.curriculumOffering'),'all');assert.equal(el('#curriculumOfferingControl').hidden,true);
  const note=el('#curriculumAvailabilityNote').textContent,table=el('#curriculumTableBody').innerHTML;
- assert.match(note,/학교지정 과목은 개설 확정/);assert.match(note,/온라인 수업 여부와 선택 묶음의 택N 조건/);
+ assert.match(note,/학교지정 과목은 기본 편성/);assert.match(note,/학교지정 선택과 학생선택/);
  assert.match(note,/학생선택 과목 중 개설 확인이 필요한 과목/);
- assert.match(table,/data-opening-status="open"/);assert.match(table,/개설 확인 필요/);
+ assert.doesNotMatch(table,/data-opening-status="open"/);assert.match(table,/개설 확인 필요/);
  assert.doesNotMatch(table,/2027 개설|2027 미개설|개설 여부 미확정/);
 });

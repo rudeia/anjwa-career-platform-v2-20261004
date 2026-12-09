@@ -70,7 +70,12 @@ test('December review adds verified dates and keeps conflicting dates out of the
  const air=D.events.find(event=>event.course==='air258');
  assert.deepEqual([air.start,air.end],['2026-11-16','2026-12-18']);
  assert.match(course('air258').dateSource,/gojobs/);
- assert.equal(course('navy297').level,'unknown');
+ assert.equal(course('navy297').level,'individual');
+ assert.match(course('navy297').dateSource,/ilryeon_no=2/);
+ const navy=D.events.filter(event=>event.course==='navy297');
+ assert.deepEqual([navy[0].start,navy[0].end],['2026-11-18','2027-01-06']);
+ assert.match(navy[0].note,/09:00.*17:00/);
+ assert.deepEqual(navy.map(event=>event.start),['2026-11-18','2027-01-13','2027-01-28','2027-01-29','2027-02-15','2027-05-11','2027-05-24','2027-07-23']);
  assert.equal(course('mc422').level,'unknown');
  assert.deepEqual(D.events.filter(event=>event.course==='mc419').map(event=>event.start),['2026-11-26']);
  assert.equal(D.events.filter(event=>event.course==='mc420').length,0);

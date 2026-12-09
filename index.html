@@ -256,7 +256,7 @@
 
             <div class="curriculum-legend">
               <span><b class="legend-dot fixed"></b> 학교지정</span>
-              <span><b class="legend-dot fixed-choice"></b> 지정선택</span>
+                  <span><b class="legend-dot fixed-choice"></b> 학교지정 선택</span>
               <span><b class="legend-dot choice"></b> 학생선택</span>
               <span><b class="legend-dot joint"></b> 추가·공동교육과정</span>
             </div>
@@ -264,7 +264,7 @@
             <div class="curriculum-content">
               <section class="subject-list-panel">
                 <div class="curriculum-results-head"><h3 id="curriculumCourseSectionTitle">해당 학기 과목</h3><button type="button" class="curriculum-search-toggle" id="curriculumSearchToggle" aria-expanded="false" aria-controls="curriculumSearchPanel"><span aria-hidden="true">⌕</span> 검색</button></div>
-                  <div class="curriculum-table-note" id="curriculumTableNote"><strong>학교지정 과목은 개설 확정입니다.</strong><span>과목별 배우는 내용·활동·진로는 ‘설명’에서 확인하세요.</span></div>
+                  <div class="curriculum-table-note" id="curriculumTableNote"><strong>학교지정 과목은 기본 편성입니다. 선택 묶음은 표시된 과목 수만큼 고르세요.</strong><span>과목별 배우는 내용·활동·진로는 ‘설명’에서 확인하세요.</span></div>
                 <div class="curriculum-mobile-list" id="curriculumMobileList" aria-live="polite"></div>
                 <div class="curriculum-table-wrap">
                   <table class="curriculum-table curriculum-experience-table" aria-describedby="curriculumTableNote">
@@ -898,6 +898,7 @@
           <div class="graduation-context">
             <span id="graduationDepartment"></span>
             <label>입학 학년도<select id="graduationPlanSelect"></select></label>
+            <label>학번<input id="graduationStudentNumber" type="text" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="예: 10101" /></label>
           </div>
           <p id="graduationStatus" role="status"></p>
           <details id="graduationMissingDetails">
@@ -924,26 +925,39 @@
             <ul class="graduation-records" data-graduation-records="transfer"></ul>
           </section>
           <details>
-            <summary>일과 후 온라인 공동교육과정 기록</summary>
-            <p>일과 후에 들은 온라인 공동교육과정을 기록하세요. 학교가 졸업 학점으로 인정한 과목만 더합니다. 일과 중 온라인 과목은 학교 편성표에 들어 있습니다.</p>
+            <summary>방과후·방학 공동교육과정 기록</summary>
+            <p id="graduationExternalRule"></p>
+            <p>방학 수업은 공고나 학교에서 안내한 이수 학기에 기록하세요. 정규 시간표에 있는 전남온라인학교 수업은 편성표에서 따로 계산합니다.</p>
+            <details>
+              <summary>공동교육과정은 어떤 수업인가요?</summary>
+              <p>듣고 싶은 과목이 학교에 없거나 폐강됐다면 공동교육과정을 알아보세요. 방과후 온라인 공동교육과정은 실시간 화상 수업입니다. 꿈키움캠퍼스는 방학에 고등학교와 대학·기관이 함께 여는 수업입니다. 수업 방식은 강좌마다 다릅니다.</p>
+              <p>학생이 공고에서 대상과 수업 일정을 확인한 뒤 지원센터에서 신청합니다. <a href="https://hscredit.jne.go.kr/" target="_blank" rel="noopener noreferrer">전남고교학점제 지원센터</a></p>
+            </details>
             <form class="graduation-form" data-graduation-form="external">
               <label>학년·학기<select name="term" required></select></label>
+              <label>과정<select name="program" required>
+                <option value="online">방과후 온라인 공동교육과정</option>
+                <option value="campus">방학 중 꿈키움캠퍼스</option>
+              </select></label>
               <label>과목명<input name="subject" required maxlength="70"></label>
               <label>교과군<select name="group"><option value="">교과군 확인 필요</option></select></label>
               <label>학점<input name="credits" type="number" inputmode="numeric" min="1" max="192" required></label>
               <label>인정 상태<select name="status"><option value="pending">학교 확인 필요</option><option value="recognized">졸업 학점으로 인정받음</option></select></label>
               <button class="ghost-button" type="submit">과목 기록</button>
             </form>
+            <p id="graduationExternalUsage" role="status"></p>
+            <p>학교에서 졸업 학점으로 인정한 과목을 합산합니다.</p>
             <ul class="graduation-records" data-graduation-records="external"></ul>
           </details>
           <p id="graduationRecordStatus" role="status"></p>
           <section id="graduationResult" aria-labelledby="graduationResultHeading" hidden></section>
           <details id="graduationPdfOptions" hidden>
-            <summary>최종 PDF 내보내기</summary>
+            <summary>최종 결과 저장</summary>
             <div class="graduation-pdf-actions">
-              <label>학번<input id="graduationStudentNumber" type="text" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="예: 10101" /></label>
               <button type="button" class="ghost-button" id="graduationPdf" disabled>최종 점검 PDF</button>
+              <button type="button" class="ghost-button" id="graduationSubmission" disabled>교사용 제출 파일</button>
             </div>
+            <p>교사용 제출 파일에는 졸업 점검 결과와 3년 편성안이 들어 있습니다.</p>
             <p id="graduationPdfStatus" role="status"></p>
           </details>
         </section>
@@ -972,7 +986,7 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="./curriculum-data.js?v=2.04.00"></script>
-    <script src="./student-data-model.js"></script><script src="./planner-validation.js?v=2.04.00-curriculum261111"></script>
+    <script src="./student-data-model.js?v=2.17.02"></script><script src="./planner-validation.js?v=2.04.00-curriculum261111"></script>
     <script src="./subject-guide-data.js?v=2.01.00"></script>
     <script src="./subject-detail-data.js?v=2.14.02"></script>
 <script src="./subject-supplement-data.js?v=2.14.02"></script><script src="./subject-classroom-data.js?v=2.14.02"></script><script src="./subject-profile.js?v=2.14.02"></script><script src="./subject-overview-core-data.js?v=2.14.02"></script><script src="./subject-overview-science-society-data.js?v=2.14.02"></script><script src="./subject-overview-applied-data.js?v=2.14.02"></script><script src="./subject-overview.js?v=2.14.02"></script><script src="./subject-experience.js?v=2.14.02"></script>
@@ -981,13 +995,13 @@
     <script src="./course-designer-data.js?v=2.03.00"></script>
     <script src="./topic-data.js?v=2.14.02"></script><script src="./topic-stem-society-data.js?v=2.14.02"></script><script src="./topic-arts-language-data.js?v=2.14.02"></script><script src="./topic-data-loader.js?v=2.14.02"></script>
     <script src="./motion.js?v=2.03.00"></script>
-    <script src="./military-calendar-data.js?v=2.17.00"></script>
+    <script src="./military-calendar-data.js?v=2.17.02"></script>
     <script src="./military-calendar.js?v=2.17.01"></script>
     <script src="./military-guide.js?v=2.17.01"></script>
-    <script src="./graduation.js?v=2.17.00"></script>
-    <script src="./app.js?v=2.17.01"></script>
+    <script src="./graduation.js?v=2.17.02"></script>
+    <script src="./app.js?v=2.17.02"></script>
     <script src="./pwa-install.js?v=2.14.02" defer></script>
-    <script src="./site-meta.js?v=2.17.01" defer></script>
+    <script src="./site-meta.js?v=2.17.02" defer></script>
     <script src="./button-effects.js?v=20261004c" defer></script>
   </body>
 </html>

@@ -16,6 +16,8 @@
   const basic = ['korean', 'math', 'english'];
   const basicLabel = '국어·수학·영어 합계';
   const legacyBasic = [...basic, 'history'];
+  const submissionFormat = 'anjwa-graduation-plan';
+  const externalPrograms = {online: '방과후 온라인 공동교육과정', campus: '방학 중 꿈키움캠퍼스'};
 
   function rule(year, department) {
     if (!/^20(24|25|26|27)$/.test(String(year)) || (department === 'military' && +year < 2025)) return null;
@@ -53,10 +55,25 @@
       record && terms.includes(record.term) && typeof record.name === 'string' && record.name.trim() &&
       Number.isSafeInteger(record.credits) && record.credits > 0 && record.credits <= 192)
       .map(record => ({term: record.term, name: record.name.trim().slice(0, 70), credits: record.credits,
-        group: Object.hasOwn(labels, record.group) ? record.group : '', recognized: record.recognized === true}));
+        group: Object.hasOwn(labels, record.group) ? record.group : '', recognized: record.recognized === true,
+        ...(Object.hasOwn(externalPrograms, record.program) ? {program: record.program} : {})}));
   }
 
-  function evaluate({year, department, plan, selected, groups, fixed, credits, records = {}, dataWarnings = []}) {
+  function externalUsage(year, records, term, scheduledNames = []) {
+    const legacy = Number(year) === 2024;
+    const seen = new Set(scheduledNames.map(subjectName));
+    let used = 0;
+    for (const item of records) {
+      if (item.term !== term) continue;
+      const name = subjectName(item.name);
+      if (seen.has(name)) continue;
+      seen.add(name);
+      used += legacy ? item.credits : 1;
+    }
+    return {used, maximum: legacy ? 6 : 2, unit: legacy ? '학점' : '과목'};
+  }
+
+  function evaluate({year, department, plan, selected, groups, fixed, credits, records = {}, dataWarnings = [], unresolvedTerms = []}) {
     const criteria = rule(year, department);
     const startIndex = terms.indexOf(records.transferStart);
     const transfer = readRecords(records.transfer);
@@ -67,7 +84,7 @@
     const options = [];
     const termRows = {};
     let courseCredits = 0;
-    if (!criteria) return {criteria, ready: false, missing: ['이 학과의 해당 입학연도 편성표는 학교에서 확인하세요.']};
+    if (!criteria) return {criteria, ready: false, unresolvedTerms, missing: ['이 학과의 해당 입학연도 편성표는 학교에서 확인하세요.']};
     if (records.transferEnabled && startIndex < 1) missing.push('전입 후 안좌고에서 이수할 첫 학기를 고르세요.');
     const moved = records.transferEnabled && startIndex > 0;
     for (const [index, term] of terms.entries()) {
@@ -75,12 +92,13 @@
       const existing = new Set();
       const entries = [];
       const planned = new Set(selected(term).map(item => item.id));
-      const add = (name, group, value, origin, recognized = true) => {
+      const add = (name, group, value, origin, recognized = true, blocked = '') => {
         const key = subjectName(name);
         const duplicate = existing.has(key);
         if (key) existing.add(key);
-        const eligible = !duplicate && recognized && value > 0 && (!!group || origin === '편성표');
-        const note = duplicate ? '같은 학기 중복 · 합계에서 제외' : eligible ? (group ? '' : '교과군 학교 확인 필요') : '학교 확인 필요';
+        const eligible = !duplicate && !blocked && recognized && value > 0 && (!!group || origin === '편성표');
+        const note = duplicate ? '같은 학기 중복 · 합계에서 제외' :
+          blocked || (eligible ? (group ? '' : '교과군 학교 확인 필요') : '학교 확인 필요');
         entries.push({name, group, credits: value, origin, eligible, note});
         if (note) pending.push(`${termLabel(term)} ${name} · ${note}`);
         if (!eligible) return;
@@ -101,7 +119,7 @@
         }
         const creative = Number(plan.summary?.[term]?.creativeCredits || 0);
         if (creative > 0) add('창의적 체험활동', 'creative', creative, '편성표');
-        const termGroups = groups.filter(group => group.semesterKey === term);
+        const termGroups = groups.filter(group => group.semesterKey === term && !group.semesterAssignmentPending);
         for (const group of termGroups) {
           const count = Number(String(group.choiceText).match(/\d+/)?.[0]);
           const choices = group.courses.filter(course => course.creditTreatment !== 'separate');
@@ -118,9 +136,27 @@
             options.push({term, label: group.shortLabel, course, replace: selection.length >= count ? selection : []});
           }
         }
-        for (const item of external.filter(record => record.term === term)) add(item.name, item.group, item.credits, '일과 후 온라인 공동교육과정', item.recognized);
+        const {used, maximum, unit} = externalUsage(year, external, term, entries.map(entry => entry.name));
+        const blocked = used > maximum ? `공동교육과정 ${used}${unit} 기록 · 한도 ${maximum}${unit} · 학교 확인 필요` : '';
+        for (const item of external) {
+          if (item.term !== term) continue;
+          add(item.name, item.group, item.credits, externalPrograms[item.program || 'online'], item.recognized, blocked);
+        }
       }
       termRows[term] = entries;
+    }
+    if (moved) {
+      const priorTerms = terms.slice(0, startIndex);
+      const counted = Object.values(termRows).flat().filter(entry => entry.eligible);
+      for (const course of plan.courses) {
+        if (course.category !== '공통' || !fixed(course) || !course.semesters.some(term => priorTerms.includes(term))) continue;
+        const name = subjectName(course.name);
+        const acceptedNames = [name, ...(/^공통(?:수학|영어)[12]$/.test(name) ? [name.replace(/^공통/, '기본')] : [])];
+        const needed = course.semesters.reduce((sum, term) => sum + credits(course, term), 0);
+        const recognized = counted.filter(entry => acceptedNames.includes(subjectName(entry.name)) && entry.group === courseGroup(course))
+          .reduce((sum, entry) => sum + entry.credits, 0);
+        if (recognized < needed) pending.push(`전입 전 공통과목 ${course.name} 이수 또는 대체 인정 · 학교 확인 필요`);
+      }
     }
     const sumGroups = keys => keys.reduce((total, key) => total + totals[key], 0);
     const groupTotals = {...totals, basic: sumGroups(basic), socialScience: sumGroups(['social', 'science'])};
@@ -149,12 +185,51 @@
       });
       return {key: check.key, name: check.name, candidates};
     });
-    return {criteria, ready: missing.length === 0, missing, pending: [...new Set(pending)], checks, suggestions, termRows};
+    return {criteria, ready: missing.length === 0, missing, unresolvedTerms, pending: [...new Set(pending)], checks, suggestions, termRows};
   }
 
   function termLabel(term) {
     return `${term[0]}학년 ${term[2]}학기`;
   }
 
-  return {terms, labels, rule, readRecords, termLabel, evaluate};
+  function readSubmission(file) {
+    if (typeof file === 'string') {
+      try {
+        file = JSON.parse(file);
+      } catch {
+        throw Error('졸업 점검 교사용 파일 형식이 잘못되었습니다.');
+      }
+    }
+    const number = value => Number.isFinite(value) && value >= 0;
+    const text = value => typeof value === 'string';
+    const list = (value, valid) => Array.isArray(value) && value.every(valid);
+    const validRow = row => row && text(row.name) && number(row.value) && number(row.target) &&
+      number(row.gap) && typeof row.maximum === 'boolean';
+    const validCourse = row => row && text(row.name) && text(row.origin) && text(row.note) &&
+      number(row.credits) && typeof row.eligible === 'boolean';
+    const validSuggestion = item => item && text(item.name) && list(item.candidates, candidate =>
+      candidate && terms.includes(candidate.term) && text(candidate.label) && text(candidate.name) &&
+      number(candidate.credits) && list(candidate.swaps, text));
+    if (!file || file.format !== submissionFormat || file.schema !== 1 ||
+        !text(file.studentNumber) || !/^\d{1,12}$/.test(file.studentNumber) ||
+        !['general', 'military'].includes(file.department) || !Number.isInteger(file.year) ||
+        !text(file.exportedAt) || !Number.isFinite(Date.parse(file.exportedAt)) || !text(file.criteria) ||
+        !list(file.checks, validRow) || file.checks.length === 0 || !list(file.pending, text) ||
+        !list(file.suggestions, validSuggestion) ||
+        !terms.every(term => list(file.termRows?.[term], validCourse))) {
+      throw Error('앱에서 내려받은 졸업 점검 교사용 파일을 선택하세요.');
+    }
+    return file;
+  }
+
+  function createSubmission({studentNumber, year, department, exportedAt, result}) {
+    if (!result.ready || result.unresolvedTerms.length) throw Error('졸업 점검을 완료한 뒤 파일을 저장하세요.');
+    return readSubmission({
+      format: submissionFormat, schema: 1, studentNumber, year, department, exportedAt,
+      criteria: result.criteria.name, checks: result.checks, pending: result.pending,
+      suggestions: result.suggestions, termRows: result.termRows
+    });
+  }
+
+  return {terms, labels, externalPrograms, externalUsage, rule, readRecords, termLabel, evaluate, createSubmission, readSubmission};
 });

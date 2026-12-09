@@ -22,10 +22,10 @@ function digestPlan(plan) {
   return crypto.createHash("sha256").update(JSON.stringify(plan)).digest("hex");
 }
 
-// 2027 추가 작업에서 건드리지 않기로 한 기존 기준 데이터의 고정값.
+// 2024 표의 J28·K28 선택 묶음과 두 학기에 걸쳐 병합한 3학년 선택군을 대조한 기준값.
 assert.equal(
   digestPlan(plans.incoming2024),
-  "6b1597d70164c25aea42a712da6b811e3dc38355c8cbec86afa0776e3071f552"
+  "cac22d688b2abeb65a6688622062b10c9a68f7f3f83ee834f4fc8e6ecda7fede"
 );
 assert.equal(
   digestPlan(plans.current2026),

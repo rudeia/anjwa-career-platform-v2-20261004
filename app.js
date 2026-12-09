@@ -2911,12 +2911,9 @@ function bindControls() {
   $("#plannerMineModeButton")?.addEventListener("click", () => setPlannerMode("mine"));
   $("#returnFixedButton")?.addEventListener("click", () => setPlannerMode("fixed"));
   $("#plannerStudentNumber")?.addEventListener("input", (event) => {
-    const normalized = normalizeStudentNumber(event.target.value);
-    event.target.value = normalized;
-    state.plannerStudentNumber = normalized;
-    saveState(false);
-    renderPlannerDocumentStatus();
+    event.target.value = normalizeStudentNumber(event.target.value);
   });
+  $("#plannerStudentNumber")?.addEventListener("change", event => commitPlannerStudentNumber(event.target));
   $("#plannerExportButton")?.addEventListener("click", exportMineCurriculumPdf);
 
   $("#courseSearch")?.addEventListener("input", renderCoursePool);
@@ -3584,7 +3581,8 @@ function getCurriculumViewPlans() {
 }
 
 function getCourseOpeningStatus(course, semesterKeys) {
-  const statuses = semesterKeys.filter(key => course.semesters.includes(key)).map(key => window.ANJWA_STUDENT_MODEL?.isSchoolDesignated(course) ? 'open' : course.openingStatusBySemester?.[key] || 'unconfirmed');
+  const statuses = semesterKeys.filter(key => course.semesters.includes(key)).map(key =>
+    window.ANJWA_STUDENT_MODEL?.openingStatus?.(course, key) || course.openingStatusBySemester?.[key] || 'unconfirmed');
   return !statuses.length ? 'unconfirmed' : statuses.every(status => status === statuses[0]) ? statuses[0] : 'mixed';
 }
 
@@ -3594,9 +3592,15 @@ function curriculumCourseIsVisible(course, semesterKeys, offering = state.curric
 
 function renderCurriculumOpeningBadge(course, semesterKeys) {
   const status = getCourseOpeningStatus(course, semesterKeys);
-  const designated = window.ANJWA_STUDENT_MODEL?.isSchoolDesignated(course);
-  const label = designated ? '학교지정 · 개설 확정' : {open: '개설 확정', 'not-open': '미개설', unconfirmed: '학생선택 · 개설 확인 필요', mixed: '학기별 개설 상태 다름'}[status];
+  const label = curriculumOpeningLabel(course, status);
   return `<small class="curriculum-opening-badge opening-${status}">${label}${course.enrollmentNote ? ' · ' + escapeHtml(course.enrollmentNote) : ''}</small>`;
+}
+
+function curriculumOpeningLabel(course, status) {
+  const model = window.ANJWA_STUDENT_MODEL;
+  const placement = model?.isSchoolRequired(course) ? '학교지정' : model?.isSchoolDesignated(course) ? '학교지정 선택' : '학생선택';
+  const opening = {open: '개설 확정', 'not-open': '미개설', unconfirmed: '개설 확인 필요', mixed: '학기별 개설 상태 다름'}[status];
+  return `${placement} · ${opening}`;
 }
 
 function renderCurriculumPlanOptions() {
@@ -5444,7 +5448,7 @@ function renderCurriculum() {
 
   renderCurriculumSummary(plan, viewSemesterKeys, semesterCourses);
   const unconfirmed = allScopeCourses.some(course => course.semesters.some(key => semesterKeys.includes(key) && getCourseOpeningStatus(course, [key]) === 'unconfirmed'));
-  $('#curriculumAvailabilityNote').textContent = '학교지정 과목은 개설 확정입니다. 온라인 수업 여부와 선택 묶음의 택N 조건은 별도로 확인하세요.'
+  $('#curriculumAvailabilityNote').textContent = '학교지정 과목은 기본 편성입니다. 학교지정 선택과 학생선택은 묶음에 표시된 수만큼 고르세요.'
     + (state.curriculumOffering === 'open' ? ' 개설이 확정된 과목만 보는 중입니다. 편성 학점은 전체 편성표 기준입니다.' : unconfirmed ? ' 학생선택 과목 중 개설 확인이 필요한 과목은 수요 조사와 학교 안내를 확인하세요.' : ' 학생선택 과목은 개설 표시와 선택 묶음을 함께 확인하세요.')
     + (plan.approvedSummary ? ` 확정 합계: 교과 ${plan.approvedSummary.courseCredits} + 창체 ${plan.approvedSummary.creativeCredits} = 총 ${plan.approvedSummary.totalCredits}학점.` : '')
     + ((plan.dataQualityNotes || []).length ? ' 원본 확인 필요: ' + plan.dataQualityNotes.join(' ') : '')
@@ -5505,9 +5509,10 @@ function renderCurriculumMobileList(plan, semesterKeys, courses) {
       const choice = (courseGroups.get(course.id) || []).find((group) => group.semesterKey === key || group.semesterLabel === getSemesterLabel(key));
       const section = getCurriculumSectionBaseLabel(course, [key]);
       const groupId = choice?.id || section;
-      const heading = groupId !== previousGroup ? `<div class="mobile-choice-heading"><b>${escapeHtml(section)}</b><span>${choice ? escapeHtml(`${choice.shortLabel} · ${choice.choiceText}${choice.creditText ? " · " + choice.creditText : ""}`) : ""}</span></div>` : "";
+      const heading = groupId !== previousGroup ? `<div class="mobile-choice-heading"><b>${escapeHtml(section)}</b><span>${choice ? escapeHtml(`${choice.shortLabel} · ${choice.choiceText}${choice.creditText ? " · " + choice.creditText : ""}${choice.semesterAssignmentPending ? " · 학기 배정 확인" : ""}`) : ""}</span></div>` : "";
       previousGroup = groupId;
-      return `${heading}<div class="mobile-course-entry"><details class="mobile-course-detail"><summary class="mobile-course-row"><span class="mobile-course-name">${escapeHtml(course.name)}<small class="student-mobile-mode">${escapeHtml(window.ANJWA_STUDENT_MODEL.label(course))}</small></span><span class="mobile-course-area">${escapeHtml(course.area)}</span><b class="mobile-course-credits">${getCurriculumCourseCreditsForScope(course,[key]) || "-"}</b>${renderSubjectInfoButton(course)}</summary><div class="mobile-course-extra"><span>${escapeHtml(course.category)} · ${escapeHtml(getSemesterLabel(key))}</span>${choice ? `<span>${escapeHtml(`${choice.shortLabel} · ${choice.choiceText}`)}</span>` : ""}${renderCurriculumOpeningBadge(course,[key])}</div></details></div>`;
+      const termLabel = course.semesterAssignmentPending ? "3학년 · 학기 배정 확인" : getSemesterLabel(key);
+      return `${heading}<div class="mobile-course-entry"><details class="mobile-course-detail"><summary class="mobile-course-row"><span class="mobile-course-name">${escapeHtml(course.name)}<small class="student-mobile-mode">${escapeHtml(window.ANJWA_STUDENT_MODEL.label(course))}</small></span><span class="mobile-course-area">${escapeHtml(course.area)}</span><b class="mobile-course-credits">${getCurriculumCourseCreditsForScope(course,[key]) || "-"}</b>${renderSubjectInfoButton(course)}</summary><div class="mobile-course-extra"><span>${escapeHtml(course.category)} · ${escapeHtml(termLabel)}</span>${choice ? `<span>${escapeHtml(`${choice.shortLabel} · ${choice.choiceText}`)}</span>` : ""}${renderCurriculumOpeningBadge(course,[key])}</div></details></div>`;
     }).join("");
     return `<section class="mobile-semester-section" aria-label="${escapeHtml(getSemesterLabel(key))}">${orderedKeys.length > 1 ? `<h4>${escapeHtml(getSemesterLabel(key))}</h4>` : ""}<div class="mobile-table-head"><span>과목명</span><span>교과군</span><span>학점</span><span>설명</span></div>${content}</section>`;
   }).join("") || '<p class="empty-note">해당 조건에 맞는 과목이 없습니다.</p>';
@@ -5524,9 +5529,8 @@ function renderCurriculumSummary(plan, semesterKeys, semesterCourses) {
 
 function renderCurriculumRow(course, semesterKeys, groupInfos) {
   const rowClass = groupInfos.length ? ` class="choice-linked-row ${groupInfos[0].colorClass}"` : "";
-  const designated = window.ANJWA_STUDENT_MODEL?.isSchoolDesignated(course);
   const status = getCourseOpeningStatus(course, semesterKeys);
-  const statusLabel = designated ? "" : {open:"개설 확정", "not-open":"미개설", unconfirmed:"개설 확인 필요", mixed:"학기별 개설 상태 다름"}[status];
+  const statusLabel = {open:"개설 확정", "not-open":"미개설", unconfirmed:"개설 확인 필요", mixed:"학기별 개설 상태 다름"}[status];
   const meta = [window.ANJWA_STUDENT_MODEL?.label(course) || "교내 대면", course.creditTreatment === "separate" ? `${course.credits}학점 별도 · 정규 합계 제외` : "", statusLabel, course.enrollmentNote].filter(Boolean).map(escapeHtml).join(" · ");
   return `<tr${rowClass} data-opening-status="${status}">
     <td><strong class="course-cell-name">${escapeHtml(course.name)}</strong><span class="course-cell-meta">${meta}</span></td>
@@ -5589,20 +5593,24 @@ function buildCurriculumChoiceGroupsForSemester(allCourses, semesterKey) {
     previousRow = course.row;
   });
 
-  return groups.map((group, index) => ({
-    id: `${group.semesterKey}-choice-${index + 1}`,
-    label: group.label,
-    shortLabel: `선택 ${getChoiceGroupLetter(index)}`,
-    choiceIndex: index,
-    colorClass: `choice-group-${(index % 6) + 1}`,
-    marker: group.marker,
-    section: group.section,
-    semesterKey: group.semesterKey,
-    semesterLabel: getSemesterLabel(group.semesterKey),
-    choiceText: group.choiceText,
-    creditText: group.creditText,
-    courses: group.courses
-  }));
+  return groups.map((group, index) => {
+    const semesterAssignmentPending = group.courses.some(course => course.semesterAssignmentPending);
+    return {
+      id: `${group.semesterKey}-choice-${index + 1}`,
+      label: group.label,
+      shortLabel: `선택 ${getChoiceGroupLetter(index)}`,
+      choiceIndex: index,
+      colorClass: `choice-group-${(index % 6) + 1}`,
+      marker: group.marker,
+      section: group.section,
+      semesterKey: group.semesterKey,
+      semesterLabel: semesterAssignmentPending ? "3학년 · 학기 배정 확인" : getSemesterLabel(group.semesterKey),
+      semesterAssignmentPending,
+      choiceText: group.choiceText,
+      creditText: group.creditText,
+      courses: group.courses
+    };
+  });
 }
 
 function buildCourseChoiceGroupMap(choiceGroups) {
@@ -5835,6 +5843,7 @@ function renderChoiceBadge(group) {
 }
 
 function getCourseSemesterLabels(course, semesterKeys) {
+  if (course.semesterAssignmentPending) return semesterKeys.some(key => course.semesters.includes(key)) ? ["3학년 · 학기 배정 확인"] : [];
   const labels = [];
   const handledSemesters = new Set();
 
@@ -5874,7 +5883,7 @@ function mergeCourseChoiceGroupsForDisplay(course, semesterKeys, groups) {
     merged.push({
       ...firstGroup,
       id: `${firstGroup.id}-course-year-linked`,
-      semesterLabel: getYearLinkedChoiceSemesterLabel(firstGroup.semesterKey),
+      semesterLabel: firstGroup.semesterAssignmentPending ? firstGroup.semesterLabel : getYearLinkedChoiceSemesterLabel(firstGroup.semesterKey),
       isYearLinked: true
     });
   });
@@ -5900,7 +5909,7 @@ function mergeYearLinkedChoiceGroups(groups) {
     merged.push({
       ...firstGroup,
       id: `${firstGroup.id}-year-linked`,
-      semesterLabel: getYearLinkedChoiceSemesterLabel(firstGroup.semesterKey),
+      semesterLabel: firstGroup.semesterAssignmentPending ? firstGroup.semesterLabel : getYearLinkedChoiceSemesterLabel(firstGroup.semesterKey),
       isYearLinked: true
     });
   });
@@ -5909,6 +5918,7 @@ function mergeYearLinkedChoiceGroups(groups) {
 }
 
 function findYearLinkedChoicePair(group, groups) {
+  if (group.courses.some(course => course.separateSemesterChoice)) return null;
   const [grade, semester] = group.semesterKey.split("-");
   const otherSemesterKey = `${grade}-${semester === "1" ? "2" : "1"}`;
   const courseKey = getChoiceGroupCourseKey(group);
@@ -5940,6 +5950,7 @@ function getChoiceGroupCourseKey(group) {
 }
 
 function isCourseYearLinked(course, semesterKeys, firstSemester, secondSemester) {
+  if (course.separateSemesterChoice) return false;
   if (!semesterKeys.includes(firstSemester) || !semesterKeys.includes(secondSemester)) return false;
   if (!course.semesters.includes(firstSemester) || !course.semesters.includes(secondSemester)) return false;
   const firstMarker = String(course.markers?.[firstSemester] || "").trim();
@@ -5977,7 +5988,7 @@ function getChoiceMarkerMeta(marker) {
 
 function getChoiceGroupSectionLabel(group) {
   const base = group.section.replace(/\s*\(.+?\)\s*/g, "").replace(/\s+/g, " ").trim();
-  if (base.includes("학교지정") && String(group.marker || "").includes("택")) return "지정선택";
+  if (base.includes("학교지정") && String(group.marker || "").includes("택")) return "학교지정 선택";
   return base;
 }
 
@@ -6005,7 +6016,7 @@ function formatCurriculumSectionLabel(course, semesterKeys) {
 
 function getCurriculumSectionBaseLabel(course, semesterKeys) {
   const base = course.section.replace(/\s*\(.+?\)\s*/g, "").replace(/\s+/g, " ").trim();
-  if (base.includes("학교지정") && courseHasChoiceMarker(course, semesterKeys)) return "지정선택";
+  if (base.includes("학교지정") && (base.includes("선택") || courseHasChoiceMarker(course, semesterKeys))) return "학교지정 선택";
   return base;
 }
 
@@ -6572,7 +6583,7 @@ function renderSubjectGuideOfferings(offerings, subject) {
       ${offerings.map((offering) => {
         const semesterLabel = offering.semesters.map((semesterKey) => getSemesterLabel(semesterKey)).join(" · ") || "학년·학기 확인";
         const actualName = normalizeText(offering.name) === normalizeText(subject) ? "" : ` · ${offering.name}`;
-        return `<span class="subject-guide-offering ${offering.className}"><b>${escapeHtml(offering.shortLabel)}</b> · ${escapeHtml(semesterLabel)}${escapeHtml(actualName)} · ${escapeHtml(offering.modeLabel)} · ${window.ANJWA_STUDENT_MODEL?.isSchoolDesignated(offering) ? "학교지정 · 개설 확정" : {open:"개설 확정","not-open":"미개설",unconfirmed:"학생선택 · 개설 확인 필요",mixed:"학기별 개설 상태 다름"}[getCourseOpeningStatus(offering, offering.semesters)]}${offering.relatedMatch ? " · 유사 과목(공식 동등 아님)" : ""}</span>`;
+        return `<span class="subject-guide-offering ${offering.className}"><b>${escapeHtml(offering.shortLabel)}</b> · ${escapeHtml(semesterLabel)}${escapeHtml(actualName)} · ${escapeHtml(offering.modeLabel)} · ${curriculumOpeningLabel(offering, getCourseOpeningStatus(offering, offering.semesters))}${offering.relatedMatch ? " · 유사 과목(공식 동등 아님)" : ""}</span>`;
       }).join("")}
     </div>
   `;
@@ -7148,7 +7159,8 @@ function getGraduationResult() {
   const unresolved = getCurriculumSummaryForScope(plan, curriculumSemesterOrder).unresolvedTerms || [];
   const records = getGraduationRecords();
   const overrides = records.transferEnabled ? curriculumSemesterOrder.indexOf(records.transferStart) : -1;
-  const dataWarnings = unresolved.filter(term => curriculumSemesterOrder.indexOf(term) >= overrides)
+  const unresolvedTerms = unresolved.filter(term => curriculumSemesterOrder.indexOf(term) >= overrides);
+  const dataWarnings = unresolvedTerms
     .map(term => `${policy.termLabel(term)} 편성표에서 과목 합계와 학기 소계가 다릅니다. 학교 확인 필요`);
   for (const item of getPlannerReviewEntries()) {
     if (curriculumSemesterOrder.indexOf(`${item.grade}-${item.semester}`) >= overrides) {
@@ -7160,7 +7172,7 @@ function getGraduationResult() {
     selected: term => getPlannedItemsForSemester(term[0], term[2]),
     groups: buildCurriculumChoiceGroups(plan.courses || [], curriculumSemesterOrder),
     fixed: isPlannerFixedCourse, credits: (course, term) => getPlannerCourseCredits(course, term[0], term[2]),
-    records, dataWarnings
+    records, dataWarnings, unresolvedTerms
   });
 }
 
@@ -7191,12 +7203,15 @@ function renderGraduationPanel() {
   $("#graduationDepartment").textContent = state.plannerDepartment === "military" ? "부사관과" : "보통과";
   $("#graduationMissingDetails").hidden = result.ready;
   $("#graduationMissingSummary").textContent = `남은 항목 ${result.missing.length}개 보기`;
-  $("#graduationPdfOptions").hidden = !result.ready;
+  const canExport = result.ready && !result.unresolvedTerms.length;
+  $("#graduationPdfOptions").hidden = !canExport;
   $('#graduationRun').disabled = !result.ready;
-  $('#graduationPdf').disabled = !result.ready;
-  $('#graduationStatus').textContent = !result.ready
-    ? '남은 항목을 채우면 졸업 학점을 확인할 수 있습니다.'
-    : '필수 선택과목을 모두 담았습니다. 졸업 학점을 확인해 보세요.';
+  $('#graduationPdf').disabled = !canExport;
+  $('#graduationSubmission').disabled = !canExport;
+  $('#graduationStatus').textContent = result.unresolvedTerms.length
+    ? `${result.unresolvedTerms.map(term => policy.termLabel(term)).join('·')} 선택 묶음은 학교 확인이 필요합니다. 확인을 마치면 졸업 학점 결과를 저장할 수 있습니다.`
+    : result.ready ? '필수 선택과목을 모두 담았습니다. 졸업 학점을 확인해 보세요.'
+      : '남은 항목을 채우면 졸업 학점을 확인할 수 있습니다.';
   $('#graduationMissing').innerHTML = result.missing.map(item => `<li>${escapeHtml(item)}</li>`).join('');
   $('#graduationResult').hidden = true;
   $('#graduationTransfer').setAttribute('aria-expanded', String(records.transferEnabled));
@@ -7213,7 +7228,7 @@ function renderGraduationPanel() {
     const items = policy.readRecords(records[source]);
     panel.querySelector(`[data-graduation-records="${source}"]`).innerHTML = items.map((item, index) => `
       <li>
-        <span><b>${escapeHtml(item.name)}</b> · ${policy.termLabel(item.term)} · ${item.credits}학점 · ${escapeHtml(policy.labels[item.group] || '교과군 학교 확인 필요')}</span>
+        <span><b>${escapeHtml(item.name)}</b> · ${policy.termLabel(item.term)} · ${item.credits}학점 · ${escapeHtml(policy.labels[item.group] || '교과군 학교 확인 필요')}${source === 'external' ? ` · ${escapeHtml(policy.externalPrograms[item.program || 'online'])}` : ''}</span>
         ${available.includes(item.term) ? '' : '<small>전입 학기 설정에 따라 이번 점검에서 제외</small>'}
         <label>인정 상태 <select data-graduation-status="${source}" data-index="${index}" aria-label="${escapeAttribute(`${item.name} 인정 상태`)}">
           <option value="pending" ${item.recognized ? '' : 'selected'}>학교 확인 필요</option>
@@ -7222,10 +7237,34 @@ function renderGraduationPanel() {
         <button type="button" data-graduation-remove="${source}" data-index="${index}" aria-label="${escapeAttribute(`${item.name} 기록 삭제`)}">삭제</button>
       </li>`).join('');
   }
+  renderGraduationExternalUsage(result);
+}
+
+function getGraduationExternalUsage(term, records, result = getGraduationResult()) {
+  const scheduled = (result.termRows?.[term] || []).filter(row => row.origin === '편성표').map(row => row.name);
+  const year = Number(state.plannerPlan.replace('incoming', ''));
+  return window.AnjwaGraduation.externalUsage(year, records, term, scheduled);
+}
+
+function renderGraduationExternalUsage(result = getGraduationResult()) {
+  const policy = window.AnjwaGraduation;
+  const form = $('#graduationPanel').querySelector('[data-graduation-form="external"]');
+  const term = form.elements.term.value;
+  const {used, maximum, unit} = getGraduationExternalUsage(term, policy.readRecords(getGraduationRecords().external), result);
+  $('#graduationExternalRule').textContent = `방과후 온라인 공동교육과정과 방학 중 꿈키움캠퍼스를 합쳐 학기당 최대 ${maximum}${unit}까지 들을 수 있습니다.`;
+  $('#graduationExternalUsage').textContent = term
+    ? `${policy.termLabel(term)} · ${used}/${maximum}${unit} 기록${used > maximum ? ' · 학교 확인 필요' : ''}`
+    : '';
 }
 
 function graduationResultMarkup(result, compact = false) {
   const policy = window.AnjwaGraduation;
+  if (result.unresolvedTerms.length) {
+    const terms = result.unresolvedTerms.map(term => `<li>${policy.termLabel(term)}</li>`).join('');
+    return `<h3 id="graduationResultHeading" tabindex="-1">편성표 학교 확인 필요</h3>
+      <p>아래 학기의 과목별 학점 합계와 편성표 소계가 다릅니다. 학교에서 확인한 뒤 졸업 학점을 점검할 수 있습니다.</p>
+      <ul>${terms}</ul>`;
+  }
   const hasGap = result.checks.some(check => check.gap);
   const title = result.pending.length ? '학교 확인 필요' : hasGap ? '학점 보완 필요' : '현재 계획은 학점 기준을 충족합니다';
   const checks = result.checks.map(check => {
@@ -7288,6 +7327,7 @@ function bindGraduationControls() {
   });
   for (const form of panel.querySelectorAll('[data-graduation-form]')) {
     const source = form.dataset.graduationForm;
+    if (source === 'external') form.elements.term.addEventListener('change', () => renderGraduationExternalUsage());
     form.elements.group.innerHTML += Object.entries(policy.labels)
       .filter(([key]) => source === 'transfer' || key !== 'creative')
       .map(([key, name]) => `<option value="${key}">${name}</option>`).join('');
@@ -7295,7 +7335,7 @@ function bindGraduationControls() {
       event.preventDefault();
       const fields = new FormData(form);
       const [item] = policy.readRecords([{term: fields.get('term'), name: fields.get('subject'), group: fields.get('group'),
-        credits: Number(fields.get('credits')), recognized: fields.get('status') === 'recognized'}]);
+        credits: Number(fields.get('credits')), recognized: fields.get('status') === 'recognized', program: fields.get('program')}]);
       if (!item || (item.recognized && !item.group)) {
         $('#graduationRecordStatus').textContent = '과목명·학기·학점을 입력하세요. 인정받은 과목은 교과군도 선택하세요.';
         return;
@@ -7307,7 +7347,16 @@ function bindGraduationControls() {
         $('#graduationRecordStatus').textContent = '같은 학기에 이미 입력한 과목입니다. 아래에서 기존 기록을 확인하세요.';
         return;
       }
-      records[source] = [...items, item];
+      const nextItems = [...items, item];
+      if (source === 'external') {
+        const {used, maximum, unit} = getGraduationExternalUsage(item.term, nextItems);
+        if (used > maximum) {
+          $('#graduationRecordStatus').textContent = '';
+          $('#graduationExternalUsage').textContent = `${policy.termLabel(item.term)} 공동교육과정은 ${maximum}${unit}까지 기록할 수 있습니다. 방학에 들은 과목도 같은 이수 학기에 포함됩니다.`;
+          return;
+        }
+      }
+      records[source] = nextItems;
       form.elements.subject.value = '';
       form.elements.credits.value = '';
       form.elements.status.value = 'pending';
@@ -7344,6 +7393,8 @@ function bindGraduationControls() {
     $('#graduationResultHeading').focus();
   });
   $('#graduationPdf').addEventListener('click', exportGraduationPdf);
+  $('#graduationSubmission').addEventListener('click', exportGraduationSubmission);
+  $("#graduationStudentNumber").addEventListener("change", event => commitPlannerStudentNumber(event.target));
 }
 
 function getPlannerCurriculumPlans() {
@@ -7373,6 +7424,7 @@ function getPlannerFixedCourses() {
 }
 
 function isPlannerFixedCourse(course) {
+  if (window.ANJWA_STUDENT_MODEL?.isSchoolRequired) return window.ANJWA_STUDENT_MODEL.isSchoolRequired(course);
   return course.section.includes("학교지정") && !courseHasChoiceMarker(course, course.semesters || []);
 }
 
@@ -7414,7 +7466,9 @@ function getPlannerCourseCredits(course, grade, semester) {
   return Number(course.credits || 0);
 }
 function getCurriculumCourseCreditsForScope(course, semesterKeys) {
-  return semesterKeys.filter(key => course.semesters.includes(key)).reduce((sum,key) => {
+  const terms = semesterKeys.filter(key => course.semesters.includes(key));
+  const countedTerms = course.semesterAssignmentPending ? terms.slice(0, 1) : terms;
+  return countedTerms.reduce((sum,key) => {
     const [grade,semester] = key.split('-'); return sum + getPlannerCourseCredits(course,grade,semester);
   },0);
 }
@@ -7534,7 +7588,7 @@ function getPlannerCourseActionState(course, grade, semester) {
     selectedCount,
     limit,
     disabledByLimit,
-    addDisabled: selected || disabledByLimit,
+    addDisabled: selected || disabledByLimit || course.semesterAssignmentPending === true,
     removeDisabled: !selected
   };
 }
@@ -7770,8 +7824,37 @@ function renderAdditionalCourseForm(grade, semester, selectedCount) {
 
 
 function exportGraduationPdf() {
+  const input = $("#graduationStudentNumber");
+  if (commitPlannerStudentNumber(input)) return;
   const result = getGraduationResult();
-  if (result.ready) exportMineCurriculumPdf(result, $("#graduationStudentNumber"));
+  if (result.ready && !result.unresolvedTerms.length) exportMineCurriculumPdf(result, input);
+}
+
+function exportGraduationSubmission() {
+  const input = $("#graduationStudentNumber");
+  const status = $("#graduationPdfStatus");
+  if (!normalizeStudentNumber(input.value)) {
+    status.textContent = "교사용 파일을 저장하려면 학번을 입력하세요.";
+    input.focus();
+    return;
+  }
+  commitPlannerStudentNumber(input);
+  const result = getGraduationResult();
+  if (!result.ready || result.unresolvedTerms.length) return;
+  const file = window.AnjwaGraduation.createSubmission({
+    studentNumber: state.plannerStudentNumber,
+    year: Number(state.plannerPlan.replace('incoming', '')),
+    department: state.plannerDepartment,
+    exportedAt: new Date().toISOString(),
+    result
+  });
+  const link = document.createElement("a");
+  const url = URL.createObjectURL(new Blob([JSON.stringify(file)], {type: "application/json"}));
+  link.href = url;
+  link.download = `${file.studentNumber}_졸업학점점검_${createLocalExportTime().compact}.anjwaplan`;
+  link.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  status.textContent = "교사용 파일을 내려받았습니다. 학교에서 안내한 방법으로 전달하세요.";
 }
 
 function plannerPrintScopeLabel(scope) {
@@ -7803,14 +7886,12 @@ function exportMineCurriculumPdf(result = null, input = $("#plannerStudentNumber
   const notify = status ? message => { status.textContent = message; } : showToast;
   if (status) status.textContent = "";
   const studentNumber = normalizeStudentNumber(input ? input.value : state.plannerStudentNumber);
-  state.plannerStudentNumber = studentNumber;
-  saveState(false);
-  updateFormValues();
   if (!studentNumber) {
     notify("PDF를 내보내려면 학번을 먼저 입력해 주세요.");
     input?.focus();
     return;
   }
+  if (commitPlannerStudentNumber(input)) return;
 
   const exportTime = createLocalExportTime();
   const fileTitle = `${sanitizePdfFilePart(studentNumber)}_${graduation ? "졸업학점점검" : `교육과정_${plannerPrintScopeLabel(scope)}`}_${exportTime.compact}`;
@@ -7950,6 +8031,49 @@ function renderSelfEvaluationMode() {
 
 function normalizeStudentNumber(value) {
   return String(value || "").replace(/[^0-9]/g, "").slice(0, 12);
+}
+
+function plannerStudentKey(number) {
+  return `${STORAGE_KEY}:student:${number || "draft"}`;
+}
+
+function readPlannerStudent(number) {
+  try {
+    return JSON.parse(localStorage.getItem(plannerStudentKey(number)));
+  } catch {
+    return null;
+  }
+}
+
+function restorePlannerStudent(saved) {
+  state.plannerPlans = {...saved?.plannerPlans};
+  state.militaryPlannerPlans = {...saved?.militaryPlannerPlans};
+  state.graduationRecords = {...saved?.graduationRecords};
+  state.plannerSavedAt = String(saved?.plannerSavedAt || "");
+  if (saved?.plan && saved.plannerPlan && !state.plannerPlans[saved.plannerPlan]) {
+    state.plannerPlans[saved.plannerPlan] = saved.plan;
+  }
+  state.plan = clonePlannerPlan(getPlannerSelections()[state.plannerPlan] || createEmptyPlan());
+}
+
+function commitPlannerStudentNumber(input) {
+  if (!input) return false;
+  const next = normalizeStudentNumber(input.value);
+  input.value = next;
+  const previous = state.plannerStudentNumber;
+  if (previous === next) return false;
+  const saved = readPlannerStudent(next);
+  saveState(false);
+  if (previous || saved) restorePlannerStudent(saved);
+  state.plannerStudentNumber = next;
+  saveState(false);
+  if (!previous && next && !saved) localStorage.removeItem(plannerStudentKey(""));
+  const graduationNumber = $("#graduationStudentNumber");
+  if (graduationNumber) graduationNumber.value = next;
+  renderCoursePool();
+  renderPlanner();
+  if ($("#graduationDialog")?.open) renderGraduationPanel();
+  return true;
 }
 
 function loadSelfEvaluationIdentity() {
@@ -9188,7 +9312,7 @@ function renderCoursePool() {
 function renderCourseActionPair(course, grade, semester) {
   const zone = course.section.includes("공동교육") ? "joint" : "regular";
   const stateForCourse = getPlannerCourseActionState(course, grade, semester);
-  const addLabel = stateForCourse.selected ? "추가됨" : `${semester}학기 추가`;
+  const addLabel = stateForCourse.selected ? "추가됨" : course.semesterAssignmentPending ? "학기 배정 확인" : `${semester}학기 추가`;
   const limitTitle = stateForCourse.disabledByLimit ? `선택 묶음에서 ${stateForCourse.limit}과목을 이미 선택했습니다.` : "";
   return `
     <div class="quick-action-pair">
@@ -9209,6 +9333,7 @@ function renderCourseActionPair(course, grade, semester) {
 }
 
 function renderCourseChoiceStatus(course) {
+  if (course.semesterAssignmentPending) return "학교에서 이수 학기를 확인해 주세요.";
   const statuses = getCourseSemestersForGrade(course, state.activeGrade)
     .filter(semester => !state.plannerTargetSemester || `${state.activeGrade}-${semester}` === state.plannerTargetSemester)
     .map((semester) => {
@@ -9435,6 +9560,10 @@ function removeAdditionalCourseFromPlan(grade, semester, index) {
 function addCourseToPlan(courseId, grade, semester, zone) {
   const course = getPlannerCurriculumPlan().courses.find(c => c.id === courseId);
   if (!course) return false;
+  if (course.semesterAssignmentPending) {
+    showToast("학교에서 이수 학기를 확인해 주세요.");
+    return false;
+  }
   const semesterKey = `${grade}-${semester}`;
 
   if (course.semesters?.length && !course.semesters.includes(semesterKey)) {
@@ -9551,6 +9680,10 @@ function saveState(showMessage) {
     creative: state.creative,
     inquiry: state.inquiry
   };
+  const {plannerStudentNumber, plannerPlan, plannerPlans, militaryPlannerPlans, graduationRecords, plannerSavedAt} = data;
+  localStorage.setItem(plannerStudentKey(plannerStudentNumber), JSON.stringify({
+    plannerStudentNumber, plannerPlan, plannerPlans, militaryPlannerPlans, graduationRecords, plannerSavedAt
+  }));
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   renderPlannerDocumentStatus();
   if (showMessage) showToast("저장했습니다. 이 브라우저에서 선택한 과목을 다시 불러올 수 있습니다.");
@@ -9577,17 +9710,10 @@ function loadState() {
     state.militaryPlannerPlan = curriculumData.militaryPlans?.[saved.militaryPlannerPlan] ? saved.militaryPlannerPlan : "incoming2026";
     state.plannerDepartment = saved.plannerDepartment === "military" && curriculumData.militaryPlans?.[state.militaryPlannerPlan] ? "military" : "general";
     state.plannerPlan = state.plannerDepartment === "military" ? state.militaryPlannerPlan : state.generalPlannerPlan;
-    state.plannerPlans = saved.plannerPlans || {};
-    state.militaryPlannerPlans = saved.militaryPlannerPlans || {};
-    state.graduationRecords = saved.graduationRecords || {};
     state.plannerStudentNumber = normalizeStudentNumber(saved.plannerStudentNumber);
-    state.plannerSavedAt = String(saved.plannerSavedAt || "");
+    restorePlannerStudent(readPlannerStudent(state.plannerStudentNumber) || saved);
     state.selectedTrack = saved.selectedTrack || state.selectedTrack;
     state.targetMajor = saved.targetMajor || "";
-    if (!state.plannerPlans[state.generalPlannerPlan] && saved.plan) {
-      state.plannerPlans[state.generalPlannerPlan] = saved.plan;
-    }
-    state.plan = clonePlannerPlan(getPlannerSelections()[state.plannerPlan] || createEmptyPlan());
     state.creative = { ...state.creative, ...(saved.creative || {}) };
     state.inquiry = { ...state.inquiry, ...(saved.inquiry || {}) };
   } catch {
@@ -9694,7 +9820,8 @@ function switchPlannerDepartment(department, cohort = "") {
 }
 
 function loadSavedPlannerSelection() {
-  loadState();
+  const saved = readPlannerStudent(state.plannerStudentNumber);
+  if (saved) restorePlannerStudent(saved);
   renderPlannerPlanOptions();
   renderCoursePool();
   renderPlanner();
