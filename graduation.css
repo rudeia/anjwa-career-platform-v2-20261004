@@ -251,6 +251,12 @@
   break-inside: avoid;
 }
 
+#graduationMissing button {
+  width: 100%;
+  margin: .15rem 0;
+  text-align: start;
+}
+
 #graduationPdfOptions .graduation-pdf-actions {
   margin-top: .75rem;
 }

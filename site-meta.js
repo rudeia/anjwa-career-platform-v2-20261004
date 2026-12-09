@@ -1,7 +1,7 @@
 (() => {
   const RELEASE = Object.freeze({
-    version: "2.17.02",
-    releasedAt: "2026-12-09T14:40:16+09:00"
+    version: "2.17.03",
+    releasedAt: "2026-12-09T15:09:58+09:00"
   });
   const PUBLIC_APP_URL = "https://anjwa-career.vercel.app/";
 

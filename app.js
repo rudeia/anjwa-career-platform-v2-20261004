@@ -2612,6 +2612,7 @@ const state = {
   courseDesignerGenerated: false,
   courseDesignerNeedsReview: false,
   plannerMode: "fixed",
+  plannerTargetGroup: "",
   plannerPlan: "incoming2026",
   plannerPlans: {},
   militaryPlannerPlans: {},
@@ -2917,9 +2918,16 @@ function bindControls() {
   $("#plannerExportButton")?.addEventListener("click", exportMineCurriculumPdf);
 
   $("#courseSearch")?.addEventListener("input", renderCoursePool);
+  $("#recommendBox")?.addEventListener("click", event => {
+    if (!event.target.closest("[data-clear-planner-choice]")) return;
+    state.plannerTargetGroup = "";
+    renderCoursePool();
+    $("#courseSearch").focus();
+  });
   $("#plannerScienceRecommendations")?.addEventListener("click", event => {
     const button = event.target.closest("[data-planner-science-course]");
     if (!button) return;
+    state.plannerTargetGroup = "";
     state.plannerTargetSemester = button.dataset.term;
     state.activeGrade = state.plannerTargetSemester[0];
     const search = $("#courseSearch");
@@ -2936,6 +2944,7 @@ function bindControls() {
     button.addEventListener("click", () => {
       state.activeGrade = button.dataset.grade;
       state.plannerTargetSemester = "";
+      state.plannerTargetGroup = "";
       saveStudentScreenState();
       $all(".year-tab").forEach((tab) => tab.classList.toggle("active", tab.dataset.grade === state.activeGrade));
       renderCoursePool();
@@ -7212,7 +7221,13 @@ function renderGraduationPanel() {
     ? `${result.unresolvedTerms.map(term => policy.termLabel(term)).join('·')} 선택 묶음은 학교 확인이 필요합니다. 확인을 마치면 졸업 학점 결과를 저장할 수 있습니다.`
     : result.ready ? '필수 선택과목을 모두 담았습니다. 졸업 학점을 확인해 보세요.'
       : '남은 항목을 채우면 졸업 학점을 확인할 수 있습니다.';
-  $('#graduationMissing').innerHTML = result.missing.map(item => `<li>${escapeHtml(item)}</li>`).join('');
+  const choices = new Map(result.choiceNeeds.map(choice => [choice.description, choice]));
+  $('#graduationMissing').innerHTML = result.missing.map(item => {
+    const choice = choices.get(item);
+    if (!choice) return `<li>${escapeHtml(item)}</li>`;
+    const action = choice.remaining > 0 ? `${choice.remaining}과목 더 선택` : `${-choice.remaining}과목 줄이기`;
+    return `<li><button type="button" class="ghost-button" data-graduation-choice="${escapeAttribute(choice.id)}">${escapeHtml(choice.label)} · ${action}</button></li>`;
+  }).join('');
   $('#graduationResult').hidden = true;
   $('#graduationTransfer').setAttribute('aria-expanded', String(records.transferEnabled));
   $('#graduationPrevious').hidden = !records.transferEnabled;
@@ -7290,6 +7305,24 @@ function graduationResultMarkup(result, compact = false) {
     ${compact ? '' : `<p><a href="${result.criteria.source}" target="_blank" rel="noopener noreferrer">학점 배당 기준 원문</a></p>`}`;
 }
 
+function openGraduationChoice(choice) {
+  $("#graduationDialog").close();
+  selectNextPlannerTarget();
+  const search = $("#courseSearch");
+  search.value = "";
+  if (choice) {
+    state.plannerTargetGroup = choice.id;
+    state.plannerTargetSemester = choice.term;
+    state.activeGrade = choice.term[0];
+  }
+  renderCoursePool();
+  renderPlanner();
+  setView("planner");
+  const heading = $("#plannerChoiceTarget");
+  heading?.focus();
+  heading?.scrollIntoView({block:"center", behavior:"instant"});
+}
+
 function bindGraduationControls() {
   const panel = $('#graduationPanel');
   const policy = window.AnjwaGraduation;
@@ -7301,12 +7334,12 @@ function bindGraduationControls() {
     switchPlannerPlan(event.target.value);
     renderGraduationPanel();
   });
-  $("#graduationChooseCourses").addEventListener("click", () => {
-    $("#graduationDialog").close();
-    selectNextPlannerTarget();
-    renderCoursePool();
-    renderPlanner();
-    setView("planner");
+  $("#graduationChooseCourses").addEventListener("click", () => openGraduationChoice(getGraduationResult().choiceNeeds[0]));
+  $("#graduationMissing").addEventListener("click", event => {
+    const button = event.target.closest("[data-graduation-choice]");
+    if (!button) return;
+    const choice = getGraduationResult().choiceNeeds.find(item => item.id === button.dataset.graduationChoice);
+    if (choice) openGraduationChoice(choice);
   });
   const transferStart = $('#graduationTransferStart');
   transferStart.innerHTML += policy.terms.slice(1).map(term => `<option value="${term}">${policy.termLabel(term)}</option>`).join('');
@@ -9251,7 +9284,11 @@ function renderCoursePool() {
   renderNextPlannerTarget();
   renderPlannerScienceFollowups();
   const query = normalizeText($("#courseSearch")?.value || "");
+  const targetGroup = state.plannerTargetGroup && getPlannerChoiceGroupsForGrade(state.activeGrade)
+    .find(group => group.id === state.plannerTargetGroup);
+  const targetCourses = targetGroup && new Set(targetGroup.courses.map(course => course.id));
   const selectableCourses = getPlannerSelectableCourses()
+    .filter(course => !targetCourses || targetCourses.has(course.id))
     .filter((course) => course.semesters.some((semesterKey) => state.plannerTargetSemester ? semesterKey === state.plannerTargetSemester : semesterKey.startsWith(`${state.activeGrade}-`)))
     .filter((course) => {
       if (!query) return true;
@@ -9259,7 +9296,11 @@ function renderCoursePool() {
     });
 
   if (guide) {
-    guide.innerHTML = `
+    guide.innerHTML = targetGroup ? `
+      <h3 id="plannerChoiceTarget" tabindex="-1">${escapeHtml(targetGroup.semesterLabel)} ${escapeHtml(targetGroup.shortLabel)}</h3>
+      <p>${escapeHtml(targetGroup.choiceText)} · 현재 ${getPlannedCountForChoiceGroup(targetGroup)}과목 선택</p>
+      <button type="button" class="ghost-button" data-clear-planner-choice>이 학기 선택과목 모두 보기</button>
+    ` : `
       <strong>${escapeHtml(getCurriculumPlanLabel(state.plannerPlan))}</strong>
       <p>${state.plannerTargetSemester ? getSemesterLabel(state.plannerTargetSemester) : state.activeGrade + "학년 전체"} 선택 후보입니다. ‘학기 추가’로 희망 과목을 담으세요. 온라인·공동교육과정은 신청 조건을 학교에 확인해야 합니다.</p>
     `;
@@ -10034,6 +10075,7 @@ function getNextChoiceTarget(planKey) {
 }
 function selectNextPlannerTarget(mode = "choice") {
   state.plannerTargetSemester = getNextChoiceTarget(state.plannerPlan);
+  state.plannerTargetGroup = "";
   state.activeGrade = state.plannerTargetSemester ? state.plannerTargetSemester.split('-')[0] : String(Math.min(3, Math.max(1, schoolReferenceYear - Number(state.plannerPlan.replace('incoming','')) + 1)));
   state.plannerMode = mode;
   saveStudentScreenState();

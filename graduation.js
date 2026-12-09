@@ -80,11 +80,12 @@
     const external = readRecords(records.external);
     const totals = Object.fromEntries(Object.keys(labels).map(key => [key, 0]));
     const missing = [];
+    const choiceNeeds = [];
     const pending = [...dataWarnings];
     const options = [];
     const termRows = {};
     let courseCredits = 0;
-    if (!criteria) return {criteria, ready: false, unresolvedTerms, missing: ['이 학과의 해당 입학연도 편성표는 학교에서 확인하세요.']};
+    if (!criteria) return {criteria, ready: false, unresolvedTerms, choiceNeeds, missing: ['이 학과의 해당 입학연도 편성표는 학교에서 확인하세요.']};
     if (records.transferEnabled && startIndex < 1) missing.push('전입 후 안좌고에서 이수할 첫 학기를 고르세요.');
     const moved = records.transferEnabled && startIndex > 0;
     for (const [index, term] of terms.entries()) {
@@ -129,7 +130,10 @@
             continue;
           }
           if (selection.length !== count) {
-            missing.push(`${termLabel(term)} ${group.shortLabel} · ${selection.length}/${count}과목 선택`);
+            const label = `${termLabel(term)} ${group.shortLabel}`;
+            const description = `${label} · ${selection.length}/${count}과목 선택`;
+            missing.push(description);
+            choiceNeeds.push({id:group.id, term, label, description, remaining:count - selection.length});
           }
           for (const course of choices) {
             if (planned.has(course.id) || existing.has(subjectName(course.name))) continue;
@@ -185,7 +189,7 @@
       });
       return {key: check.key, name: check.name, candidates};
     });
-    return {criteria, ready: missing.length === 0, missing, unresolvedTerms, pending: [...new Set(pending)], checks, suggestions, termRows};
+    return {criteria, ready: missing.length === 0, missing, choiceNeeds, unresolvedTerms, pending: [...new Set(pending)], checks, suggestions, termRows};
   }
 
   function termLabel(term) {

@@ -54,6 +54,26 @@ test('all available cohorts can finish the six-semester plan', () => {
   assert.equal(G.rule(2026, 'military').groups.vocational, 80);
 });
 
+test('the graduation choice links skip completed groups and keep semester-specific group IDs', () => {
+  const run = loadApp();
+  const result = run(`
+    state.plannerDepartment = "general";
+    state.plannerPlan = "incoming2026";
+    state.plan = createEmptyPlan();
+    const firstTermGroups = getPlannerChoiceGroupsForGrade('2').filter(group => group.semesterKey === '2-1');
+    for (const group of firstTermGroups) {
+      state.plan['2']['1'].regular.push(...group.courses.slice(0, getPlannerChoiceLimit(group))
+        .map(course => ({id:course.id, credits:getPlannerCourseCredits(course, '2', '1')})));
+    }
+    getGraduationResult();
+  `);
+  const [first] = result.choiceNeeds;
+  assert.equal(first.term, '2-2');
+  assert.equal(first.id, '2-2-choice-1');
+  assert.equal(first.remaining, 1);
+  assert.equal(result.choiceNeeds.some(choice => choice.term === '2-1'), false);
+});
+
 test('only recognized outside credits count, transferred terms replace plan courses and duplicates are flagged', () => {
   const run = loadApp();
   complete(run, 'general', 2026);
