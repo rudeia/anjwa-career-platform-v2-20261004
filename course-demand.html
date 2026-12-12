@@ -42,7 +42,7 @@
       </div>
       <p id="demandIdentityError" class="demand-field-error" role="status" hidden></p>
       <div id="demandIdentityChoice" class="demand-identity-choice" hidden>
-        <p>학번이 바뀌었습니다. 오타를 고쳤는지, 다른 학생이 작성하는지 알려주세요.</p>
+        <p>학번을 고친 건가요? 다른 학생이 작성한다면 ‘다른 학생 작성’을 누르세요.</p>
         <div class="actions">
           <button type="button" id="correctDemandNumber">학번 오타 수정</button>
           <button type="button" id="switchDemandStudent">다른 학생 작성</button>
@@ -58,13 +58,13 @@
         <label class="file-button">기존 신청 엑셀 불러오기<input id="studentFile" type="file" accept=".xlsx"></label>
       </div>
       <section id="plannerImportPreview" aria-label="가져올 과목 미리보기" hidden></section>
-      <p>계획을 가져온 뒤 선택할 과목 수와 참여 조건을 확인하세요. 신청서를 수정하려면 엑셀을 여기서 불러와 수정한 뒤 다시 내려받으세요.</p>
+      <p>과목 계획을 가져올 때는 현재 희망 과목과 바뀔 내용을 먼저 비교하세요. 기존 신청서를 고치려면 엑셀을 불러온 뒤 수정한 파일을 다시 내려받으세요.</p>
     </details>
-    <div class="demand-section-heading"><h2>학기별 희망 과목</h2><p>각 묶음의 과목 수·학점을 확인하세요. 아직 결정하지 못했다면 ‘미정’으로 둘 수 있습니다.</p></div>
+    <div class="demand-section-heading"><h2>학기별 희망 과목</h2><p>각 묶음의 제목에서 몇 과목을 골라야 하는지 확인하세요. 아직 결정하지 못했다면 ‘미정’으로 둘 수 있습니다.</p></div>
     <div id="demandGroups"></div>
     <p id="demandMessage" role="status" aria-live="polite"></p>
     <section class="panel demand-export" aria-labelledby="demand-export-title">
-      <div><h2 id="demand-export-title">신청서 저장</h2><p>엑셀은 수합용, PDF는 확인·인쇄용입니다.<br>입력은 이 탭에 임시 보관됩니다. 탭을 닫기 전에 엑셀을 내려받고, 학교가 안내한 방법으로 전달하세요.</p></div>
+      <div><h2 id="demand-export-title">신청서 저장</h2><p>학교에 낼 때는 엑셀을, 내용을 확인하거나 인쇄할 때는 PDF를 사용하세요.<br>입력은 이 탭에 임시 보관됩니다. 탭을 닫기 전에 엑셀을 내려받고, 학교가 안내한 방법으로 전달하세요.</p></div>
       <div class="actions"><button class="primary" id="studentXlsx">신청 엑셀 내려받기</button><button id="studentPdf">한 페이지 PDF / 인쇄</button></div>
     </section>
     <section class="panel" id="applicationPreview" aria-label="신청서 미리보기"></section>
@@ -93,7 +93,8 @@
   <script src="./vendor/xlsx.full.min.js"></script>
   <script src="./demand-core.js?v=2.03.00"></script>
   <script src="./demand-files.js?v=2.03.00"></script>
-  <script src="./demand-ui.js?v=2.17.03"></script>
+  <script src="./demand-ui.js?v=2.19.00"></script>
 <script src="./pwa-install.js?v=2.14.02" defer></script>
+<script src="./site-meta.js?v=2.19.00" defer></script>
 </body>
 </html>

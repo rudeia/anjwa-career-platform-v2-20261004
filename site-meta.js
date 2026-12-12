@@ -1,7 +1,7 @@
 (() => {
   const RELEASE = Object.freeze({
-    version: "2.18.02",
-    releasedAt: "2026-12-09T15:44:05+09:00"
+    version: "2.19.00",
+    releasedAt: "2026-12-12T12:54:03+09:00"
   });
   const PUBLIC_APP_URL = "https://anjwa-career.vercel.app/";
 
@@ -33,6 +33,7 @@
       <span class="site-update-time">최종 수정 <time datetime="${RELEASE.releasedAt}">${displayDate}</time></span>
       <a class="teacher-dashboard-link" href="./teacher-dashboard.html">교사용 과목 수합</a>
     `;
+    if (document.body.hasAttribute("data-demand-teacher")) footer.querySelector(".teacher-dashboard-link").remove();
     document.body.append(footer);
     addShareDialog(footer.querySelector(".site-share-open"));
     const toolbar = document.getElementById("siteUtilities");
@@ -160,6 +161,7 @@
       .site-share-url { display: block; margin: 0 0 12px; color: var(--theme-fg-5f13b7c3, #267a55); overflow-wrap: anywhere; }
       .site-share-dialog .site-share-copy { min-height: 44px; width: 100%; }
       .site-share-status { min-height: 1.5em; margin: 8px 0 0; color: var(--theme-fg-5f1f1056, #66736d); font-size: 13px; }
+      @media print { .site-update-footer, .site-share-dialog { display:none !important; } }
       @media (max-width: 620px) {
         .site-update-footer { width: calc(100% - 24px); margin-top: 24px; }
         .site-share-open { min-height: 44px; }

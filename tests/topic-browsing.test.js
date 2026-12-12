@@ -30,3 +30,25 @@ test('subject popups retain the same comparison criteria as the exploration list
  const html=profile.renderContext({activityGuides:[activity]});
  assert.ok(html.includes(activity.measure));assert.ok(html.includes(activity.limits));assert.ok(html.includes(activity.materials));
 });
+
+test('creative activity filters keep school records and examples distinct',()=>{
+ const {run,node}=setup();
+ run('state.topicKind="creative"; renderTopicExplorer()');
+ const results=node('#topicResultList');
+ assert.equal(cardCount(results.innerHTML),3);
+ assert.match(results.innerHTML,/자율·자치활동/);
+ assert.match(results.innerHTML,/동아리활동/);
+ assert.match(results.innerHTML,/진로활동/);
+ assert.equal((results.innerHTML.match(/활동 예시/g)||[]).length,3);
+
+ node('#creativeTopicStatusFilter').value='school';
+ run('renderTopicExplorer()');
+ assert.equal(cardCount(results.innerHTML),0);
+ assert.match(results.innerHTML,/등록된 학교 운영 활동이 없습니다/);
+
+ run('getCreativeTopicRecords().push({...getCreativeTopicRecords()[0], id:"school-fixture", title:"학교 운영 테스트", status:"school"}); renderTopicExplorer()');
+ assert.equal(cardCount(results.innerHTML),1);
+ assert.match(results.innerHTML,/학교 운영 활동/);
+ assert.doesNotMatch(results.innerHTML,/활동 예시/);
+ assert.match(results.innerHTML,/#selfEvaluation\?activity=school-fixture/);
+});

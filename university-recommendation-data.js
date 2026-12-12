@@ -1,5 +1,7 @@
 window.ANJWA_UNIVERSITY_RECOMMENDATION_DATA = {
   "updated": "2026.07.10",
+  "referenceYear": 2028,
+  "referenceUrl": "https://www.adiga.kr/uct/ces/archiveView.do?menuId=PCUCTCES1000&prtlBbsId=26634",
   "records": [
     {
       "id": "u18-가톨릭대-사회복지학과",
@@ -11489,7 +11491,7 @@ window.ANJWA_UNIVERSITY_RECOMMENDATION_DATA = {
         "url": "https://go.pusan.ac.kr/college_2016/result/2026_jungsi_result.asp",
         "title": "부산대 2026 모집단위 분류 참고",
         "checkedAt": "2026-10-04",
-        "scope": "명칭·소속만 대조. 권장과목 조건과 적용 학년도는 미확인."
+        "scope": "이 링크에서는 모집단위의 이름과 소속만 대조했습니다. 과목 이수 조건은 지원할 해의 모집요강을 확인하세요."
       }
     },
     {
@@ -11520,7 +11522,7 @@ window.ANJWA_UNIVERSITY_RECOMMENDATION_DATA = {
         "url": "https://go.pusan.ac.kr/college_2016/result/2026_jungsi_result.asp",
         "title": "부산대 2026 모집단위 분류 참고",
         "checkedAt": "2026-10-04",
-        "scope": "명칭·소속만 대조. 권장과목 조건과 적용 학년도는 미확인."
+        "scope": "이 링크에서는 모집단위의 이름과 소속만 대조했습니다. 과목 이수 조건은 지원할 해의 모집요강을 확인하세요."
       }
     },
     {
@@ -11551,7 +11553,7 @@ window.ANJWA_UNIVERSITY_RECOMMENDATION_DATA = {
         "url": "https://go.pusan.ac.kr/college_2016/result/2026_jungsi_result.asp",
         "title": "부산대 2026 모집단위 분류 참고",
         "checkedAt": "2026-10-04",
-        "scope": "명칭·소속만 대조. 권장과목 조건과 적용 학년도는 미확인."
+        "scope": "이 링크에서는 모집단위의 이름과 소속만 대조했습니다. 과목 이수 조건은 지원할 해의 모집요강을 확인하세요."
       }
     },
     {
@@ -11609,7 +11611,7 @@ window.ANJWA_UNIVERSITY_RECOMMENDATION_DATA = {
         "url": "https://go.pusan.ac.kr/college_2016/result/2026_jungsi_result.asp",
         "title": "부산대 2026 모집단위 분류 참고",
         "checkedAt": "2026-10-04",
-        "scope": "명칭·소속만 대조. 권장과목 조건과 적용 학년도는 미확인."
+        "scope": "이 링크에서는 모집단위의 이름과 소속만 대조했습니다. 과목 이수 조건은 지원할 해의 모집요강을 확인하세요."
       }
     },
     {
@@ -21603,5 +21605,5 @@ window.ANJWA_UNIVERSITY_RECOMMENDATION_DATA = {
     }
   ],
   "reviewedAt": "2026-10-04",
-  "basis": "대학별 등록 안내. 적용 학년도·원문 조건 확인이 필요한 자료는 탐색 참고용으로 표시합니다."
+  "basis": "대교협 2028학년도 권장과목 자료를 참고했습니다. 지원 자격과 이수 조건은 지원할 해의 대학 모집요강을 확인하세요."
 };

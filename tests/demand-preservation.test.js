@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),crypto=require('node:crypto');
 const D=require('../demand-core.js'),V=require('../planner-validation.js');
-async function setup({storage=new Map(),confirm=true,search='',blocked=false,planner=null}={}){
+async function setup({storage=new Map(),confirm=true,search='',blocked=false,planner=null,courses=null}={}){
  const nodes=new Map(),events={},downloads=[],messages=[];
  let focused, checked=[], printed=0;
  const node=id=>{
@@ -16,7 +16,7 @@ async function setup({storage=new Map(),confirm=true,search='',blocked=false,pla
   return nodes.get(id);
  };
  const a={id:'a',name:'과목 A',section:'학생선택',semesters:['2-1'],markers:{'2-1':'[택1] / 3'},row:1,deliveryMode:'classroom',offeringStatus:'classroom',credits:3};
- const plans={incoming2026:{courses:[a],summary:{}},incoming2025:{courses:[{...a,id:'b'}],summary:{}}};
+ const plans={incoming2026:{courses:courses||[a],summary:{}},incoming2025:{courses:[{...a,id:'b'}],summary:{}}};
  const c={AnjwaDemand:D,AnjwaPlannerValidation:V,AnjwaDemandFiles:{displayDate:s=>s,workbook:(records,ctx)=>({records,ctx}),download:b=>downloads.push(b)},window:{ANJWA_STUDENT_MODEL:{curriculum:{plans},label:()=> '교내 대면'},addEventListener:(type,fn)=>events[type]=fn,print(){printed++}},document:{body:{hasAttribute:()=>false},getElementById:node,querySelector:()=>({focus(){}})},location:{search},sessionStorage:{getItem:k=>storage.get(k)||null,setItem(k,v){if(blocked)throw Error('storage blocked');storage.set(k,v)},removeItem:k=>storage.delete(k)},localStorage:{getItem:()=>planner?JSON.stringify(planner):null},crypto:crypto.webcrypto,TextEncoder,TextDecoder,structuredClone,URLSearchParams,Option:function(){},CSS:{escape:x=>x},confirm:s=>{messages.push(s);return confirm},console};
  await vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../demand-ui.js'),'utf8'),c);
  const emit=async(id,type)=>{for(const fn of node(id).listeners[type]||[])await fn({target:node(id),preventDefault(){}})};
@@ -122,6 +122,7 @@ test('plan import previews changes and preserves a filled group until explicit r
  const planner={plannerPlan:'incoming2026',plan:{2:{1:{regular:[{id:'a',credits:3}]}}},plannerStudentNumber:'99991'};
  const s=await setup({planner});s.select();
  s.node('importPlanner').onclick();
+ assert.match(s.node('plannerImportPreview').innerHTML,/2학년 1학기 선택 A · 1과목 중 1과목 선택 · 3학점/);
  assert.match(s.node('plannerImportPreview').innerHTML,/현재 우선 희망: 과목 A.*기존 입력 있음/s);
  s.node('mergePlannerImport').onclick();
  assert.match(s.node('demandMessage').textContent,/그대로/);
@@ -131,4 +132,20 @@ test('plan import previews changes and preserves a filled group until explicit r
  await s.emit('demandName','input');
  s.node('replacePlannerImport').onclick();
  assert.match(s.node('demandMessage').textContent,/입력이 바뀌었습니다/);
+});
+
+test('application headings match the planner and restart lettering in each semester',async()=>{
+ const course=(id,area,section,term,row,marker)=>({id,name:id,area,section,semesters:[term],markers:{[term]:marker},row,credits:2,deliveryMode:'classroom',offeringStatus:'classroom'});
+ const courses=[
+  course('a','예술','학교지정','2-1',1,'[택1] / 2'),
+  course('b','예술','학교지정','2-1',2,'[택1] / 2'),
+  course('c','사회','학생선택','2-1',3,'[택1] / 2'),
+  course('d','과학','학생선택','2-1',4,'[택1] / 2'),
+  course('e','교양','학생선택','2-2',5,'[택1] / 2')
+ ];
+ const s=await setup({courses});
+ const html=s.node('demandGroups').innerHTML;
+ assert.match(html,/선택 A · 예술 2과목 중 1과목 선택 · 2학점<\/h3>.*학교지정 선택 묶음/);
+ assert.match(html,/선택 B · 2과목 중 1과목 선택 · 2학점/);
+ assert.match(html,/2학년 2학기.*선택 A · 교양 1과목 중 1과목 선택 · 2학점/);
 });

@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>권장과목 심화자료 | 진로진학 플랫폼</title>
-    <link rel="stylesheet" href="./styles.css?v=2.14.02" />
+    <title>대학별 권장과목 찾기 | 안좌고 교육과정 도우미</title>
+    <link rel="stylesheet" href="./styles.css?v=2.19.00" />
     <link rel="stylesheet" href="./ui-v2.css?v=2.14.02" />
   <script src="./theme.js?v=2.14.02"></script>
 <link rel="stylesheet" href="./layout-refinement.css?v=2.14.02">
@@ -20,22 +20,21 @@
         <section class="advanced-hero">
           <div class="section-title-row">
             <div>
-              <p class="eyebrow">학생 심화 확인용</p>
-              <h1>권장과목 심화자료</h1>
+              <p class="eyebrow">대학·학과별 안내</p>
+              <h1>대학별 권장과목 찾기</h1>
             </div>
-            <a class="ghost-button page-link-button" href="./index.html">플랫폼으로 돌아가기</a>
+            <a class="ghost-button page-link-button" href="./index.html">첫 화면으로</a>
           </div>
           <p>
-            학과, 과목, 대학명 기준으로 권장과목 자료를 더 자세히 확인하는 공간입니다.
-            대학마다 제시하는 과목이 다를 수 있으니, 희망 대학이 있다면 대학별 조회까지 함께 봅니다.
+            같은 학과도 대학에 따라 권장하는 과목이 다릅니다.
+            지원할 대학이 정해졌다면 ‘대학별로 찾기’에서 대학명과 학과명을 함께 입력하세요.
           </p>
         </section>
 
         <section class="content-block">
-          <h2>학과·과목 심화 조회</h2>
+          <h2>무엇으로 찾을까요?</h2>
           <p>
-            학과를 고르면 연결 과목을, 과목을 고르면 관련 학과를 볼 수 있습니다.
-            대학별로 확인하고 싶을 때는 대학명과 학과명을 함께 입력해 자료에 있는 과목을 좁혀 봅니다.
+            학과를 고르면 관련 과목을, 과목을 고르면 그 과목을 활용하는 학과를 볼 수 있습니다.
           </p>
           <div class="recommendation-view-panel">
             <div class="recommendation-view-tabs" aria-label="추천 과목 보기 방식">
@@ -43,7 +42,7 @@
               <button type="button" data-recommendation-mode="subject">과목으로 찾기</button>
               <button type="button" data-recommendation-mode="university">대학별로 찾기</button>
             </div>
-            <p id="recommendationModeHelp">희망 학과나 계열을 고르면 연결 과목과 우리학교 개설 여부를 함께 볼 수 있습니다.</p>
+            <p id="recommendationModeHelp">관심 학과나 계열을 고르면 관련 과목이 우리 학교 편성표에 있는지 확인할 수 있습니다.</p>
           </div>
           <div class="recommendation-tool advanced-recommendation-tool">
             <div class="recommendation-controls">
@@ -89,7 +88,7 @@
           <div class="type-grid">
             <div>
               <b>핵심 과목</b>
-              <span>자료에서 중요하게 제시한 과목입니다. 핵심과목이라는 표시만으로 지원 필수 조건이 되는 것은 아닙니다. 해당 대학·학과·지원 학년도의 공식 조건을 확인하세요.</span>
+              <span>자료에서 중요하게 꼽은 과목입니다. 이수해야 지원할 수 있는지는 지원 학년도에 해당하는 대학·학과의 공식 지원자격을 확인하세요.</span>
             </div>
             <div>
               <b>권장 과목</b>
@@ -97,45 +96,45 @@
             </div>
             <div>
               <b>추천과목</b>
-              <span>공식 핵심·권장 과목은 아니지만 학과 탐색과 세특 주제 확장에 도움이 되는 참고 과목입니다.</span>
+              <span>관심 학과나 수업에서 탐구할 주제를 찾을 때 참고할 과목입니다. 대학이 공식으로 지정한 핵심·권장 과목과 구분하세요.</span>
             </div>
             <div>
-              <b>수학·과학 분리</b>
-              <span>자연계열은 수학 계열과 과학 계열의 의미가 다르므로 따로 봅니다. 미적분·기하는 수학, 물리·화학·생명·지구는 과학 흐름으로 확인합니다.</span>
+              <b>수학과 과학 과목</b>
+              <span>자연계열은 수학과 과학을 따로 확인하세요. 미적분·기하는 수학에서, 물리학·화학·생명과학·지구과학은 과학에서 찾을 수 있습니다.</span>
             </div>
             <div>
               <b>공통과목 제외</b>
-              <span>모두가 배우는 공통국어, 공통수학, 공통영어, 통합사회, 통합과학, 한국사는 특정 학과 추천 연결에서 제외합니다.</span>
+              <span>모두가 배우는 공통국어, 공통수학, 공통영어, 통합사회, 통합과학, 한국사는 특정 학과의 추천과목 목록에서 뺐습니다.</span>
             </div>
             <div>
               <b>미개설 표시</b>
-              <span>우리학교 교육과정에서 확인되지 않는 과목입니다. 미개설(22)은 2022 개정, 미개설(15)은 2015 개정 기준입니다.</span>
+              <span>우리 학교 편성표에서 찾을 수 없는 과목입니다. 미개설(22)은 2022 개정, 미개설(15)은 2015 개정 기준입니다.</span>
             </div>
             <div>
               <b>최종 확인</b>
-              <span>권장과목 자료는 진로·과목 선택 참고자료입니다. 실제 지원 전에는 대학 입학처와 최종 모집요강을 다시 확인해야 합니다.</span>
+              <span>과목을 고를 때 참고하세요. 지원할 때는 대학 입학처가 발표한 최종 모집요강과 변경 공지를 다시 확인하세요.</span>
             </div>
           </div>
         </section>
 
         <section class="content-block">
-          <h2>심화자료 활용 순서</h2>
+          <h2>권장과목을 확인하는 방법</h2>
           <div class="type-grid">
             <div>
-              <b>1. 학과·계열 선택</b>
-              <span>희망 학과가 정해졌다면 먼저 학과·계열로 찾습니다. 핵심과목과 권장과목이 비어 있으면 추천과목을 참고해 더 넓게 봅니다.</span>
+              <b>관심 학과가 있다면</b>
+              <span>‘학과·계열로 찾기’를 누르세요. 핵심과목과 권장과목 칸이 비어 있으면 추천과목부터 살펴보세요.</span>
             </div>
             <div>
-              <b>2. 과목으로 역조회</b>
-              <span>관심 과목을 골라 그 과목과 연결되는 학과·계열을 확인합니다. 이 기능은 진로가 아직 넓은 학생에게 유용합니다.</span>
+              <b>과목으로 학과 찾기</b>
+              <span>좋아하는 과목을 고르면 관련 학과와 계열을 볼 수 있습니다.</span>
             </div>
             <div>
-              <b>3. 우리학교 개설 여부 확인</b>
-              <span>녹색, 파랑, 보라 배지를 보고 자기 학년도 교육과정에서 실제로 들을 수 있는지 확인합니다.</span>
+              <b>우리 학교 편성 확인</b>
+              <span>내 입학 학년도를 고르고, 과목명 아래에 표시된 학년과 학기를 확인하세요. 개설 여부가 정해지지 않았다면 선생님께 문의하세요.</span>
             </div>
             <div>
-              <b>4. 자기평가서로 연결</b>
-              <span>과목 선택이 끝이 아닙니다. 수업 속 질문, 탐구 과정, 결과, 후속 활동을 자기평가서에 남겨 세특 상담 자료로 연결합니다.</span>
+              <b>수업을 마친 뒤에는</b>
+              <span>수업에서 생긴 질문과 직접 확인한 내용을 자기평가서에 적어 보세요. 더 알아보고 싶은 점은 선생님과 상담할 때 물어보세요.</span>
             </div>
           </div>
         </section>
@@ -145,9 +144,9 @@
     <script src="./curriculum-data.js?v=2.04.00"></script>
     <script src="./student-data-model.js"></script>
     <script src="./recommendation-data.js?v=2.01.00"></script>
-    <script src="./university-recommendation-data.js?v=2.01.00"></script>
-    <script src="./app.js?v=2.16.06"></script>
-    <script src="./site-meta.js?v=2.18.02" defer></script>
+    <script src="./university-recommendation-data.js?v=2.19.00"></script>
+    <script src="./app.js?v=2.19.00"></script>
+    <script src="./site-meta.js?v=2.19.00" defer></script>
   <nav class="app-bottom-nav" aria-label="주요 메뉴"><a class="nav-button" href="./index.html#home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v11h-6v-7H9v7H3z"/></svg><b>홈</b></a><a class="nav-button" href="./index.html#curriculum"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4z M8 7h8 M8 12h8 M8 17h5"/></svg><b>교육과정</b></a><a class="nav-button active" aria-current="page" href="./index.html#careerHub"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z M15 9l-2 4-4 2 2-4z"/></svg><b>진로·진학</b></a><a class="nav-button" href="./index.html#planner"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5z M9 7h6 M9 12h6 M9 17h4"/></svg><b>선택·신청</b></a><a class="nav-button" href="./index.html#selfEvaluation"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1L20 7l-3-3L5 16z M14 7l3 3"/></svg><b>활동 정리</b></a></nav>
     <script src="./button-effects.js?v=20261004c" defer></script>
   <script src="./pwa-install.js?v=2.14.02" defer></script>

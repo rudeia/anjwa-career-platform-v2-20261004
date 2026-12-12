@@ -3,6 +3,7 @@
 
   const STORAGE_KEY = "anjwa.admissionConsultationCard.v1";
   const FEEDBACK_BACKUP_KEY = "anjwa.admissionConsultationCard.feedbackBackups.v1";
+  const REFERENCE_KEY = "anjwa.admissionSearch.referenceGrade";
   const FEEDBACK_BACKUP_LIMIT = 3;
   const VERSION = 16;
   const BASE_SLOT_COUNT = 6;
@@ -413,9 +414,92 @@
     return stateFromParts(normalizeSlots(source), normalizeExemptItems(source), source?.updatedAt, source);
   }
 
+  // A named card is never restored by simply opening the page.
+  // An unnamed draft stays in memory unless passed to the other screen in this tab.
+  let owner = "";
+  let guest = new Map();
+  const keyFor = (key, number = owner) => key + ":student:" + number;
+  const get = key => owner ? localStorage.getItem(keyFor(key)) : guest.get(key);
+  const put = (key, value) => owner ? localStorage.setItem(keyFor(key), value) : guest.set(key, value);
+  const drop = key => owner ? localStorage.removeItem(keyFor(key)) : guest.delete(key);
+  function legacy(number) {
+    try {
+      const card = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      return card && clean(card.studentNumber) === number ? card : null;
+    } catch { return null; }
+  }
+  function hasStudent(number) {
+    return Boolean((number && localStorage.getItem(keyFor(STORAGE_KEY, number))) || legacy(number));
+  }
+  function selectStudent(number, correct = false, recover = false) {
+    if (number && !/^\d{4,12}$/.test(number)) throw new Error("학번을 확인하세요.");
+    if (correct && (!owner || !number || hasStudent(number))) throw new Error("다른 기록 위에 학번을 정정할 수 없습니다.");
+    const previous = owner;
+    const raw = number && localStorage.getItem(keyFor(STORAGE_KEY, number));
+    const old = !raw && (number || recover) && legacy(number);
+    const keep = correct || (!owner && number && !raw && !old);
+    const source = raw ? JSON.parse(raw) : old || (keep ? read() : emptyState());
+    if (raw && clean(source?.studentNumber) !== number) throw new Error("저장된 학번과 일치하지 않습니다.");
+    const reference = keep && get(REFERENCE_KEY);
+    const backups = keep ? feedbackBackups().map(entry => ({
+      ...entry, studentNumber: number, snapshot: { ...entry.snapshot, studentNumber: number }
+    })) : [];
+    owner = number;
+    if (!number) guest.clear();
+    try {
+      if (old) {
+        const oldBackups = JSON.parse(localStorage.getItem(FEEDBACK_BACKUP_KEY) || "[]");
+        if (Array.isArray(oldBackups)) backups.push(...oldBackups.filter(b => b?.snapshot && clean(b.snapshot.studentNumber) === number));
+      }
+      if (reference) put(REFERENCE_KEY, reference);
+      if (backups.length) put(FEEDBACK_BACKUP_KEY, JSON.stringify(backups));
+      if (!raw && (number || old)) write({ ...source, studentNumber: number });
+      if (old && number) {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(FEEDBACK_BACKUP_KEY);
+      }
+      if (correct) {
+        localStorage.removeItem(keyFor(STORAGE_KEY, previous));
+        localStorage.removeItem(keyFor(FEEDBACK_BACKUP_KEY, previous));
+        localStorage.removeItem(keyFor(REFERENCE_KEY, previous));
+      }
+      if (number) guest.clear();
+      return read();
+    } catch (error) { owner = previous; throw error; }
+  }
+
+  // One navigation only. There is no active student ID in the URL or in shared storage.
+  const transferKey = STORAGE_KEY + ":handoff";
+  function handoff(target) {
+    sessionStorage.setItem(transferKey, JSON.stringify({ target, owner, time: Date.now(), entries: [...guest] }));
+  }
+  if (typeof document !== "undefined" && typeof sessionStorage !== "undefined") {
+    const destination = location.pathname.split("/").pop();
+    const other = destination === "admission-search.html" ? "grade3-consultation-card.html" : "admission-search.html";
+    try {
+      const item = JSON.parse(sessionStorage.getItem(transferKey));
+      sessionStorage.removeItem(transferKey);
+      if (item?.target === destination && Date.now() - item.time < 30000 &&
+          performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+        if (item.owner && hasStudent(item.owner)) selectStudent(item.owner);
+        else if (!item.owner) guest = new Map(item.entries);
+      }
+    } catch { /* Open a blank card on an invalid handoff. */ }
+    document.addEventListener("click", event => {
+      const link = event.target.closest("a[href]");
+      if (!link || link.target || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const url = new URL(link.href);
+      if (url.origin === location.origin && url.pathname.endsWith("/" + other)) {
+        window.dispatchEvent(new CustomEvent("consultation-card-flush"));
+        handoff(other);
+      }
+    });
+    window.addEventListener("pageshow", event => { if (event.persisted) location.reload(); });
+  }
+
   function read() {
     try {
-      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      const parsed = JSON.parse(get(STORAGE_KEY) || "null");
       if (!parsed) return emptyState();
       const state = normalizeState(parsed);
       if (Number(parsed.version || 0) < VERSION) write(state);
@@ -430,7 +514,8 @@
     const exemptItems = normalizeExemptItems({ ...state, version: VERSION });
     const document = documentFields(state);
     const persisted = { version: VERSION, updatedAt: new Date().toISOString(), slots, exemptItems, ...document };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(persisted));
+    if (owner && persisted.studentNumber !== owner) throw new Error("다른 학번의 기록은 학생을 전환한 뒤 불러오세요.");
+    put(STORAGE_KEY, JSON.stringify(persisted));
     const next = stateFromParts(slots, exemptItems, persisted.updatedAt, persisted);
     window.dispatchEvent(new CustomEvent("consultation-card-change", { detail: next }));
     return next;
@@ -600,7 +685,7 @@
 
   function feedbackBackups() {
     try {
-      const parsed = JSON.parse(localStorage.getItem(FEEDBACK_BACKUP_KEY));
+      const parsed = JSON.parse(get(FEEDBACK_BACKUP_KEY) || "null");
       if (!Array.isArray(parsed)) return [];
       return parsed.filter((entry) => entry && typeof entry === "object" && entry.snapshot)
         .slice(0, FEEDBACK_BACKUP_LIMIT);
@@ -619,7 +704,7 @@
       snapshot: read()
     };
     const backups = [entry, ...feedbackBackups()].slice(0, FEEDBACK_BACKUP_LIMIT);
-    localStorage.setItem(FEEDBACK_BACKUP_KEY, JSON.stringify(backups));
+    put(FEEDBACK_BACKUP_KEY, JSON.stringify(backups));
     return entry;
   }
 
@@ -631,7 +716,7 @@
   }
 
   function clearFeedbackBackups() {
-    localStorage.removeItem(FEEDBACK_BACKUP_KEY);
+    drop(FEEDBACK_BACKUP_KEY);
   }
 
   function markPrinted(printedAt = new Date().toISOString()) {
@@ -661,8 +746,10 @@
   }
 
   function clear() {
-    localStorage.removeItem(STORAGE_KEY);
-    localStorage.removeItem(FEEDBACK_BACKUP_KEY);
+    drop(STORAGE_KEY);
+    drop(REFERENCE_KEY);
+    drop(FEEDBACK_BACKUP_KEY);
+    owner = "";
     const state = emptyState();
     window.dispatchEvent(new CustomEvent("consultation-card-change", { detail: state }));
     return state;
@@ -671,6 +758,10 @@
   window.ConsultationCardStore = {
     STORAGE_KEY,
     FEEDBACK_BACKUP_KEY,
+    owner: () => owner, hasStudent, selectStudent, handoff,
+    referenceKey: () => owner ? keyFor(REFERENCE_KEY) : null,
+    referenceGrade: () => get(REFERENCE_KEY),
+    setReferenceGrade: value => value ? put(REFERENCE_KEY, value) : drop(REFERENCE_KEY),
     BASE_SLOT_COUNT,
     MAX_STANDARD_SLOTS,
     EXEMPT_UNIVERSITY_ALIASES,

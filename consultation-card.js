@@ -5,7 +5,6 @@ const escapeHtml = (value) => String(value ?? "").replace(/[&<>'"]/g, (char) => 
 
 const YEARS = ["2024", "2025", "2026"];
 const STRATEGIES = ["상향", "적정", "안정"];
-const REFERENCE_GRADE_STORAGE_KEY = "anjwa.admissionSearch.referenceGrade";
 const MANUAL_EXEMPT_UNIVERSITIES = [
   { code: "EXEMPT-KAIST", name: "한국과학기술원", campus: "본교", manual: true },
   { code: "EXEMPT-GIST", name: "광주과학기술원", campus: "본교", manual: true },
@@ -1525,7 +1524,8 @@ function updateConsultationStatus(details) {
 
 function loadDocumentForm() {
   const state = ConsultationCardStore.read();
-  byId("studentNumber").value = state.studentNumber;
+  byId("studentNumber").value = ConsultationCardStore.owner();
+  cardSession?.sync();
   byId("schoolStatus").value = state.academicProfile.schoolStatus;
   byId("graduationYear").value = state.academicProfile.graduationYear || "";
   byId("calculatorUniversity").value = state.gradeCalculatorSelections.activeUniversity;
@@ -1556,8 +1556,9 @@ function consultationsFromForm() {
 
 function persistDocumentForm() {
   clearTimeout(documentSaveTimer);
+  documentSaveTimer = 0;
   const state = ConsultationCardStore.updateDocument({
-    studentNumber: byId("studentNumber").value,
+    studentNumber: ConsultationCardStore.owner(),
     academicProfile: {
       schoolStatus: byId("schoolStatus").value,
       graduationYear: byId("graduationYear").value
@@ -1576,6 +1577,8 @@ function scheduleDocumentSave() {
 }
 
 async function downloadCardFile() {
+  if (cardSession.pending()) return;
+  flushCardEdits();
   persistDocumentForm();
   const exportedAt = new Date();
   const payload = ConsultationCardStore.exportData(exportedAt.toISOString(), { recordExport: false });
@@ -1588,6 +1591,7 @@ async function downloadCardFile() {
     description: "안좌고 수시 지원 상담카드",
     accept: { "application/json": [".anjwacard", ".json"] }
   });
+  if (cardSession.pending() || payload.studentNumber !== ConsultationCardStore.owner()) return;
   if (!result.saved) {
     showToast("상담카드 저장을 취소했습니다.");
     return;
@@ -1787,9 +1791,17 @@ function applyTeacherFeedback() {
 
 async function importCardFile(file) {
   if (!file) return;
+  const previous = ConsultationCardStore.owner();
   try {
     const payload = JSON.parse(await file.text());
+    if (cardSession.pending() || previous !== ConsultationCardStore.owner()) return;
+    const number = String(payload.studentNumber || "").trim();
+    if (number && number !== previous && (previous || ConsultationCardStore.hasStudent(number))) {
+      throw new Error("파일의 학번으로 전환한 다음 불러오세요.");
+    }
+    flushCardEdits();
     if (window.SusiCardTransfer?.isTeacherFeedback(payload)) {
+      if (number && !previous) throw new Error("파일의 학번을 먼저 입력한 뒤 교사 피드백을 불러오세요.");
       openFeedbackEditor(payload, file.name);
       return;
     }
@@ -1798,8 +1810,10 @@ async function importCardFile(file) {
       || current.gradeRecords.length || current.academicProfile.graduationYear
       || current.consultations.some(consultationHasContent);
     if (hasCurrentData && !window.confirm("현재 상담카드를 불러온 파일의 내용으로 바꿀까요?")) return;
+    if (!payload || (payload.format !== "anjwa-consultation-card" && !Array.isArray(payload.slots) && !Array.isArray(payload.items))) throw new Error("수시카드 파일인지 확인하세요.");
+    if (!previous && number) ConsultationCardStore.selectStudent(number);
+    const imported = ConsultationCardStore.importData({ ...payload, studentNumber: ConsultationCardStore.owner() });
     ConsultationCardStore.clearFeedbackBackups();
-    const imported = ConsultationCardStore.importData(payload);
     if (!UNIVERSITY_CALCULATOR_CONFIG[payload.gradeCalculatorSelections?.activeUniversity]) {
       const linkedUniversity = imported.items
         .map((item) => calculatorUniversityIdFromName(item.university))
@@ -1821,6 +1835,8 @@ async function importCardFile(file) {
 }
 
 function printConsultationCard() {
+  if (cardSession.pending()) return;
+  flushCardEdits();
   closeEditor();
   persistDocumentForm();
   const printedAt = new Date();
@@ -2451,7 +2467,7 @@ function similarDepartmentGroupLabels(groupIds, groups) {
 
 function readSimilarDepartmentReferenceGrade() {
   try {
-    const value = Number(localStorage.getItem(REFERENCE_GRADE_STORAGE_KEY));
+    const value = Number(ConsultationCardStore.referenceGrade());
     return window.DepartmentRecommendations.validReferenceGrade(value) ? value : null;
   } catch {
     return null;
@@ -2461,9 +2477,9 @@ function readSimilarDepartmentReferenceGrade() {
 function persistSimilarDepartmentReferenceGrade(value) {
   try {
     if (window.DepartmentRecommendations.validReferenceGrade(value)) {
-      localStorage.setItem(REFERENCE_GRADE_STORAGE_KEY, Number(value).toFixed(2));
+      ConsultationCardStore.setReferenceGrade(Number(value).toFixed(2));
     } else {
-      localStorage.removeItem(REFERENCE_GRADE_STORAGE_KEY);
+      ConsultationCardStore.setReferenceGrade(null);
     }
   } catch {
     // 로컬 저장을 사용할 수 없어도 현재 추천 비교는 계속 제공한다.
@@ -3168,7 +3184,11 @@ function handleCardInput(event) {
   const textarea = event.target.closest("[data-memo-id]");
   if (!textarea) return;
   clearTimeout(textarea.saveTimer);
-  textarea.saveTimer = setTimeout(() => ConsultationCardStore.update(textarea.dataset.memoId, { memo: textarea.value }), 250);
+  const owner = ConsultationCardStore.owner();
+  textarea.saveTimer = setTimeout(() => {
+    textarea.saveTimer = 0;
+    if (owner === ConsultationCardStore.owner() && textarea.isConnected) ConsultationCardStore.update(textarea.dataset.memoId, { memo: textarea.value });
+  }, 250);
 }
 
 byId("cardList").addEventListener("click", handleCardClick);
@@ -3184,6 +3204,7 @@ byId("reorderCard").addEventListener("click", () => {
 });
 byId("resetCard").addEventListener("click", () => {
   if (!window.confirm("학번, 학생부 과목, 지원안, 상담 메모와 상담 기록을 모두 초기화할까요?")) return;
+  flushCardEdits();
   ConsultationCardStore.clear();
   expandedCardId = "";
   reorderMode = false;
@@ -3284,7 +3305,44 @@ byId("editorStrategy").addEventListener("click", (event) => {
   setEditorStrategy(next);
 });
 byId("cardEditorForm").addEventListener("submit", saveEditor);
-byId("studentNumber").addEventListener("input", scheduleDocumentSave);
+function flushCardEdits() {
+  if (documentSaveTimer) persistDocumentForm();
+  for (const textarea of document.querySelectorAll("[data-memo-id]")) {
+    if (!textarea.saveTimer) continue;
+    clearTimeout(textarea.saveTimer);
+    textarea.saveTimer = 0;
+    ConsultationCardStore.update(textarea.dataset.memoId, { memo: textarea.value });
+  }
+}
+
+function switchCardStudent(number, correct, recover) {
+  ConsultationCardStore.selectStudent(number, correct, recover);
+  expandedCardId = "";
+  reorderMode = false;
+  historyReferencePicker = null;
+  closeEditor();
+  closeSimilarDepartmentEditor({ restoreFocus: false });
+  closeFeedbackEditor({ restoreFocus: false });
+  loadDocumentForm();
+  render();
+}
+
+const cardSession = window.AnjwaStudentSession.bind({
+  input: byId("studentNumber"), bar: document.querySelector(".student-file-bar"),
+  container: document.querySelector(".card-shell"), owner: ConsultationCardStore.owner,
+  exists: ConsultationCardStore.hasStudent, flush: flushCardEdits,
+  open: switchCardStudent, finish: () => switchCardStudent(""),
+  recover: () => switchCardStudent("", false, true),
+  guestHasWork: () => {
+    const current = ConsultationCardStore.read();
+    return !!(current.items.length || documentHasContent(current) || documentSaveTimer);
+  }
+});
+window.addEventListener("consultation-card-flush", flushCardEdits);
+window.addEventListener("consultation-card-change", () => {
+  if (!ConsultationCardStore.owner()) cardSession.render();
+});
+window.addEventListener("pagehide", flushCardEdits);
 byId("schoolStatus").addEventListener("change", persistDocumentForm);
 byId("graduationYear").addEventListener("input", scheduleDocumentSave);
 byId("calculatorUniversity").addEventListener("change", () => {
@@ -3382,9 +3440,12 @@ document.addEventListener("keydown", (event) => {
   else if (!byId("cardEditor").hidden) closeEditor();
 });
 window.addEventListener("storage", (event) => {
-  loadDocumentForm();
-  render();
-  if (similarDepartmentSession && (!event.key || event.key === REFERENCE_GRADE_STORAGE_KEY)) {
+  const number = ConsultationCardStore.owner();
+  if (!cardSession.pending() && number && !documentSaveTimer && event.key === ConsultationCardStore.STORAGE_KEY + ":student:" + number) {
+    if (!event.newValue) switchCardStudent("");
+    else { loadDocumentForm(); render(); }
+  }
+  if (similarDepartmentSession && (!event.key || event.key === ConsultationCardStore.referenceKey())) {
     similarDepartmentSession.referenceGrade = readSimilarDepartmentReferenceGrade();
     byId("similarDepartmentReferenceGrade").value = similarDepartmentSession.referenceGrade === null
       ? ""

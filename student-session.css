@@ -1,0 +1,30 @@
+.student-session {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 14px;
+  font-size: .85rem;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+.student-session > span { flex: 1 1 220px; }
+.student-session button {
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  color: inherit;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 650;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+.student-session [data-session="open"] { color: white; background: #5a4579; }
+.student-session [hidden],
+#courseDesigner.student-switching > :not(.section-head,.course-designer-document-bar,.student-session),
+#courseDesigner.student-switching .course-designer-document-bar > :not(label),
+.card-shell.student-switching > :not(header,.privacy-note,.student-file-bar,.student-session),
+.card-shell.student-switching .page-actions,
+.card-shell.student-switching .student-file-bar > :not(.student-number-field) { display: none !important; }
+@media print { .student-session {display: none !important;} }

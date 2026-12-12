@@ -27,3 +27,12 @@ test('school curriculum information inside the popup includes military cohort of
  const html=vm.runInNewContext("renderSubjectGuideOfferings(getSubjectGuideOfferings('군리더십(광주)'), '군리더십(광주)')",c);
  assert.match(html,/2027 입학생/);assert.doesNotMatch(html,/찾지 못했습니다/);
 });
+
+test('administrative subjects describe different tasks for each class',()=>{
+ const profiles=Object.values(guide.additionalProfiles);
+ const reasons=profiles.flatMap(p=>(p.militaryConnections||[]).filter(c=>c.role==='부대 행정·업무 이해').map(c=>c.reason));
+ assert.ok(reasons.length>=15);
+ assert.equal(new Set(reasons).size,reasons.length);
+ assert.match(guide.additionalProfiles['2022:회계실무'].militaryConnections[0].reason,/영수증.*장부/);
+ assert.match(guide.additionalProfiles['2022:사무행정'].militaryConnections[0].reason,/회의록.*보류/);
+});

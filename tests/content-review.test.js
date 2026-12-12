@@ -16,7 +16,7 @@ test('all activities retain the original catalogue, unique IDs, individual exten
  for(const t of topics){assert.ok(t.question && t.method && t.output && t.measure && t.limits && t.nextStep,t.id);
   for(const id of t.sourceIds)assert.ok(context.window.ANJWA_TOPIC_DATA.researchSources[id],id);
  }
- assert.equal(run('getTopicGradeLabel({level:"심화"})'),'선수 개념 확인');
+ assert.equal(run('getTopicGradeLabel({level:"심화"})'),'학년 미지정');
  assert.equal(run('getTopicGrades({level:"기초"}).join(",")'),'1,2,3');
  const synthetic = topics.find(t=>t.id==='info-ai-error');assert.match(synthetic.materials,/모의/);assert.match(synthetic.limits,/모의/);
 });

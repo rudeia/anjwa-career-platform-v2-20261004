@@ -3,17 +3,31 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 const c={window:{},URL};
 for(const file of ['curriculum-data.js','subject-guide-data.js','subject-detail-data.js','subject-supplement-data.js','subject-classroom-data.js','course-designer-data.js','topic-data.js','subject-profile.js'])vm.runInNewContext(fs.readFileSync(path.join(__dirname,'..',file),'utf8'),c);
 const w=c.window,api=w.AnjwaSubjectProfile,original=require('./fixtures/topic-original-ids.json'),topics=w.ANJWA_TOPIC_DATA.topics,newTopics=topics.filter(t=>!original.includes(t.id));
-test('new topics come from distinct source activities across education, society, engineering, arts, natural science and medical ethics',()=>{
+test('source activities retain their evidence and original classroom examples are identified separately',()=>{
  assert.ok(newTopics.length>0);
  for(const topic of newTopics){
-  assert.ok(topic.reference?.title&&topic.reference.pages&&topic.reference.kind&&topic.reference.note,topic.id);
+  if (topic.origin==='classroom-example') {
+   assert.ok(topic.id.startsWith('inquiry-') && !topic.reference && !topic.sourceIds.length,topic.id);
+   assert.match(topic.exampleStatus,/수업 예시/);
+   assert.ok(topic.concepts.length>=2 && topic.steps.length>=3 && topic.nextStep,topic.id);
+   assert.equal(topic.level,'심화');
+  } else if (topic.reference) {
+   assert.ok(topic.reference.title&&topic.reference.pages&&topic.reference.kind&&topic.reference.note,topic.id);
+   assert.doesNotMatch(JSON.stringify(topic.reference),/\/Users\/|OCR_TEXT|page_\d+|\.txt|\.js/);
+  } else {
+   assert.ok(topic.sourceIds?.length,topic.id);
+   for(const id of topic.sourceIds){
+    const source=w.ANJWA_TOPIC_DATA.researchSources[id];
+    assert.ok(source?.title&&source.verificationLevel&&source.transferLimit,topic.id+':'+id);
+    assert.equal(new URL(source.url).protocol,'https:');
+   }
+  }
   assert.ok(topic.steps.length>=3&&topic.materials&&topic.measure&&topic.output&&topic.limits,topic.id);
-  assert.doesNotMatch(JSON.stringify(topic.reference),/\/Users\/|OCR_TEXT|page_\d+|\.txt|\.js/);
   assert.ok(!topics.some(other=>other.id!==topic.id&&other.method===topic.method),topic.id);
   const course={name:topic.subject,subjectId:'2022:'+api.norm(topic.subject)},profile=api.resolve(w.ANJWA_SUBJECT_GUIDE,course)||{};
   assert.ok(api.enrich(profile,course).activityGuides.some(t=>t.id===topic.id&&t.matchType==='direct'),topic.id);
  }
- const titles=newTopics.map(t=>t.reference.title).join(' ');
+ const titles=newTopics.map(t=>t.reference?.title).join(' ');
  for(const kind of ['교육계열','사회계열','예체능계열','자연계열','의학계열','서울과학기술대학교','경희대학교'])assert.ok(titles.includes(kind),kind);
 });
 test('merged major explanations show the expanded reason once and classroom details can omit repeated introductions',()=>{

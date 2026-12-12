@@ -18,11 +18,12 @@ function activityList(guide){
 function reference(activity){
  const ref=activity.reference,sources=activity.researchSources||[];
  if(!ref&&!sources.length&&!activity.matchNote&&!activity.basis&&!activity.gradeBasis&&!activity.exampleStatus)return '';
- return `<details class="subject-experience-sources"><summary>참고 자료와 활동 범위</summary>${ref?`<p><strong>${esc(ref.title)}</strong>${ref.pages?' · '+esc(ref.pages):''}</p><p>${esc(ref.note||ref.kind)}</p>`:''}${activity.researchConnection?`<p>${esc(activity.researchConnection)}</p>`:''}${sources.map(source=>`<p>${link(source.url,`${source.authors} (${source.year}) · ${source.title}`)}</p><p>${esc(source.verificationLevel)} · ${esc(source.transferLimit)}</p>`).join('')}${activity.basis?`<p>${esc(activity.basis)}</p>`:''}${activity.matchNote?`<p>${esc(activity.matchNote)}</p>`:''}${activity.gradeBasis||activity.exampleStatus?`<p>${esc(activity.gradeBasis)} ${esc(activity.exampleStatus)}</p>`:''}</details>`;
+ return `<details class="subject-experience-sources"><summary>참고 자료와 활동 범위</summary>${ref?`<p><strong>${esc(ref.title)}</strong>${ref.pages?' · '+esc(ref.pages):''}</p><p>${esc(ref.note||ref.kind)}</p>`:''}${activity.researchConnection?`<p>${esc(activity.researchConnection)}</p>`:''}${sources.map(source=>`<p>${link(source.url,`${source.authors}${source.year?` (${source.year})`:''} · ${source.title}`)}</p><p>${esc(source.verificationLevel)} · ${esc(source.transferLimit)}</p>`).join('')}${activity.basis?`<p>${esc(activity.basis)}</p>`:''}${activity.matchNote?`<p>${esc(activity.matchNote)}</p>`:''}${activity.gradeBasis||activity.exampleStatus?`<p>${esc(activity.gradeBasis)} ${esc(activity.exampleStatus)}</p>`:''}</details>`;
 }
 function renderActivity(activity,index){
  const materials=activity.materials||activity.preparation||'';
  return `<article><details${index===0?' open':''}><summary class="subject-experience-activity-toggle"><span class="subject-experience-activity-number">${String(index+1).padStart(2,'0')}</span><h4>${esc(activity.title)}</h4><span class="subject-experience-activity-arrow" aria-hidden="true">⌄</span></summary>
+  ${activity.creativeType?`<p class="subject-experience-note">${esc(activity.area)} · ${activity.status==='school'?'학교 운영 활동':'활동 예시'}</p>`:''}
   <p class="subject-experience-question">${esc(activity.question)}</p>
   ${activity.method?`<p>${esc(activity.method)}</p>`:''}
   ${activity.concepts?.length?`<p class="subject-experience-note"><strong>먼저 익힐 개념</strong> ${activity.concepts.map(esc).join(' · ')}</p>`:''}
@@ -35,6 +36,7 @@ function renderActivity(activity,index){
   ${activity.worksheet&&/^\.\/learning-data\/[\w.-]+\.csv$/.test(activity.worksheet.url)?`<p><a class="subject-experience-resource" href="${esc(activity.worksheet.url)}" download>${esc(activity.worksheet.label)}</a>${activity.worksheet.note?`<small>${esc(activity.worksheet.note)}</small>`:''}</p>`:''}
   ${activity.majors?.length?`<p class="subject-experience-note"><strong>함께 살펴볼 전공</strong> ${activity.majors.map(esc).join(' · ')}</p>`:''}
   ${reference(activity)}
+  ${activity.creativeType?`<p><a class="ghost-button" href="./index.html#selfEvaluation?activity=${encodeURIComponent(activity.id)}" data-creative-activity="${esc(activity.id)}">활동 정리</a></p>`:''}
  </details></article>`;
 }
 function renderCareer(item){
@@ -49,7 +51,7 @@ function renderCurriculumBasis(guide,basis,topics){
 function render({course,guide,offeringHtml=''}){
  const profile=root.AnjwaSubjectProfile;
  const majors=profile?.mergeMajorConnections?.(guide)||guide.majorConnections||[];
- const activities=activityList(guide),topics=guide.learningTopics||[];
+ const activities=activityList(guide),topics=guide.learningTopics||[],creativeActivities=guide.creativeActivityGuides||[];
  const understanding=root.AnjwaSubjectOverview?.get(course,guide)||topics;
  const basis=root.AnjwaSubjectOverview?.basis?.(course,guide)||{status:'unverified'};
  const verified=basis.status==='official-curriculum';
@@ -70,6 +72,7 @@ function render({course,guide,offeringHtml=''}){
    <div class="subject-experience-next"><p>활동 예시 · 준비 자료 · 결과물</p><button type="button" data-subject-open-tab="activities">활동과 진로 살펴보기 <span aria-hidden="true">→</span></button></div>
   </section>
   <section class="subject-experience-panel" role="tabpanel" id="subject-panel-activities" aria-labelledby="subject-tab-activities" data-subject-panel="activities" hidden>
+   ${creativeActivities.length?`<section class="subject-experience-section"><h4>연결되는 창체 활동</h4><div class="subject-experience-activities">${creativeActivities.map(renderActivity).join('')}</div></section>`:''}
    <section class="subject-experience-section"><h4>수업에서 해볼 활동</h4>${guide.classroomPlan?.learningBridge?`<p class="subject-experience-note">${esc(guide.classroomPlan.learningBridge)}</p>`:''}${activities.length?`<div class="subject-experience-activities">${activities.map(renderActivity).join('')}</div>`:`<ul>${(guide.activities||[]).map(item=>`<li>${esc(item)}</li>`).join('')}</ul>`}</section>
    ${activities.length&&activityIdeas.length?`<details class="subject-experience-sources"><summary>함께 살펴볼 활동 아이디어 · ${activityIdeas.length}개</summary><ul>${activityIdeas.map(idea=>`<li>${esc(idea)}</li>`).join('')}</ul></details>`:''}
    ${majors.length?`<section class="subject-experience-section"><h4>어떤 전공에서 활용하나요</h4><p class="subject-experience-note">수업과 활동에서 쓰는 개념을 전공 공부와 연결한 예시입니다.</p><div class="subject-experience-careers">${majors.slice(0,6).map(renderCareer).join('')}</div>${majors.length>6?`<details class="subject-experience-sources"><summary>다른 전공 연결 ${majors.length-6}개 더 보기</summary><div class="subject-experience-careers">${majors.slice(6).map(renderCareer).join('')}</div></details>`:''}</section>`:''}

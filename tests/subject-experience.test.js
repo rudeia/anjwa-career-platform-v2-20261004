@@ -11,9 +11,10 @@ function fixture(){
 }
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const count=(html,text)=>html.split(text).length-1;
-test('all 250 enriched profiles render with the complete 144-topic collection and retain every available activity field',()=>{
+test('all 250 enriched profiles render with the complete topic collection and retain every available activity field',()=>{
  const {w,records,api}=fixture();
- assert.equal(records.length,250);assert.equal(w.ANJWA_TOPIC_DATA.topics.length,144);
+ const totalTopics=w.ANJWA_TOPIC_DATA.topics.length;
+ assert.equal(records.length,250);assert.equal(totalTopics,176);
  const before=JSON.stringify([w.ANJWA_TOPIC_DATA,w.ANJWA_SUBJECT_GUIDE,w.ANJWA_SUBJECT_CLASSROOM_PLANS]);
  const originalById=new Map(w.ANJWA_TOPIC_DATA.topics.map(topic=>[topic.id,topic]));
  const linked=new Set();let renderedActivities=0,criteria=0,procedures=0;
@@ -45,7 +46,7 @@ test('all 250 enriched profiles render with the complete 144-topic collection an
    }
   }
  }
- assert.equal(linked.size,144);assert.ok(renderedActivities>=144&&criteria>=144&&procedures>22);
+ assert.equal(linked.size,totalTopics);assert.ok(renderedActivities>=totalTopics&&criteria>=totalTopics&&procedures>22);
  assert.equal(JSON.stringify([w.ANJWA_TOPIC_DATA,w.ANJWA_SUBJECT_GUIDE,w.ANJWA_SUBJECT_CLASSROOM_PLANS]),before);
 });
 test('classroom source basis and school-specific limitations survive in the new experience',()=>{

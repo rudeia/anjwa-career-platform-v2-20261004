@@ -37,7 +37,7 @@ test('unverified university evidence keeps original subjects, year and condition
  }
  const html=api.renderContext(p);
  assert.equal((html.match(/class="subject-context-university"/g)||[]).length,6);
- assert.match(html,/적용 학년도 정보 없음/);assert.match(html,/함께 이수할 조건/);assert.match(html,/적용 학년도나 대학 원문이 빠진 항목/);
+ assert.match(html,/대교협 2028학년도 권장과목 자료/);assert.match(html,/함께 이수할 조건/);assert.match(html,/지원할 해의 모집요강/);
  const results={innerHTML:''},input={value:'간호'},section={dataset:{contextUniversityKey:api.norm('확률과 통계')},querySelector(s){return s==='[data-context-university-search]'?input:results;}};
  input.closest=()=>section;
  handlers.input({target:{closest:()=>input}});

@@ -23,7 +23,6 @@ const escapeHtml = (value) => String(value ?? "").replace(/[&<>'"]/g, (char) => 
   "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;"
 })[char]);
 const SEARCH_MODE_STORAGE_KEY = "anjwa.admissionSearch.mode";
-const REFERENCE_GRADE_STORAGE_KEY = "anjwa.admissionSearch.referenceGrade";
 
 function readSearchModePreference() {
   try {
@@ -142,9 +141,9 @@ function validReferenceGrade(value) {
 function persistReferenceGrade(value) {
   try {
     if (validReferenceGrade(value)) {
-      localStorage.setItem(REFERENCE_GRADE_STORAGE_KEY, value.toFixed(2));
+      ConsultationCardStore.setReferenceGrade(value.toFixed(2));
     } else {
-      localStorage.removeItem(REFERENCE_GRADE_STORAGE_KEY);
+      ConsultationCardStore.setReferenceGrade(null);
     }
   } catch {
     // 로컬 저장이 막혀 있어도 현재 화면의 비교 기능은 유지한다.
@@ -170,7 +169,7 @@ function syncReferenceGradeControl(error = false) {
 function restoreReferenceGrade() {
   let stored = "";
   try {
-    stored = localStorage.getItem(REFERENCE_GRADE_STORAGE_KEY) || "";
+    stored = ConsultationCardStore.referenceGrade() || "";
   } catch {
     stored = "";
   }
@@ -625,7 +624,10 @@ async function addRowToConsultationCard(row, button) {
     render();
     const destination = result.bucket === "exempt" ? "별도 지원" : slotLabel(result.slot);
     showToast(`${destination}에 ${row.university} ${row.department}을 담았습니다.`);
-    if (state.targetSlot || state.targetBucket) setTimeout(() => { window.location.href = "./grade3-consultation-card.html"; }, 550);
+    if (state.targetSlot || state.targetBucket) setTimeout(() => {
+      ConsultationCardStore.handoff("grade3-consultation-card.html");
+      window.location.href = "./grade3-consultation-card.html";
+    }, 550);
   } else if (result.reason === "duplicate") {
     showToast("이미 상담카드에 추가한 전형입니다.");
   } else if (result.reason === "occupied") {
@@ -1491,7 +1493,7 @@ window.addEventListener("consultation-card-change", () => {
 window.addEventListener("admission-comparison-change", () => render());
 window.addEventListener("storage", (event) => {
   updateCardCount();
-  if (event.key === REFERENCE_GRADE_STORAGE_KEY) {
+  if (event.key === ConsultationCardStore.referenceKey()) {
     restoreReferenceGrade();
     render();
   }

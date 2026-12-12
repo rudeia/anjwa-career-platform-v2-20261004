@@ -21,7 +21,7 @@ test('22 classroom plans retain the existing subject identities and include acti
   for(const link of plan.careerConnections){assert.ok(link.major&&link.reason.length>20,id+' career explanation');}
   assert.ok(Array.isArray(plan.activityPlans)&&plan.activityPlans.length,id+' activity');
   for(const activity of plan.activityPlans){
-   for(const key of ['title','question','materials','output','reflection','limits'])assert.ok(typeof activity[key]==='string'&&activity[key].length>=8,id+':'+key);
+   for(const key of ['title','question','method','materials','output','reflection','limits','nextStep'])assert.ok(typeof activity[key]==='string'&&activity[key].length>=8,id+':'+key);
    assert.ok(activity.steps.length>=2&&activity.steps.length<=4,id+' manageable steps');
    assert.ok(activity.steps.every(step=>typeof step==='string'&&step.length>15),id+' concrete steps');
   }
@@ -46,4 +46,16 @@ test('loading classroom proposals leaves curriculum and original profiles unchan
   assert.match(plans[key].basis,/성취기준.*학교에서 별도로 확인|확인.*(?:않|아닙)/);
   assert.match(plans[key].activityPlans[0].limits,/실제.*수업|성취기준/);
  }
+});
+
+test('classroom examples name a concrete check and give students different questions by subject',()=>{
+ const {plans}=setup();
+ const lessons=Object.values(plans);
+ const links=lessons.flatMap(p=>p.careerConnections.map(link=>link.reason));
+ const questions=lessons.flatMap(p=>p.activityPlans.map(a=>a.reflection));
+ assert.equal(new Set(links).size,links.length);
+ assert.equal(new Set(questions).size,questions.length);
+ assert.match(plans['2022:공통수학2'].activityPlans[0].reflection,/24.*25.*반례/);
+ assert.match(plans['2022:사무행정'].activityPlans[0].reflection,/담당자.*기한/);
+ assert.match(plans['2022:대수'].activityPlans[0].reflection,/두 값.*모형/);
 });
